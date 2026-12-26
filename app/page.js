@@ -3,7 +3,7 @@ import { Shell } from "@/components/Shell";
 import Avatar from "@/components/Avatar";
 import { fetchTrending } from "@/lib/github";
 import { IMG } from "@/lib/images";
-import { Search, Flame, Star, GitFork, Brain, CodeXml, BarChart3, Cloud, Smartphone, ShieldCheck, Gamepad2, Box, MoreHorizontal, Laptop, Code, Cpu, Settings, Trophy, Check, Play, Lock, Medal, ArrowRight, GraduationCap, Shapes, Compass } from "lucide-react";
+import { Search, Flame, Star, GitFork, Brain, CodeXml, BarChart3, Cloud, Smartphone, ShieldCheck, Gamepad2, Box, MoreHorizontal, Laptop, Code, Cpu, Settings, Trophy, Check, Play, Lock, Medal, ArrowRight, GraduationCap, Shapes, Compass, Video, WandSparkles } from "lucide-react";
 
 const TRENDING = [
   { name: "microsoft/semantic-kernel", desc: "Build AI agents with ease", stars: "83.2k", forks: "12.4k", href: "https://github.com/microsoft/semantic-kernel" },
@@ -55,6 +55,62 @@ export default async function Home() {
           <span>Build a better tomorrow<br />— together. 💜</span>
         </div>
       </section>
+
+      <div className="pathway-grid">
+        <article className="pathway-card pathway-student">
+          <div className="pathway-portal" aria-hidden="true">
+            <span className="pathway-ring" />
+          </div>
+          <div className="pathway-body">
+            <div className="pathway-icon">
+              <GraduationCap size={44} strokeWidth={1.7} aria-hidden="true" />
+              <CodeXml size={20} strokeWidth={2.2} className="pathway-icon-sub" aria-hidden="true" />
+            </div>
+            <div className="pathway-copy">
+              <h2>FOR STUDENTS &amp; LEARNERS</h2>
+              <p>
+                Master CS foundations, follow career roadmaps, access GitHub
+                Student Pack, and contribute to open source.
+              </p>
+            </div>
+          </div>
+          <div className="pathway-foot">
+            <span className="pathway-pill">
+              Foundation to Pro &bull; Roadmaps &bull; Student Pack
+            </span>
+            <Link href="/learning" className="pathway-btn">
+              Explore Student Hub <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </article>
+
+        <article className="pathway-card pathway-ai">
+          <div className="pathway-portal" aria-hidden="true">
+            <span className="pathway-ring" />
+          </div>
+          <div className="pathway-body">
+            <div className="pathway-icon">
+              <Video size={40} strokeWidth={1.7} aria-hidden="true" />
+              <WandSparkles size={20} strokeWidth={2.1} className="pathway-icon-sub" aria-hidden="true" />
+            </div>
+            <div className="pathway-copy">
+              <h2>FOR AI SKILLS &amp; CREATORS</h2>
+              <p>
+                Master AI video generation, AI UI/UX &amp; clean design,
+                slop-free AI tools, prompt engineering, and top GenAI repos.
+              </p>
+            </div>
+          </div>
+          <div className="pathway-foot">
+            <span className="pathway-pill">
+              Video Gen &bull; Clean AI UI/UX &bull; Model Repos
+            </span>
+            <Link href="/ai-skills" className="pathway-btn">
+              Explore AI Skills Hub <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </article>
+      </div>
 
       <div className="home-grid">
         <section className="card">
