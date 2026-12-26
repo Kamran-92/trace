@@ -1,16 +1,111 @@
-import Link from "next/link"; import { repositories, myLearning } from "@/lib/data"; import ProgressBar from "@/components/ProgressBar";
-export default function MyLearning(){
-  const active=[repositories[0],repositories[1]];
-  return <div className="wrap"><h1 className="page-title">My learning</h1>
-    <div className="stats">{[[myLearning.overall+"%","Overall progress"],[myLearning.milestones,"Milestones completed"],[myLearning.activeCount,"Active repositories"]].map(([v,l])=><div key={l}><strong className="stat-big">{v}</strong><span className="muted">{l}</span></div>)}</div>
-    <h2 className="section-title">Active repositories</h2>
-    <div className="grid2">{active.map((r,i)=><div className="card active-card" key={r.slug}><h3>{r.owner} / {r.name}</h3><p className="muted">Next: {r.nextLesson}</p><ProgressBar value={r.progress}/>
-      <div className="list-head"><span>{r.progress}% complete</span><Link href="/lesson/usestate" className={"btn "+(i?"btn-black":"btn-outline")}>Continue</Link></div></div>)}</div>
-    <div className="grid2 cols-gap">
-      <section><h2 className="section-title">Recently visited</h2>{myLearning.recent.map(x=><div className="row" key={x.title}><div><p>{x.title}</p><p className="muted small">{x.repo}</p></div><span className="muted small">{x.when}</span></div>)}</section>
-      <section><h2 className="section-title">Recommended next</h2>{myLearning.recommended.map(x=><div className="row" key={x.title}><div><p>{x.title}</p><p className="muted small">{x.repo}</p></div><span className="muted small">{x.time}</span></div>)}</section>
-    </div>
-    <h2 className="section-title">Completed milestones</h2>
-    {myLearning.completed.map(x=><div className="row milestone" key={x.title}><span className="status-dot Completed"/><div><p>{x.title}</p><p className="muted small">{x.sub}</p></div><span className="green small">Completed</span></div>)}
-  </div>;
+import Link from "next/link";
+import { AppShell } from "@/components/Shell";
+import { myLearning, repositories } from "@/lib/data";
+
+const active = ["react", "nextjs"].map((s) => repositories.find((r) => r.slug === s));
+
+export default function MyLearning() {
+  return (
+    <AppShell active="Dashboard">
+      <h1 className="learn-title">Good afternoon, Kamran</h1>
+      <div className="learn-stats">
+        <div><b>{myLearning.overall}%</b><span>Overall progress</span></div>
+        <div><b>{myLearning.milestones}</b><span>Milestones completed</span></div>
+        <div><b>{myLearning.activeCount}</b><span>Active repositories</span></div>
+      </div>
+
+      <div className="learn-grid">
+        <div className="learn-col">
+          <section className="card plan-card">
+            <h2>Today’s plan</h2>
+            {myLearning.plan.map((p) => (
+              <div key={p.title} className="list-row">
+                <span><span className="t">{p.title}</span><span className="s" style={{ display: "block" }}>{p.sub}</span></span>
+                <span className="r dark">{p.time}</span>
+              </div>
+            ))}
+            <Link className="btn" href="/lesson/usestate" style={{ marginTop: 26 }}>Start today’s plan</Link>
+          </section>
+
+          <section className="card plan-card challenge">
+            <h2>Daily source challenge</h2>
+            <h3>Find where React schedules an update</h3>
+            <p>Intermediate, about 20 min. 7 hours left today.</p>
+            <Link className="btn" href="/lesson/usestate">Solve challenge</Link>
+          </section>
+        </div>
+
+        <div className="learn-col">
+          <section className="card plan-card">
+            <h2>Pinned repositories</h2>
+            {myLearning.pinned.map((p) => (
+              <Link key={p.slug} href={`/repo/${p.slug}`} className="list-row">
+                <span><span className="t">{p.name}</span><span className="s" style={{ display: "block" }}>{p.sub}</span></span>
+                <span className="r dark">{p.pct}</span>
+              </Link>
+            ))}
+            <Link href="/explore"><button className="pin-btn">+ Pin a repository</button></Link>
+          </section>
+
+          <section className="card plan-card">
+            <h2>Trending articles</h2>
+            {myLearning.articles.map((a) => (
+              <div key={a.title} className="list-row">
+                <span><span className="t">{a.title}</span><span className="s" style={{ display: "block" }}>{a.when}</span></span>
+              </div>
+            ))}
+          </section>
+        </div>
+      </div>
+
+      <section className="dash-section">
+        <h2>Active repositories</h2>
+        <div className="active-grid">
+          {active.map((repo, i) => (
+            <div key={repo.slug} className="card active-card">
+              <h3>{repo.owner} / {repo.name}</h3>
+              <p className="next">Next: {repo.nextLesson}</p>
+              <div className="bar"><i style={{ width: `${repo.progress}%` }} /></div>
+              <div className="foot">
+                <span>{repo.progress}% complete</span>
+                <Link className={`btn${i === 0 ? " ghost" : ""}`} href={repo.slug === "react" ? "/lesson/usestate" : `/repo/${repo.slug}`}>Continue</Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="two-lists">
+        <div>
+          <h2>Recently visited</h2>
+          {myLearning.recent.map((r) => (
+            <Link key={r.title} href="/lesson/usestate" className="list-row">
+              <span><span className="t">{r.title}</span><span className="s" style={{ display: "block" }}>{r.repo}</span></span>
+              <span className="r">{r.when}</span>
+            </Link>
+          ))}
+        </div>
+        <div>
+          <h2>Recommended next</h2>
+          {myLearning.recommended.map((r) => (
+            <Link key={r.title} href="/lesson/usestate" className="list-row">
+              <span><span className="t">{r.title}</span><span className="s" style={{ display: "block" }}>{r.repo}</span></span>
+              <span className="r">{r.time}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="milestones">
+        <h2>Completed milestones</h2>
+        {myLearning.completed.map((m) => (
+          <div key={m.title} className="road-item">
+            <span className="road-dot" />
+            <span><span className="t">{m.title}</span><span className="s" style={{ display: "block" }}>{m.sub}</span></span>
+            <span className="st" style={{ color: "var(--green)" }}>Completed</span>
+          </div>
+        ))}
+      </section>
+    </AppShell>
+  );
 }

@@ -1,28 +1,77 @@
 "use client";
-import { Suspense, useEffect, useState } from "react"; import { useSearchParams } from "next/navigation";
-import RepoCard from "@/components/RepoCard";
-const LANGS=["JavaScript","TypeScript","C","Go","Python"];
-const DIFFS=["Beginner friendly","Intermediate","Advanced"];
-function ExploreInner(){
-  const params=useSearchParams();
-  const [q,setQ]=useState(params.get("q")||""); const [langs,setLangs]=useState([]); const [diffs,setDiffs]=useState([]); const [repos,setRepos]=useState([]);
-  const toggle=(list,set,v)=>set(list.includes(v)?list.filter(x=>x!==v):[...list,v]);
-  useEffect(()=>{ // calls the Next.js backend: GET /api/repos
-    const p=new URLSearchParams({search:q,language:langs.join(","),difficulty:diffs.join(",")});
-    fetch("/api/repos?"+p).then(r=>r.json()).then(d=>setRepos(d.repositories));
-  },[q,langs,diffs]);
-  return <div className="wrap"><h1 className="page-title">Explore repositories</h1>
-    <input className="search-input" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search by name or topic"/>
-    <div className="explore-layout">
-      <aside className="filters">
-        <h4>Language</h4>{LANGS.map(l=><label key={l}><input type="checkbox" checked={langs.includes(l)} onChange={()=>toggle(langs,setLangs,l)}/> {l}</label>)}
-        <h4>Difficulty</h4>{DIFFS.map(d=><label key={d}><input type="checkbox" checked={diffs.includes(d)} onChange={()=>toggle(diffs,setDiffs,d)}/> {d}</label>)}
-        <h4>Learning</h4><label><input type="checkbox" defaultChecked={false}/> Has a roadmap</label>
-      </aside>
-      <section><div className="list-head"><span className="muted">{repos.length} repositories</span><span>Sort: most stars</span></div>
-        <div className="grid3 explore-grid">{repos.map(r=><RepoCard key={r.slug} repo={r}/>)}</div>
-        {!repos.length && <p className="muted">No repositories match. Try clearing a filter.</p>}
-      </section>
-    </div></div>;
+import { useEffect, useMemo, useState } from "react";
+import { AppShell, RepoCard } from "@/components/Shell";
+import { repositories } from "@/lib/data";
+
+const LANGS = ["JavaScript", "TypeScript", "C", "Go", "Python"];
+const DIFFS = ["Beginner friendly", "Intermediate", "Advanced"];
+
+export default function Explore() {
+  const [q, setQ] = useState("");
+  const [langs, setLangs] = useState([]);
+  const [diffs, setDiffs] = useState([]);
+  const [roadmapOnly, setRoadmapOnly] = useState(false);
+  const [sort, setSort] = useState("stars");
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("q");
+    if (p) setQ(p);
+  }, []);
+
+  const toggle = (list, set, v) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+
+  const results = useMemo(() => {
+    let r = repositories.filter((repo) => {
+      const text = `${repo.owner} ${repo.name} ${repo.description} ${repo.language}`.toLowerCase();
+      if (q && !text.includes(q.toLowerCase())) return false;
+      if (langs.length && !langs.includes(repo.language)) return false;
+      if (diffs.length && !diffs.includes(repo.difficulty)) return false;
+      if (roadmapOnly && !repo.hasRoadmap) return false;
+      return true;
+    });
+    if (sort === "stars") r = [...r].sort((a, b) => b.stars - a.stars);
+    if (sort === "lessons") r = [...r].sort((a, b) => b.lessons - a.lessons);
+    if (sort === "name") r = [...r].sort((a, b) => a.name.localeCompare(b.name));
+    return r;
+  }, [q, langs, diffs, roadmapOnly, sort]);
+
+  return (
+    <AppShell active="Explore">
+      <h1 className="page-title">Explore repositories</h1>
+      <input className="explore-search" placeholder="Search by name or topic" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="explore-grid">
+        <aside className="filters">
+          <h3>Language</h3>
+          {LANGS.map((l) => (
+            <label key={l}><input type="checkbox" checked={langs.includes(l)} onChange={() => toggle(langs, setLangs, l)} /> {l}</label>
+          ))}
+          <h3>Difficulty</h3>
+          {DIFFS.map((d) => (
+            <label key={d}><input type="checkbox" checked={diffs.includes(d)} onChange={() => toggle(diffs, setDiffs, d)} /> {d}</label>
+          ))}
+          <h3>Learning</h3>
+          <label><input type="checkbox" checked={roadmapOnly} onChange={(e) => setRoadmapOnly(e.target.checked)} /> Has a roadmap</label>
+        </aside>
+        <section>
+          <div className="results-head">
+            <span>{results.length} repositories</span>
+            <label>Sort:{" "}
+              <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort repositories">
+                <option value="stars">most stars</option>
+                <option value="lessons">most lessons</option>
+                <option value="name">name</option>
+              </select>
+            </label>
+          </div>
+          {results.length ? (
+            <div className="explore-cards">
+              {results.map((r) => <RepoCard key={r.slug} repo={r} />)}
+            </div>
+          ) : (
+            <div className="empty">No repositories match. Try clearing a filter.</div>
+          )}
+        </section>
+      </div>
+    </AppShell>
+  );
 }
-export default function Explore(){ return <Suspense><ExploreInner/></Suspense>; }

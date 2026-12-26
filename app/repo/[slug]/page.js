@@ -1,35 +1,101 @@
-"use client";
-import { use, useEffect, useState } from "react"; import Link from "next/link";
-import ProgressBar from "@/components/ProgressBar"; import StageIcon from "@/components/StageIcon";
-export default function RepoPage({params}){
-  const {slug}=use(params); const [data,setData]=useState(null); const [done,setDone]=useState(false);
-  useEffect(()=>{ fetch("/api/repos/"+slug).then(r=>r.json()).then(setData); },[slug]);
-  if(!data) return <div className="wrap"><p className="muted">Loading…</p></div>;
-  if(data.error) return <div className="wrap"><h1 className="page-title">Not found</h1></div>;
-  const {repo,roadmap,repoPath,stages}=data;
-  const mark=async()=>{ await fetch("/api/progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lessonId:"hooks",completed:true})}); setDone(true); };
-  return <div className="wrap">
-    <h1 className="page-title">{repo.owner} / {repo.name}</h1><p className="lead">{repo.longDescription}</p>
-    <div className="stats">{[[repo.starsLabel,"Stars"],[repo.forks,"Forks"],[repo.contributors,"Contributors"],[repo.license,"License"]].map(([v,l])=><div key={l}><strong>{v}</strong><span className="muted">{l}</span></div>)}</div>
-    <div className="list-head"><span>Overall progress</span><span>{repo.progress}%, {repo.completedLessons} of {repo.lessons} lessons</span></div>
-    <ProgressBar value={repo.progress}/>
-    <section className="continue-box"><div><p className="muted small">Continue learning</p><h2>{repo.nextLesson}</h2><p className="muted">How hooks work, lesson 2 of 4. About 12 minutes left.</p></div>
-      <Link href="/lesson/usestate" className="btn btn-black">Resume lesson</Link></section>
-    <h2 className="section-title">Stages</h2>
-    <div className="stages stages3">{stages.map(s=><div className="stage" key={s.title}><StageIcon icon={s.icon}/><h3>{s.title}</h3><p className="muted">{s.sub}</p><ProgressBar value={s.progress}/><p className="small">{s.progress}%</p></div>)}</div>
-    <h2 className="section-title">{repo.name==="react"?"React":repo.name} repo path</h2>
-    <div className="repo-path">{repoPath.map(s=><div className="path-step" key={s.n}>
-      <div className={"path-circle "+s.status}>{s.status==="completed"?"✓":s.status==="locked"?"🔒":s.n}</div>
-      <p className="small muted">{s.n}</p><p>{s.title}</p>
-      {s.status==="completed"&&<span className="pill green">✓ Completed</span>}
-      {s.status==="current"&&<button className="btn btn-black btn-small" onClick={mark}>{done?"✓ Completed":"Mark complete"}</button>}
-      {s.status==="locked"&&<span className="pill muted">Locked</span>}
-    </div>)}</div>
-    <h2 className="section-title">Roadmap</h2>
-    <div className="roadmap-grid">{roadmap.map(col=><section key={col.level}>
-      <div className="list-head"><h3>{col.level}</h3><span className="muted small">{col.done} of {col.total}</span></div>
-      <ProgressBar value={col.progress}/>
-      {col.items.map(it=><div className="road-item" key={it.title}><span className={"status-dot "+it.status}/><div><p className={it.status==="Locked"?"muted":""}>{it.title}</p><p className="muted small">{it.lessons} lessons</p></div><span className={it.status==="Completed"?"green small":"muted small"}>{it.status}</span></div>)}
-    </section>)}</div>
-  </div>;
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AppShell } from "@/components/Shell";
+import { StepMarkButton } from "@/components/ProgressActions";
+import { repositories, dashboardStages, repoPath, roadmap } from "@/lib/data";
+
+export function generateStaticParams() {
+  return repositories.map((r) => ({ slug: r.slug }));
+}
+
+export default async function RepoPage({ params }) {
+  const { slug } = await params;
+  const repo = repositories.find((r) => r.slug === slug);
+  if (!repo) notFound();
+  const isReact = slug === "react";
+
+  return (
+    <AppShell active="Explore">
+      <h1 className="repo-title">{repo.owner} / {repo.name}</h1>
+      <p className="repo-sub">{repo.longDescription}</p>
+      <div className="stat-row">
+        <div className="stat"><b>{repo.starsLabel}</b><span>Stars</span></div>
+        <div className="stat"><b>{repo.forks}</b><span>Forks</span></div>
+        <div className="stat"><b>{repo.contributors}</b><span>Contributors</span></div>
+        <div className="stat"><b>{repo.license}</b><span>License</span></div>
+      </div>
+
+      <div className="overall">
+        <div className="row">
+          <span>Overall progress</span>
+          <span>{repo.progress}%, {repo.completedLessons} of {repo.lessons} lessons</span>
+        </div>
+        <div className="bar"><i style={{ width: `${repo.progress}%` }} /></div>
+      </div>
+
+      <section className="continue-card">
+        <div>
+          <div className="k">Continue learning</div>
+          <h2>{repo.nextLesson}</h2>
+          <p>{isReact ? "How hooks work, lesson 2 of 4. About 12 minutes left." : `${repo.lessons} lessons, ${repo.hours} hours. ${repo.difficulty}.`}</p>
+        </div>
+        <Link className="btn" href="/lesson/usestate">Resume lesson</Link>
+      </section>
+
+      <section className="dash-section">
+        <h2>Stages</h2>
+        <div className="stages">
+          {dashboardStages.map((s) => (
+            <div key={s.title} className="stage-cell">
+              <span className="ic">{s.icon}</span>
+              <h3>{s.title}</h3>
+              <p>{s.sub}</p>
+              <div className="bar"><i style={{ width: `${s.progress}%` }} /></div>
+              <div className="pct">{s.progress}%</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="dash-section">
+        <h2>{isReact ? "React repo path" : `${repo.name} repo path`}</h2>
+        <div className="path">
+          {repoPath.map((s) => (
+            <div key={s.id} className="path-step">
+              <div className={`path-dot${s.status === "current" ? " current" : ""}${s.status === "locked" ? " locked" : ""}`}>
+                {s.status === "completed" ? "✓" : s.status === "locked" ? "🔒" : s.n}
+              </div>
+              <div className="num">{s.n}</div>
+              <div className="ttl">{s.title}</div>
+              {s.status === "completed" && <span className="path-btn done">✓ Completed</span>}
+              {s.status === "current" && <StepMarkButton stepId={s.id} />}
+              {s.status === "locked" && <span className="path-btn locked">Locked</span>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="dash-section">
+        <h2>Roadmap</h2>
+        <div className="road-cols">
+          {roadmap.map((col) => (
+            <div key={col.level} className="road-col">
+              <div className="head"><h3>{col.level}</h3><span className="count">{col.done} of {col.total}</span></div>
+              <div className="bar"><i style={{ width: `${col.progress}%` }} /></div>
+              {col.items.map((item) => (
+                <div key={item.title} className={`road-item${item.status === "Locked" ? " dim" : ""}`}>
+                  <span className={`road-dot${item.status === "In progress" ? " now" : ""}${item.status === "Locked" ? " locked" : ""}`} />
+                  <span>
+                    <span className="t">{item.title}</span>
+                    <span className="s" style={{ display: "block" }}>{item.lessons} lesson{item.lessons > 1 ? "s" : ""}</span>
+                  </span>
+                  <span className="st" style={item.status === "Completed" ? { color: "var(--green)" } : {}}>{item.status}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    </AppShell>
+  );
 }

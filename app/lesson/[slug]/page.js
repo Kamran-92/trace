@@ -1,22 +1,70 @@
-"use client";
-import { use, useEffect, useState } from "react"; import Link from "next/link";
-export default function LessonPage({params}){
-  const {slug}=use(params); const [lesson,setLesson]=useState(null); const [done,setDone]=useState(false);
-  useEffect(()=>{ fetch("/api/lessons/"+slug).then(r=>r.json()).then(d=>setLesson(d.lesson)); },[slug]);
-  if(!lesson) return <div className="wrap"><p className="muted">Loading…</p></div>;
-  const mark=async()=>{ await fetch("/api/progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lessonId:slug,completed:true})}); setDone(true); };
-  return <div className="lesson-layout">
-    <aside className="lesson-side"><h4>{lesson.module}</h4>
-      {lesson.sidebar.map(s=><div className="side-item" key={s.title}><span className={"status-dot "+s.status}/><div><p className={s.status==="Locked"?"muted":""}>{s.title}</p><p className="muted small">{s.time}</p></div><span className={s.status==="Completed"?"green small":"muted small"}>{s.status}</span></div>)}
-    </aside>
-    <article className="lesson-main"><h1>{lesson.title}</h1><p className="muted">{lesson.meta}</p>
-      <p className="lesson-text" id="state">{lesson.intro}</p>
-      <pre className="code">{lesson.code}</pre>
-      <h2 id="linked">{lesson.heading}</h2><p className="lesson-text">{lesson.body}</p>
-      <div className="card source" id="source"><p className="muted small">Source reference</p><code>{lesson.sourcePath}</code><p className="muted">{lesson.sourceNote}</p></div>
-      <div className="lesson-foot"><Link href="/repo/react" className="btn btn-outline">Previous: {lesson.previous}</Link>
-        <button className="btn btn-black" onClick={mark}>{done?"✓ Completed":"Mark complete and continue"}</button></div>
-    </article>
-    <aside className="toc"><h4>On this page</h4>{lesson.toc.map((t,i)=><a key={t} href="#" className={i===0?"toc-active":""}>{t}</a>)}</aside>
-  </div>;
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Logo } from "@/components/Shell";
+import { LessonCompleteButton } from "@/components/ProgressActions";
+import { lessons } from "@/lib/data";
+
+export function generateStaticParams() {
+  return Object.keys(lessons).map((slug) => ({ slug }));
+}
+
+export default async function LessonPage({ params }) {
+  const { slug } = await params;
+  const lesson = lessons[slug];
+  if (!lesson) notFound();
+
+  return (
+    <>
+      <header className="lesson-top">
+        <Logo />
+        <nav>
+          <Link href="/explore">Explore</Link>
+          <Link href="/repo/react" className="active">Roadmaps</Link>
+          <Link href="/my-learning">My learning</Link>
+        </nav>
+        <Link className="btn" href="/explore">Get started →</Link>
+      </header>
+
+      <div className="lesson-grid">
+        <aside className="lesson-side">
+          <h3>{lesson.module}</h3>
+          {lesson.sidebar.map((item) => (
+            <div key={item.title} className={`lesson-item${item.status === "Locked" ? " dim" : ""}`}>
+              <span className={`road-dot${item.status === "In progress" ? " now" : ""}${item.status === "Locked" ? " locked" : ""}`} />
+              <span>
+                <span className="t">{item.title}</span>
+                <span className="s" style={{ display: "block" }}>{item.time}</span>
+              </span>
+              <span className="st" style={item.status === "Completed" ? { color: "var(--green)" } : {}}>{item.status}</span>
+            </div>
+          ))}
+        </aside>
+
+        <main className="lesson-main">
+          <h1 id="state-outside-the-function">{lesson.title}</h1>
+          <p className="lesson-meta">{lesson.meta}</p>
+          <p className="body">{lesson.intro}</p>
+          <pre className="code">{lesson.code}</pre>
+          <h2 id="a-linked-list-of-hooks">{lesson.heading}</h2>
+          <p className="body">{lesson.body}</p>
+          <div className="source-card" id="source-reference">
+            <div className="k">Source reference</div>
+            <div className="path">{lesson.sourcePath}</div>
+            <div className="note">{lesson.sourceNote}</div>
+          </div>
+          <div className="lesson-foot">
+            <Link className="btn ghost" href="/repo/react">Previous: {lesson.previous}</Link>
+            <LessonCompleteButton lessonId={lesson.slug} />
+          </div>
+        </main>
+
+        <aside className="toc">
+          <h3>On this page</h3>
+          <a href="#state-outside-the-function" className="active">State outside the function</a>
+          <a href="#a-linked-list-of-hooks">A linked list of hooks</a>
+          <a href="#source-reference">Source reference</a>
+        </aside>
+      </div>
+    </>
+  );
 }
