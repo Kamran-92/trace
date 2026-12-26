@@ -18,7 +18,7 @@ const CATS = [
 export default function Categories() {
   return (
     <Shell active="Categories">
-      <section className="hero" style={{ minHeight: 250 }}>
+      <section className="hero hero-categories" style={{ minHeight: 250 }}>
         <img className="hero-img" src={IMG["hero-categories"]} alt="Octocat exploring a galaxy of topics" />
         <div className="hero-in">
           <h1 style={{ fontSize: 48 }}>Explore <span className="grad-p">Categories.</span></h1>

@@ -25,7 +25,7 @@ const EVENTS = [
 export default function OpenSource() {
   return (
     <Shell active="Open Source">
-      <section className="hero" style={{ minHeight: 265 }}>
+      <section className="hero hero-open-source" style={{ minHeight: 265 }}>
         <img className="hero-img" src={IMG["hero-opensource"]} alt="Octocat on a rock under a full moon" />
         <div className="hero-in">
           <h1 style={{ fontSize: 50 }}>Open <span className="grad-p">Source</span> Hub</h1>
