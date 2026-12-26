@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { StarButton } from "@/components/Widgets";
-import { IMG } from "@/lib/images";
+import Avatar from "@/components/Avatar";
 import { Sparkles, Star, GitFork, User, TrendingUp, Bookmark, Users, ArrowRight } from "lucide-react";
 
 const RECS = [
-  { why: "Based on your interest in AI & Machine Learning", icon: IMG["repo-icon-1"], name: "microsoft/semantic-kernel", desc: "Build AI agents with ease using LLMs and semantic prompt templates.", tags: ["Python", "AI", "Agents"], stars: "83.2k", forks: "12.4k", hot: true, note: "Sarah Jenkins and 2 others starred this" },
-  { why: "Based on your interest in Web Development", icon: IMG["repo-icon-3"], name: "vercel/ai-sdk", desc: "The Vercel AI SDK is a toolkit for building AI-powered web applications in React, Svelte, and Vue.", tags: ["TypeScript", "React", "AI SDK"], stars: "28.4k", forks: "3.2k" },
-  { why: "Because you starred similar AI repositories", icon: IMG["trend-icon-3"], name: "langchain-ai/langchain", desc: "Building applications with LLMs through composability and chaining.", tags: ["Python", "LLMs", "AI"], stars: "88.3k", forks: "14.1k" },
-  { why: "Trending in your DevOps & Cloud network", icon: IMG["trend-icon-5"], name: "supabase/supabase", desc: "The open source Firebase alternative. Build production-ready backends.", tags: ["PostgreSQL", "TypeScript", "Go"], stars: "65.2k", forks: "7.1k" },
+  { why: "Based on your interest in AI & Machine Learning", name: "microsoft/semantic-kernel", desc: "Build AI agents with ease using LLMs and semantic prompt templates.", tags: ["Python", "AI", "Agents"], stars: "83.2k", forks: "12.4k", hot: true, note: "Sarah Jenkins and 2 others starred this" },
+  { why: "Based on your interest in Web Development", name: "vercel/ai-sdk", desc: "The Vercel AI SDK is a toolkit for building AI-powered web applications in React, Svelte, and Vue.", tags: ["TypeScript", "React", "AI SDK"], stars: "28.4k", forks: "3.2k" },
+  { why: "Because you starred similar AI repositories", name: "langchain-ai/langchain", desc: "Building applications with LLMs through composability and chaining.", tags: ["Python", "LLMs", "AI"], stars: "88.3k", forks: "14.1k" },
+  { why: "Trending in your DevOps & Cloud network", name: "supabase/supabase", desc: "The open source Firebase alternative. Build production-ready backends.", tags: ["PostgreSQL", "TypeScript", "Go"], stars: "65.2k", forks: "7.1k" },
 ];
 const ACTIVITY = [
   { title: "Next.js & AI Integration Course", sub: "Module 4 of 6: Vector Databases", pct: 66, btn: "Resume" },
@@ -57,7 +57,7 @@ export default function ForYou() {
               <div style={{ display: "flex", justifyContent: "space-between", gap: 14 }}>
                 <div>
                   <div className="why">{r.why}</div>
-                  <h3><img src={r.icon} alt="" />{r.name}</h3>
+                  <h3><Avatar owner={r.name.split("/")[0]} size={26} />{r.name}</h3>
                   <p className="desc">{r.desc}</p>
                   <div className="meta-row" style={{ marginTop: 0 }}>
                     {r.tags.map((t) => <span key={t} className="tag">{t}</span>)}

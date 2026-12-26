@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { IMG } from "@/lib/images";
+import Avatar from "@/components/Avatar";
 import { Search, Clock, FolderGit2, Users, CirclePlus, Calendar, BookOpen, Star, Trophy, Medal, ArrowRight } from "lucide-react";
 
 const ISSUES = [
-  { icon: IMG["repo-icon-1"], name: "microsoft / semantic-kernel", desc: "#2148 Fix markdown parsing in ChatCompletion prompt · 83.2k stars · 24 comments", lang: "C#" },
-  { icon: IMG["repo-icon-2"], name: "huggingface / transformers", desc: "#28410 Update docstrings for ViT-MAE feature extractor · 171k stars · 18 comments", lang: "Python" },
-  { icon: IMG["repo-icon-3"], name: "vercel / next.js", desc: "#58321 Fix router-link prefetch edge case in dev mode · 133k stars · 32 comments", lang: "TypeScript" },
-  { icon: IMG["repo-icon-5"], name: "docker / compose", desc: "#10943 Add validation warning for duplicate service names · 74.1k stars · 14 comments", lang: "Go", noHelp: true },
-  { icon: IMG["trend-icon-2"], name: "python / cpython", desc: "#112903 Add unit test for concurrent.futures shutdown · 54.2k stars · 9 comments", lang: "Python" },
+  { name: "microsoft / semantic-kernel", desc: "#2148 Fix markdown parsing in ChatCompletion prompt · 83.2k stars · 24 comments", lang: "C#" },
+  { name: "huggingface / transformers", desc: "#28410 Update docstrings for ViT-MAE feature extractor · 171k stars · 18 comments", lang: "Python" },
+  { name: "vercel / next.js", desc: "#58321 Fix router-link prefetch edge case in dev mode · 133k stars · 32 comments", lang: "TypeScript" },
+  { name: "docker / compose", desc: "#10943 Add validation warning for duplicate service names · 74.1k stars · 14 comments", lang: "Go", noHelp: true },
+  { name: "python / cpython", desc: "#112903 Add unit test for concurrent.futures shutdown · 54.2k stars · 9 comments", lang: "Python" },
 ];
 const CONTRIBUTORS = [
-  ["@charlie_dev", "342 contributions", "trophy"], ["@sarah_codes", "281 contributions", "#2"],
-  ["@hiroshi_t", "215 contributions", "medal"], ["@elena_m", "198 contributions", ""],
-  ["@david_k", "164 contributions", ""],
+  ["torvalds", "342 contributions", "trophy"], ["gaearon", "281 contributions", "#2"],
+  ["sindresorhus", "215 contributions", "medal"], ["yyx990803", "198 contributions", ""],
+  ["antfu", "164 contributions", ""],
 ];
 const EVENTS = [
   { title: "GitHub Open Source Summit", when: "Jan 24–26 • Virtual Hackathon", desc: "Collaborate live with core maintainers and make PRs.", btn: "Register" },
@@ -50,7 +51,7 @@ export default function OpenSource() {
           </div>
           {ISSUES.map((i) => (
             <div key={i.name} className="issue-row">
-              <img src={i.icon} alt="" />
+              <Avatar owner={i.name.split(" ")[0]} size={30} />
               <span><span className="name">{i.name}</span><br /><span className="desc">{i.desc}</span></span>
               <span className="tags">
                 <span className="lbl-good">good first issue</span>
@@ -66,8 +67,8 @@ export default function OpenSource() {
           {CONTRIBUTORS.map(([name, sub, medal], i) => (
             <div key={name} className="contrib-row">
               <span className="rank">{i + 1}</span>
-              <img src={IMG[`contributor-${i + 1}`]} alt="" />
-              <span><b>{name}</b><span>{sub}</span></span>
+              <Avatar owner={name} size={34} round />
+              <span><b>@{name}</b><span>{sub}</span></span>
               {medal && <span className="medal-pill">{medal === "trophy" ? <Trophy size={14} color="#fbbf24" /> : <Medal size={14} color="#d97706" />} #{i + 1}</span>}
             </div>
           ))}

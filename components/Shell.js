@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IMG } from "@/lib/images";
+import Avatar from "@/components/Avatar";
 import { House, Flame, LayoutGrid, Map, GraduationCap, Heart, Star, Search, Bell, Plus, ChevronDown, User, FolderGit2, Users, ArrowRight } from "lucide-react";
 
 export function GithubMark() {
@@ -95,7 +96,7 @@ export const AppShell = Shell;
 export function RepoCard({ repo }) {
   return (
     <Link href={`/repo/${repo.slug}`} className="card repo-card">
-      <h3>{repo.owner} / {repo.name}</h3>
+      <div className="repo-card-head"><Avatar owner={repo.owner} src={repo.avatar} size={38} /><h3>{repo.owner} / {repo.name}</h3></div>
       <p className="desc">{repo.description}</p>
       <div className="repo-meta">
         <span><span className="dot" style={{ background: repo.langColor }} />{repo.language}</span>

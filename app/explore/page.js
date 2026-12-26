@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppShell, RepoCard } from "@/components/Shell";
 import { repositories } from "@/lib/data";
-import { Search, Compass } from "lucide-react";
+import { Search, Compass, Star, GitFork } from "lucide-react";
+import Avatar from "@/components/Avatar";
 
 const LANGS = ["JavaScript", "TypeScript", "C", "Go", "Python"];
 const DIFFS = ["Beginner friendly", "Intermediate", "Advanced"];
@@ -13,11 +14,29 @@ export default function Explore() {
   const [diffs, setDiffs] = useState([]);
   const [roadmapOnly, setRoadmapOnly] = useState(false);
   const [sort, setSort] = useState("stars");
+  const [live, setLive] = useState(null);
+  const [liveState, setLiveState] = useState("idle");
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("q");
     if (p) setQ(p);
   }, []);
+
+  useEffect(() => {
+    const term = q.trim();
+    if (!term) { setLive(null); setLiveState("idle"); return; }
+    setLiveState("loading");
+    const t = setTimeout(async () => {
+      try {
+        const lang = langs.length === 1 ? `&language=${encodeURIComponent(langs[0])}` : "";
+        const res = await fetch(`/api/github/trending?q=${encodeURIComponent(term)}${lang}&per_page=12`);
+        const data = await res.json();
+        if (data.source === "github") { setLive(data.repos); setLiveState("live"); }
+        else { setLive(null); setLiveState("fallback"); }
+      } catch { setLive(null); setLiveState("fallback"); }
+    }, 450);
+    return () => clearTimeout(t);
+  }, [q, langs]);
 
   const toggle = (list, set, v) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -35,6 +54,15 @@ export default function Explore() {
     if (sort === "name") r = [...r].sort((a, b) => a.name.localeCompare(b.name));
     return r;
   }, [q, langs, diffs, roadmapOnly, sort]);
+
+  const showLive = live && !diffs.length && !roadmapOnly;
+  const liveResults = useMemo(() => {
+    if (!live) return [];
+    let r = live.filter((repo) => !langs.length || langs.includes(repo.language));
+    if (sort === "stars") r = [...r].sort((a, b) => b.stars - a.stars);
+    if (sort === "name") r = [...r].sort((a, b) => a.name.localeCompare(b.name));
+    return r;
+  }, [live, langs, sort]);
 
   return (
     <AppShell active="Explore">
@@ -55,7 +83,7 @@ export default function Explore() {
         </aside>
         <section>
           <div className="results-head">
-            <span>{results.length} repositories</span>
+            <span>{showLive ? liveResults.length : results.length} repositories {liveState === "live" && showLive ? <span className="live-badge"><i /> Live from GitHub</span> : liveState === "loading" ? "· searching GitHub…" : ""}</span>
             <label>Sort:{" "}
               <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort repositories">
                 <option value="stars">most stars</option>
@@ -64,7 +92,24 @@ export default function Explore() {
               </select>
             </label>
           </div>
-          {results.length ? (
+          {showLive ? (
+            liveResults.length ? (
+              <div className="explore-cards">
+                {liveResults.map((r) => (
+                  <a key={r.id} href={r.url} target="_blank" rel="noreferrer" className="card repo-card">
+                    <div className="repo-card-head"><Avatar owner={r.owner} src={r.avatar} size={38} /><h3>{r.owner} / {r.name}</h3></div>
+                    <p className="desc">{r.description}</p>
+                    <div className="repo-meta">
+                      <span><span className="dot" style={{ background: r.langColor }} />{r.language}</span>
+                      <span className="with-ic"><Star size={14} fill="currentColor" /> {r.starsLabel}</span>
+                      <span className="with-ic"><GitFork size={14} /> {r.forksLabel}</span>
+                    </div>
+                    <div className="repo-foot"><span>Open on GitHub</span><span className="lessons">{r.topics.join(" · ")}</span></div>
+                  </a>
+                ))}
+              </div>
+            ) : <div className="empty">No GitHub repositories match. Try clearing a filter.</div>
+          ) : results.length ? (
             <div className="explore-cards">
               {results.map((r) => <RepoCard key={r.slug} repo={r} />)}
             </div>

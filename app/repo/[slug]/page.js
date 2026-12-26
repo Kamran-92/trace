@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/Shell";
+import Avatar from "@/components/Avatar";
 import { StepMarkButton } from "@/components/ProgressActions";
 import { repositories, dashboardStages, repoPath, roadmap } from "@/lib/data";
 import { CodeXml, Square, Layers, Check, Lock, ArrowRight } from "lucide-react";
@@ -18,7 +19,7 @@ export default async function RepoPage({ params }) {
 
   return (
     <AppShell active="Explore">
-      <h1 className="repo-title">{repo.owner} / {repo.name}</h1>
+      <h1 className="repo-title" style={{ display: "flex", alignItems: "center", gap: 16 }}><Avatar owner={repo.owner} size={52} />{repo.owner} / {repo.name}</h1>
       <p className="repo-sub">{repo.longDescription}</p>
       <div className="stat-row">
         <div className="stat"><b>{repo.starsLabel}</b><span>Stars</span></div>
