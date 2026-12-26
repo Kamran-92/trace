@@ -53,7 +53,8 @@ export default function ForYou() {
             ))}
           </div>
           {RECS.map((r) => (
-            <article key={r.name} className={`rec-card${r.hot ? " hot" : ""}`}>
+            <article key={r.name} className={`rec-card repo-card-link${r.hot ? " hot" : ""}`}>
+              <a className="repo-stretch" href={`https://github.com/${r.name}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.name} on GitHub`} />
               <div style={{ display: "flex", justifyContent: "space-between", gap: 14 }}>
                 <div>
                   <div className="why">{r.why}</div>
@@ -66,7 +67,7 @@ export default function ForYou() {
                 </div>
                 <div style={{ display: "flex", gap: 9, alignItems: "flex-start" }}>
                   <StarButton />
-                  {r.hot && <Link className="star-btn" href="/explore?q=semantic">View</Link>}
+                  {r.hot && <a className="star-btn" href={`https://github.com/${r.name}`} target="_blank" rel="noopener noreferrer">View</a>}
                 </div>
               </div>
               {r.note && <div className="muted" style={{ textAlign: "right", fontSize: 12.5, marginTop: 10 }}><User size={13} /> {r.note}</div>}

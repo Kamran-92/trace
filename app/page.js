@@ -6,11 +6,11 @@ import { IMG } from "@/lib/images";
 import { Search, Flame, Star, GitFork, Brain, CodeXml, BarChart3, Cloud, Smartphone, ShieldCheck, Gamepad2, Box, MoreHorizontal, Laptop, Code, Cpu, Settings, Trophy, Check, Play, Lock, Medal, ArrowRight, GraduationCap, Shapes, Compass } from "lucide-react";
 
 const TRENDING = [
-  { name: "microsoft/semantic-kernel", desc: "Build AI agents with ease", stars: "83.2k", forks: "12.4k", href: "/explore?q=semantic" },
-  { name: "huggingface/transformers", desc: "State-of-the-art ML for everyone", stars: "171k", forks: "68.1k", href: "/explore?q=transformers" },
-  { name: "vercel/next.js", desc: "The React Framework for the Web", stars: "133k", forks: "32.8k", href: "/repo/nextjs" },
-  { name: "lllyasviel/ControlNet", desc: "ControlNet for Stable Diffusion", stars: "95.3k", forks: "21.7k", href: "/explore?q=controlnet" },
-  { name: "docker/compose", desc: "Define and run multi-container apps", stars: "74.1k", forks: "16.3k", href: "/explore?q=docker" },
+  { name: "microsoft/semantic-kernel", desc: "Build AI agents with ease", stars: "83.2k", forks: "12.4k", href: "https://github.com/microsoft/semantic-kernel" },
+  { name: "huggingface/transformers", desc: "State-of-the-art ML for everyone", stars: "171k", forks: "68.1k", href: "https://github.com/huggingface/transformers" },
+  { name: "vercel/next.js", desc: "The React Framework for the Web", stars: "133k", forks: "32.8k", href: "https://github.com/vercel/next.js" },
+  { name: "lllyasviel/ControlNet", desc: "ControlNet for Stable Diffusion", stars: "95.3k", forks: "21.7k", href: "https://github.com/lllyasviel/ControlNet" },
+  { name: "docker/compose", desc: "Define and run multi-container apps", stars: "74.1k", forks: "16.3k", href: "https://github.com/docker/compose" },
 ];
 const CATS = [
   [Brain, "AI & Machine Learning", "#a855f7"], [CodeXml, "Web Development", "#22d3ee"], [BarChart3, "Data Science", "#38bdf8"],
@@ -29,7 +29,7 @@ export default async function Home() {
   let live = null;
   try { live = await fetchTrending({ perPage: 5 }); } catch { live = null; }
   const trending = live?.length
-    ? live.map((r) => ({ name: r.fullName, owner: r.owner, avatar: r.avatar, desc: r.description, stars: r.starsLabel, forks: r.forksLabel, href: `/explore?q=${encodeURIComponent(r.name)}` }))
+    ? live.map((r) => ({ name: r.fullName, owner: r.owner, avatar: r.avatar, desc: r.description, stars: r.starsLabel, forks: r.forksLabel, href: r.url || `https://github.com/${r.fullName}` }))
     : TRENDING.map((r) => ({ ...r, owner: r.name.split("/")[0] }));
   return (
     <Shell active="Home">
@@ -60,12 +60,12 @@ export default async function Home() {
         <section className="card">
           <div className="panel-head"><h2><Flame size={20} color="#f97316" fill="#f97316" /> Trending Repositories</h2><Link className="see-all" href="/trending">See all <ArrowRight size={13} /></Link></div>
           {trending.map((r, i) => (
-            <Link key={r.name} href={r.href} className="trend-row">
+            <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" className="trend-row repo-link">
               <span className="rank">{i + 1}</span>
               <Avatar owner={r.owner} src={r.avatar} size={40} />
               <span><span className="name">{r.name}</span><br /><span className="desc">{r.desc}</span></span>
               <span className="nums"><span className="with-ic"><Star size={13} fill="currentColor" /> {r.stars}</span><span className="with-ic"><GitFork size={13} /> {r.forks}</span></span>
-            </Link>
+            </a>
           ))}
         </section>
         <section className="card">

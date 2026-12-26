@@ -50,7 +50,7 @@ export default function OpenSource() {
             {["Web Dev", "Machine Learning", "Python", "JavaScript", "Documentation"].map((t) => <Link key={t} href={`/explore?q=${encodeURIComponent(t)}`}>{t}</Link>)}
           </div>
           {ISSUES.map((i) => (
-            <div key={i.name} className="issue-row">
+            <a key={i.name} className="issue-row repo-link" href={`https://github.com/${i.name.replaceAll(" ", "")}/issues/${i.desc.match(/#(\d+)/)[1]}`} target="_blank" rel="noopener noreferrer">
               <Avatar owner={i.name.split(" ")[0]} size={30} />
               <span><span className="name">{i.name}</span><br /><span className="desc">{i.desc}</span></span>
               <span className="tags">
@@ -58,7 +58,7 @@ export default function OpenSource() {
                 {!i.noHelp && <span className="lbl-help">help wanted</span>}
                 <span className="tag">{i.lang}</span>
               </span>
-            </div>
+            </a>
           ))}
         </section>
         <aside className="card">

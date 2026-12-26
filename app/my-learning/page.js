@@ -40,10 +40,10 @@ export default function MyLearning() {
           <section className="card plan-card">
             <h2 className="with-ic"><Pin size={17} color="#a855f7" /> Pinned repositories</h2>
             {myLearning.pinned.map((p) => (
-              <Link key={p.slug} href={`/repo/${p.slug}`} className="list-row">
+              <a key={p.slug} href={`https://github.com/${p.name.replaceAll(" ", "")}`} target="_blank" rel="noopener noreferrer" className="list-row repo-link">
                 <span><span className="t">{p.name}</span><span className="s" style={{ display: "block" }}>{p.sub}</span></span>
                 <span className="r dark">{p.pct}</span>
-              </Link>
+              </a>
             ))}
             <Link href="/explore"><button className="pin-btn"><Plus size={15} /> Pin a repository</button></Link>
           </section>
@@ -63,7 +63,8 @@ export default function MyLearning() {
         <h2>Active repositories</h2>
         <div className="active-grid">
           {active.map((repo, i) => (
-            <div key={repo.slug} className="card active-card">
+            <div key={repo.slug} className="card active-card repo-card-link">
+              <a className="repo-stretch" href={`https://github.com/${repo.owner}/${repo.name}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${repo.owner}/${repo.name} on GitHub`} />
               <h3>{repo.owner} / {repo.name}</h3>
               <p className="next">Next: {repo.nextLesson}</p>
               <div className="bar"><i style={{ width: `${repo.progress}%` }} /></div>

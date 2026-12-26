@@ -19,7 +19,7 @@ export default async function RepoPage({ params }) {
 
   return (
     <AppShell active="Explore">
-      <h1 className="repo-title" style={{ display: "flex", alignItems: "center", gap: 16 }}><Avatar owner={repo.owner} size={52} />{repo.owner} / {repo.name}</h1>
+      <h1 className="repo-title"><a className="repo-link" style={{ display: "flex", alignItems: "center", gap: 16 }} href={`https://github.com/${repo.owner}/${repo.name}`} target="_blank" rel="noopener noreferrer"><Avatar owner={repo.owner} size={52} />{repo.owner} / {repo.name}</a></h1>
       <p className="repo-sub">{repo.longDescription}</p>
       <div className="stat-row">
         <div className="stat"><b>{repo.starsLabel}</b><span>Stars</span></div>

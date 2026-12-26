@@ -48,7 +48,8 @@ export default async function Trending({ searchParams }) {
         </form>
       </div>
 
-      <section className="day-card">
+      <section className="day-card repo-card-link">
+        <a className="repo-stretch" href={`https://github.com/${day.owner}/${day.name}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${day.owner}/${day.name} on GitHub`} />
         <img className="art" src={IMG["autogen-art"]} alt="" />
         <span className="day-badge"><Sparkles size={13} /> REPOSITORY OF THE DAY</span>
         <div className="repo-line">
@@ -66,14 +67,15 @@ export default async function Trending({ searchParams }) {
           <span className="with-ic"><Star size={13} fill="currentColor" /> {day.stars}</span><span className="with-ic"><GitFork size={13} /> {day.forks}</span>
           <span className="stars-today"><Flame size={13} fill="currentColor" /> {day.today}</span>
           <span style={{ marginLeft: "auto", display: "flex", gap: 10, position: "relative", zIndex: 2 }}>
-            <StarButton /><Link className="star-btn" href={`/explore?q=${encodeURIComponent(day.name)}`}>View Repo</Link>
+            <StarButton /><a className="star-btn" href={`https://github.com/${day.owner}/${day.name}`} target="_blank" rel="noopener noreferrer">View Repo</a>
           </span>
         </div>
       </section>
 
       <h2 className="with-ic" style={{ fontSize: 20, marginBottom: 16 }}><Flame size={20} color="#f97316" fill="#f97316" /> Trending Repositories</h2>
       {list.map((r, i) => (
-        <article key={`${r.owner}/${r.name}`} className="trend-card">
+        <article key={`${r.owner}/${r.name}`} className="trend-card repo-card-link">
+          <a className="repo-stretch" href={`https://github.com/${r.owner}/${r.name}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.owner}/${r.name} on GitHub`} />
           <span className="rank">{i + 1}</span>
           <Avatar owner={r.owner} src={r.avatar} size={40} />
           <div className="grow">

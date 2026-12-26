@@ -67,7 +67,7 @@ export function Sidebar({ active }) {
       <div className="join-card">
         <h4>Join the community</h4>
         <p>Discover. Learn. Build. Together.</p>
-        <Link className="btn" href="/login"><GithubMark /> Sign in with GitHub</Link>
+        <Link className="signin-pill" href="/login"><GithubMark /><span>Sign in with GitHub</span></Link>
       </div>
       <img className="side-mountains" src={IMG["sidebar-mountains"]} alt="" />
       <div className="side-stats">
@@ -95,7 +95,7 @@ export const AppShell = Shell;
 
 export function RepoCard({ repo }) {
   return (
-    <Link href={`/repo/${repo.slug}`} className="card repo-card">
+    <a href={`https://github.com/${repo.owner}/${repo.name}`} target="_blank" rel="noopener noreferrer" className="card repo-card repo-link">
       <div className="repo-card-head"><Avatar owner={repo.owner} src={repo.avatar} size={38} /><h3>{repo.owner} / {repo.name}</h3></div>
       <p className="desc">{repo.description}</p>
       <div className="repo-meta">
@@ -106,6 +106,6 @@ export function RepoCard({ repo }) {
         <span className={repo.difficulty === "Beginner friendly" ? "green" : ""}>{repo.difficulty}</span>
         <span className="lessons">{repo.lessons} lessons, {repo.hours} hours</span>
       </div>
-    </Link>
+    </a>
   );
 }

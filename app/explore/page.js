@@ -96,7 +96,7 @@ export default function Explore() {
             liveResults.length ? (
               <div className="explore-cards">
                 {liveResults.map((r) => (
-                  <a key={r.id} href={r.url} target="_blank" rel="noreferrer" className="card repo-card">
+                  <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="card repo-card">
                     <div className="repo-card-head"><Avatar owner={r.owner} src={r.avatar} size={38} /><h3>{r.owner} / {r.name}</h3></div>
                     <p className="desc">{r.description}</p>
                     <div className="repo-meta">
