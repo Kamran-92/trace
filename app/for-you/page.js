@@ -1,0 +1,109 @@
+import Link from "next/link";
+import { Shell } from "@/components/Shell";
+import { StarButton } from "@/components/Widgets";
+import { IMG } from "@/lib/images";
+
+const RECS = [
+  { why: "Based on your interest in AI & Machine Learning", icon: IMG["repo-icon-1"], name: "microsoft/semantic-kernel", desc: "Build AI agents with ease using LLMs and semantic prompt templates.", tags: ["Python", "AI", "Agents"], stars: "83.2k", forks: "12.4k", hot: true, note: "Sarah Jenkins and 2 others starred this" },
+  { why: "Based on your interest in Web Development", icon: IMG["repo-icon-3"], name: "vercel/ai-sdk", desc: "The Vercel AI SDK is a toolkit for building AI-powered web applications in React, Svelte, and Vue.", tags: ["TypeScript", "React", "AI SDK"], stars: "28.4k", forks: "3.2k" },
+  { why: "Because you starred similar AI repositories", icon: IMG["trend-icon-3"], name: "langchain-ai/langchain", desc: "Building applications with LLMs through composability and chaining.", tags: ["Python", "LLMs", "AI"], stars: "88.3k", forks: "14.1k" },
+  { why: "Trending in your DevOps & Cloud network", icon: IMG["trend-icon-5"], name: "supabase/supabase", desc: "The open source Firebase alternative. Build production-ready backends.", tags: ["PostgreSQL", "TypeScript", "Go"], stars: "65.2k", forks: "7.1k" },
+];
+const ACTIVITY = [
+  { title: "Next.js & AI Integration Course", sub: "Module 4 of 6: Vector Databases", pct: 66, btn: "Resume" },
+  { title: "System Design Roadmap", sub: "3. Advanced Concepts", pct: 48, btn: "Continue" },
+  { title: "Docker & Kubernetes Basics", sub: "92% Completed • 1 module remaining", pct: 92, btn: "Review" },
+];
+
+export default function ForYou() {
+  const cells = Array.from({ length: 52 * 7 }, (_, i) => {
+    const v = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+    return v > 0.82 ? "l4" : v > 0.62 ? "l3" : v > 0.42 ? "l2" : v > 0.24 ? "l1" : "";
+  });
+  return (
+    <Shell active="For You">
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 26, alignItems: "center", marginBottom: 26 }}>
+        <div>
+          <h1 className="page-title" style={{ fontSize: 33 }}>Welcome back, <span className="grad-p">Alex!</span> 👋</h1>
+          <p className="muted">Here’s what’s happening across your network and recommended for you today.</p>
+        </div>
+        <section className="contrib-graph">
+          <b style={{ fontSize: 14.5 }}>Contribution Activity</b>
+          <span className="muted" style={{ fontSize: 13.5 }}> &nbsp;•&nbsp; 1,428 contributions in the past year &nbsp;•&nbsp; 74-day streak</span>
+          <div style={{ display: "flex", justifyContent: "space-between", color: "var(--dim)", fontSize: 11.5, marginTop: 12, paddingLeft: 22 }}>
+            {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((m) => <span key={m}>{m}</span>)}
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "grid", gridTemplateRows: "repeat(7,11px)", gap: 3, color: "var(--dim)", fontSize: 10.5, marginTop: 12 }}>
+              <span>M</span><span /><span>W</span><span /><span>F</span><span /><span />
+            </div>
+            <div className="graph">{cells.map((c, i) => <i key={i} className={c} />)}</div>
+          </div>
+          <div style={{ textAlign: "right", color: "var(--dim)", fontSize: 11.5, marginTop: 8 }}>Less &nbsp;▦▦▦▦&nbsp; More</div>
+        </section>
+      </div>
+
+      <div className="two-col">
+        <section className="card">
+          <h2 style={{ fontSize: 18, marginBottom: 16 }}>✦ Recommended Repositories for You</h2>
+          <div className="chips" style={{ marginBottom: 18 }}>
+            {["All", "AI & Machine Learning", "Web Development", "DevOps", "Python", "TypeScript"].map((c, i) => (
+              <Link key={c} href="/for-you" className={`chip${i === 0 ? " on" : ""}`} style={{ padding: "5px 14px", fontSize: 13 }}>{c}</Link>
+            ))}
+          </div>
+          {RECS.map((r) => (
+            <article key={r.name} className={`rec-card${r.hot ? " hot" : ""}`}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 14 }}>
+                <div>
+                  <div className="why">{r.why}</div>
+                  <h3><img src={r.icon} alt="" />{r.name}</h3>
+                  <p className="desc">{r.desc}</p>
+                  <div className="meta-row" style={{ marginTop: 0 }}>
+                    {r.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                    <span>★ {r.stars}</span><span>⑂ {r.forks}</span>
+                  </div>
+                </div>
+                <div style={{ display: "flex", gap: 9, alignItems: "flex-start" }}>
+                  <StarButton />
+                  {r.hot && <Link className="star-btn" href="/explore?q=semantic">View</Link>}
+                </div>
+              </div>
+              {r.note && <div className="muted" style={{ textAlign: "right", fontSize: 12.5, marginTop: 10 }}>👤 {r.note}</div>}
+            </article>
+          ))}
+          <Link className="btn ghost" style={{ width: "100%" }} href="/trending">View More Recommendations →</Link>
+        </section>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <aside className="card">
+            <h3 style={{ fontSize: 16.5, marginBottom: 8 }}>📈 Your Learning Activity</h3>
+            {ACTIVITY.map((a) => (
+              <div key={a.title} className="activity-row">
+                <div className="grow">
+                  <b>{a.title}</b><p>{a.sub}</p>
+                  <div className="bar" style={{ height: 6 }}><i style={{ width: `${a.pct}%` }} /></div>
+                </div>
+                <Link className="star-btn" href="/learning">{a.btn}</Link>
+              </div>
+            ))}
+          </aside>
+          <aside className="card side-list">
+            <h3 style={{ fontSize: 16.5, marginBottom: 8 }}>🔖 Saved Bookmarks</h3>
+            {[["Deep Dive into Prompt Engineering in Python", "Guide • Saved 2 days ago"], ["facebook/react-native-ai", "Repository • Saved 4 days ago"], ["Building Scalable RAG Pipelines with LangChain", "Tutorial • Saved 1 week ago"], ["Docker Multi-Container Best Practices", "Article • Saved 1 week ago"]].map(([t, s]) => (
+              <div key={t} className="item"><b>{t}</b><p>{s}</p></div>
+            ))}
+            <Link className="see-all" href="/for-you" style={{ display: "inline-block", marginTop: 12 }}>View all bookmarks (14) →</Link>
+          </aside>
+          <aside className="card side-list">
+            <h3 style={{ fontSize: 16.5, marginBottom: 8 }}>👥 Trending in Your Network</h3>
+            <div className="item"><p><b style={{ color: "#fff" }}>Sarah Jenkins</b> and 3 others starred <b style={{ color: "#c4b5fd" }}>langchain-ai/langchain</b></p></div>
+            <div className="item"><p><b style={{ color: "#fff" }}>David Chen</b> contributed to <b style={{ color: "#c4b5fd" }}>vercel/next.js</b></p></div>
+            <div className="item"><p>Trending repo: <b style={{ color: "#c4b5fd" }}>ollama/ollama</b> (+1.2k stars today)</p></div>
+            <div className="item"><p><b style={{ color: "#fff" }}>Alex Rivera</b> opened a pull request in <b style={{ color: "#c4b5fd" }}>supabase/supabase</b></p></div>
+            <div className="item"><p>Active topics: <b style={{ color: "#c4b5fd" }}>LLMs, React Server Components, Rust</b></p></div>
+          </aside>
+        </div>
+      </div>
+    </Shell>
+  );
+}

@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "trace — Famous codebases, clearly mapped",
-  description: "Follow a structured path through real repositories, from your first file to your first pull request.",
+  title: "GitHub Learning Hub — Build. Learn. Grow.",
+  description: "Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.",
 };
 
 export default function RootLayout({ children }) {
