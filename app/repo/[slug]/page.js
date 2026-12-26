@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/Shell";
 import { StepMarkButton } from "@/components/ProgressActions";
 import { repositories, dashboardStages, repoPath, roadmap } from "@/lib/data";
+import { CodeXml, Square, Layers, Check, Lock, ArrowRight } from "lucide-react";
+const STAGE_ICONS = { Beginner: CodeXml, Intermediate: Square, Advanced: Layers };
 
 export function generateStaticParams() {
   return repositories.map((r) => ({ slug: r.slug }));
@@ -39,7 +41,7 @@ export default async function RepoPage({ params }) {
           <h2>{repo.nextLesson}</h2>
           <p>{isReact ? "How hooks work, lesson 2 of 4. About 12 minutes left." : `${repo.lessons} lessons, ${repo.hours} hours. ${repo.difficulty}.`}</p>
         </div>
-        <Link className="btn" href="/lesson/usestate">Resume lesson</Link>
+        <Link className="btn" href="/lesson/usestate">Resume lesson <ArrowRight size={15} /></Link>
       </section>
 
       <section className="dash-section">
@@ -47,7 +49,7 @@ export default async function RepoPage({ params }) {
         <div className="stages">
           {dashboardStages.map((s) => (
             <div key={s.title} className="stage-cell">
-              <span className="ic">{s.icon}</span>
+              <span className="ic">{(() => { const I = STAGE_ICONS[s.title] || Layers; return <I size={26} color="#c084fc" strokeWidth={1.9} />; })()}</span>
               <h3>{s.title}</h3>
               <p>{s.sub}</p>
               <div className="bar"><i style={{ width: `${s.progress}%` }} /></div>
@@ -63,13 +65,13 @@ export default async function RepoPage({ params }) {
           {repoPath.map((s) => (
             <div key={s.id} className="path-step">
               <div className={`path-dot${s.status === "current" ? " current" : ""}${s.status === "locked" ? " locked" : ""}`}>
-                {s.status === "completed" ? "✓" : s.status === "locked" ? "🔒" : s.n}
+                {s.status === "completed" ? <Check size={22} strokeWidth={3} /> : s.status === "locked" ? <Lock size={18} /> : s.n}
               </div>
               <div className="num">{s.n}</div>
               <div className="ttl">{s.title}</div>
-              {s.status === "completed" && <span className="path-btn done">✓ Completed</span>}
+              {s.status === "completed" && <span className="path-btn done"><Check size={14} /> Completed</span>}
               {s.status === "current" && <StepMarkButton stepId={s.id} />}
-              {s.status === "locked" && <span className="path-btn locked">Locked</span>}
+              {s.status === "locked" && <span className="path-btn locked"><Lock size={12} /> Locked</span>}
             </div>
           ))}
         </div>

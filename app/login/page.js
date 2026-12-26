@@ -12,7 +12,7 @@ export default function Login() {
           <section className="login-left">
             <h1>Build. <span className="grad">Learn.</span> Grow.</h1>
             <p>Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.</p>
-            <img src={IMG["login-cat"]} alt="Octocat coding on a rock under a purple moon" />
+            <img src={IMG["hero-cat"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
           </section>
           <section className="login-right">
             <div className="brand"><GithubMark /> GitHub <span className="grad-p">Developer Learning Hub</span></div>

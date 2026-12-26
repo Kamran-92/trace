@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { StarButton } from "@/components/Widgets";
 import { IMG } from "@/lib/images";
+import { Sparkles, Star, GitFork, User, TrendingUp, Bookmark, Users, ArrowRight } from "lucide-react";
 
 const RECS = [
   { why: "Based on your interest in AI & Machine Learning", icon: IMG["repo-icon-1"], name: "microsoft/semantic-kernel", desc: "Build AI agents with ease using LLMs and semantic prompt templates.", tags: ["Python", "AI", "Agents"], stars: "83.2k", forks: "12.4k", hot: true, note: "Sarah Jenkins and 2 others starred this" },
@@ -24,7 +25,7 @@ export default function ForYou() {
     <Shell active="For You">
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 26, alignItems: "center", marginBottom: 26 }}>
         <div>
-          <h1 className="page-title" style={{ fontSize: 33 }}>Welcome back, <span className="grad-p">Alex!</span> 👋</h1>
+          <h1 className="page-title" style={{ fontSize: 33 }}>Welcome back, <span className="grad-p">Alex!</span></h1>
           <p className="muted">Here’s what’s happening across your network and recommended for you today.</p>
         </div>
         <section className="contrib-graph">
@@ -39,13 +40,13 @@ export default function ForYou() {
             </div>
             <div className="graph">{cells.map((c, i) => <i key={i} className={c} />)}</div>
           </div>
-          <div style={{ textAlign: "right", color: "var(--dim)", fontSize: 11.5, marginTop: 8 }}>Less &nbsp;▦▦▦▦&nbsp; More</div>
+          <div style={{ textAlign: "right", color: "var(--dim)", fontSize: 11.5, marginTop: 8 }}>Less &nbsp;<span className="legend-cells"><i /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /></span>&nbsp; More</div>
         </section>
       </div>
 
       <div className="two-col">
         <section className="card">
-          <h2 style={{ fontSize: 18, marginBottom: 16 }}>✦ Recommended Repositories for You</h2>
+          <h2 className="with-ic" style={{ fontSize: 18, marginBottom: 16 }}><Sparkles size={18} color="#c084fc" /> Recommended Repositories for You</h2>
           <div className="chips" style={{ marginBottom: 18 }}>
             {["All", "AI & Machine Learning", "Web Development", "DevOps", "Python", "TypeScript"].map((c, i) => (
               <Link key={c} href="/for-you" className={`chip${i === 0 ? " on" : ""}`} style={{ padding: "5px 14px", fontSize: 13 }}>{c}</Link>
@@ -60,7 +61,7 @@ export default function ForYou() {
                   <p className="desc">{r.desc}</p>
                   <div className="meta-row" style={{ marginTop: 0 }}>
                     {r.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                    <span>★ {r.stars}</span><span>⑂ {r.forks}</span>
+                    <span className="with-ic"><Star size={13} fill="currentColor" /> {r.stars}</span><span className="with-ic"><GitFork size={13} /> {r.forks}</span>
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 9, alignItems: "flex-start" }}>
@@ -68,15 +69,15 @@ export default function ForYou() {
                   {r.hot && <Link className="star-btn" href="/explore?q=semantic">View</Link>}
                 </div>
               </div>
-              {r.note && <div className="muted" style={{ textAlign: "right", fontSize: 12.5, marginTop: 10 }}>👤 {r.note}</div>}
+              {r.note && <div className="muted" style={{ textAlign: "right", fontSize: 12.5, marginTop: 10 }}><User size={13} /> {r.note}</div>}
             </article>
           ))}
-          <Link className="btn ghost" style={{ width: "100%" }} href="/trending">View More Recommendations →</Link>
+          <Link className="btn ghost" style={{ width: "100%" }} href="/trending">View More Recommendations <ArrowRight size={14} /></Link>
         </section>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <aside className="card">
-            <h3 style={{ fontSize: 16.5, marginBottom: 8 }}>📈 Your Learning Activity</h3>
+            <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><TrendingUp size={17} color="#a855f7" /> Your Learning Activity</h3>
             {ACTIVITY.map((a) => (
               <div key={a.title} className="activity-row">
                 <div className="grow">
@@ -88,14 +89,14 @@ export default function ForYou() {
             ))}
           </aside>
           <aside className="card side-list">
-            <h3 style={{ fontSize: 16.5, marginBottom: 8 }}>🔖 Saved Bookmarks</h3>
+            <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><Bookmark size={17} color="#a855f7" /> Saved Bookmarks</h3>
             {[["Deep Dive into Prompt Engineering in Python", "Guide • Saved 2 days ago"], ["facebook/react-native-ai", "Repository • Saved 4 days ago"], ["Building Scalable RAG Pipelines with LangChain", "Tutorial • Saved 1 week ago"], ["Docker Multi-Container Best Practices", "Article • Saved 1 week ago"]].map(([t, s]) => (
               <div key={t} className="item"><b>{t}</b><p>{s}</p></div>
             ))}
-            <Link className="see-all" href="/for-you" style={{ display: "inline-block", marginTop: 12 }}>View all bookmarks (14) →</Link>
+            <Link className="see-all" href="/for-you" style={{ display: "inline-block", marginTop: 12 }}>View all bookmarks (14) <ArrowRight size={13} /></Link>
           </aside>
           <aside className="card side-list">
-            <h3 style={{ fontSize: 16.5, marginBottom: 8 }}>👥 Trending in Your Network</h3>
+            <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><Users size={17} color="#a855f7" /> Trending in Your Network</h3>
             <div className="item"><p><b style={{ color: "#fff" }}>Sarah Jenkins</b> and 3 others starred <b style={{ color: "#c4b5fd" }}>langchain-ai/langchain</b></p></div>
             <div className="item"><p><b style={{ color: "#fff" }}>David Chen</b> contributed to <b style={{ color: "#c4b5fd" }}>vercel/next.js</b></p></div>
             <div className="item"><p>Trending repo: <b style={{ color: "#c4b5fd" }}>ollama/ollama</b> (+1.2k stars today)</p></div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IMG } from "@/lib/images";
+import { House, Flame, LayoutGrid, Map, GraduationCap, Heart, Star, Search, Bell, Plus, ChevronDown, User, FolderGit2, Users, ArrowRight } from "lucide-react";
 
 export function GithubMark() {
   return (
@@ -21,35 +22,35 @@ export function TopNav({ badge, backToHub, searchPlaceholder }) {
     <header className="topnav">
       <Logo badge={badge} />
       <nav className="top-links">
-        <Link href="/categories" className="pill-active">Explore ⌄</Link>
-        <Link href="/learning">Learn ⌄</Link>
+        <Link href="/categories" className="pill-active">Explore <ChevronDown size={14} /></Link>
+        <Link href="/learning">Learn <ChevronDown size={14} /></Link>
         <Link href="/roadmaps">Roadmaps</Link>
         <Link href="/trending">Trending</Link>
         <Link href="/categories">Topics</Link>
-        <Link href="/for-you">More ⌄</Link>
+        <Link href="/for-you">More <ChevronDown size={14} /></Link>
       </nav>
       <form className="top-search" action="/explore" method="get">
-        <span aria-hidden="true">⌕</span>
+        <Search size={16} aria-hidden="true" />
         <input name="q" placeholder={searchPlaceholder || "Search repositories, topics, or developers..."} aria-label="Search" />
         <span className="kbd">/</span>
       </form>
-      <button className="icon-btn" aria-label="Notifications">🔔<span className="dotn" /></button>
-      <button className="icon-btn" aria-label="Create new">＋⌄</button>
+      <button className="icon-btn" aria-label="Notifications"><Bell size={19} /><span className="dotn" /></button>
+      <button className="icon-btn" aria-label="Create new"><Plus size={19} /><ChevronDown size={13} /></button>
       {backToHub
-        ? <Link href="/" style={{ fontWeight: 600, whiteSpace: "nowrap" }}>Back to Hub →</Link>
+        ? <Link href="/" style={{ fontWeight: 600, whiteSpace: "nowrap" }}>Back to Hub <ArrowRight size={15} /></Link>
         : <img className="avatar" src={IMG["avatar"]} alt="Your profile" />}
     </header>
   );
 }
 
 const SIDE = [
-  { label: "Home", href: "/", icon: "⌂" },
-  { label: "Trending", href: "/trending", icon: "🔥" },
-  { label: "Categories", href: "/categories", icon: "⊞" },
-  { label: "Roadmaps", href: "/roadmaps", icon: "🗺" },
-  { label: "Learning", href: "/learning", icon: "🎓" },
-  { label: "Open Source", href: "/open-source", icon: "♡" },
-  { label: "For You", href: "/for-you", icon: "★" },
+  { label: "Home", href: "/", Icon: House },
+  { label: "Trending", href: "/trending", Icon: Flame },
+  { label: "Categories", href: "/categories", Icon: LayoutGrid },
+  { label: "Roadmaps", href: "/roadmaps", Icon: Map },
+  { label: "Learning", href: "/learning", Icon: GraduationCap },
+  { label: "Open Source", href: "/open-source", Icon: Heart },
+  { label: "For You", href: "/for-you", Icon: Star },
 ];
 
 export function Sidebar({ active }) {
@@ -58,7 +59,7 @@ export function Sidebar({ active }) {
       <nav className="side-nav">
         {SIDE.map((n) => (
           <Link key={n.label} href={n.href} className={active === n.label ? "active" : ""}>
-            <span className="ic">{n.icon}</span>{n.label}
+            <span className="ic"><n.Icon size={18} strokeWidth={2} /></span>{n.label}
           </Link>
         ))}
       </nav>
@@ -69,11 +70,11 @@ export function Sidebar({ active }) {
       </div>
       <img className="side-mountains" src={IMG["sidebar-mountains"]} alt="" />
       <div className="side-stats">
-        <div className="row"><span className="ic">👤</span><div><b>100M+</b><span>Developers</span></div></div>
-        <div className="row"><span className="ic">🗂</span><div><b>420M+</b><span>Repositories</span></div></div>
-        <div className="row"><span className="ic">👥</span><div><b style={{ fontSize: 13.5, paddingTop: 3 }}>A Global Community</b></div></div>
+        <div className="row"><span className="ic"><User size={20} /></span><div><b>100M+</b><span>Developers</span></div></div>
+        <div className="row"><span className="ic"><FolderGit2 size={20} /></span><div><b>420M+</b><span>Repositories</span></div></div>
+        <div className="row"><span className="ic"><Users size={20} /></span><div><b style={{ fontSize: 13.5, paddingTop: 3 }}>A Global Community</b></div></div>
       </div>
-      <div className="side-foot"><span className="heart">♥</span><span>Built for developers.<br />Powered by open source.</span></div>
+      <div className="side-foot"><span className="heart"><Heart size={14} fill="currentColor" /></span><span>Built for developers.<br />Powered by open source.</span></div>
     </aside>
   );
 }
@@ -98,7 +99,7 @@ export function RepoCard({ repo }) {
       <p className="desc">{repo.description}</p>
       <div className="repo-meta">
         <span><span className="dot" style={{ background: repo.langColor }} />{repo.language}</span>
-        <span>★ {repo.starsLabel}</span>
+        <span className="with-ic"><Star size={14} fill="currentColor" /> {repo.starsLabel}</span>
       </div>
       <div className="repo-foot">
         <span className={repo.difficulty === "Beginner friendly" ? "green" : ""}>{repo.difficulty}</span>

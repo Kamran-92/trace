@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { IMG } from "@/lib/images";
+import { Search, Flame, Star, GitFork, Brain, CodeXml, BarChart3, Cloud, Smartphone, ShieldCheck, Gamepad2, Box, MoreHorizontal, Laptop, Code, Cpu, Settings, Trophy, Check, Play, Lock, Medal, ArrowRight, GraduationCap, Shapes, Compass } from "lucide-react";
 
 const TRENDING = [
   { name: "microsoft/semantic-kernel", desc: "Build AI agents with ease", stars: "83.2k", forks: "12.4k", icon: IMG["repo-icon-1"], href: "/explore?q=semantic" },
@@ -10,28 +11,28 @@ const TRENDING = [
   { name: "docker/compose", desc: "Define and run multi-container apps", stars: "74.1k", forks: "16.3k", icon: IMG["repo-icon-5"], href: "/explore?q=docker" },
 ];
 const CATS = [
-  ["🧠", "AI & Machine Learning"], ["</>", "Web Development"], ["📊", "Data Science"],
-  ["☁️", "DevOps & Cloud"], ["📱", "Mobile Development"], ["🛡", "Security"],
-  ["🎮", "Game Development"], ["⬡", "Blockchain"], ["···", "Others"],
+  [Brain, "AI & Machine Learning", "#a855f7"], [CodeXml, "Web Development", "#22d3ee"], [BarChart3, "Data Science", "#38bdf8"],
+  [Cloud, "DevOps & Cloud", "#38bdf8"], [Smartphone, "Mobile Development", "#ec4899"], [ShieldCheck, "Security", "#22c55e"],
+  [Gamepad2, "Game Development", "#a855f7"], [Box, "Blockchain", "#3b82f6"], [MoreHorizontal, "Others", "#c4b5fd"],
 ];
 const STAGES = [
-  { node: "✓", cls: "done", icon: "💻", title: "1. Foundation", sub: "Git, GitHub & Basics" },
-  { node: "✓", cls: "blue", icon: "🐍", title: "2. Core Development", sub: "Python, JavaScript, etc." },
-  { node: "▶", cls: "play", icon: "🧩", title: "3. Advanced Concepts", sub: "System Design, DSA", current: true },
-  { node: "🔒", cls: "", icon: "⚙️", title: "4. Specialization", sub: "AI, Cloud, or Full Stack" },
-  { node: "★", cls: "gold", icon: "🏆", title: "5. Be a Pro", sub: "Contribute & Build" },
+  { Node: Check, cls: "done", Icon: Laptop, color: "#e2e8f0", title: "1. Foundation", sub: "Git, GitHub & Basics" },
+  { Node: Check, cls: "blue", Icon: Code, color: "#facc15", title: "2. Core Development", sub: "Python, JavaScript, etc." },
+  { Node: Play, cls: "play", Icon: Cpu, color: "#22d3ee", title: "3. Advanced Concepts", sub: "System Design, DSA", current: true },
+  { Node: Lock, cls: "", Icon: Settings, color: "#cbd5e1", title: "4. Specialization", sub: "AI, Cloud, or Full Stack" },
+  { Node: Medal, cls: "gold", Icon: Trophy, color: "#fbbf24", title: "5. Be a Pro", sub: "Contribute & Build" },
 ];
 
 export default function Home() {
   return (
     <Shell active="Home">
       <section className="hero">
-        <img className="hero-img" src={IMG["hero-home"]} alt="Octocat coding on a rock under a full moon" />
+        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
           <h1>Build. <span className="grad">Learn.</span> Grow.</h1>
           <p>Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.</p>
           <form className="searchbar" action="/explore" method="get">
-            <span aria-hidden="true">⌕&nbsp;</span>
+            <Search size={17} aria-hidden="true" />
             <input name="q" placeholder="Search repositories..." aria-label="Search repositories" />
             <button className="btn" type="submit">Search</button>
           </form>
@@ -39,28 +40,32 @@ export default function Home() {
             {["AI", "Web Development", "Machine Learning", "DevOps", "Data Science"].map((c) => (
               <Link key={c} className="chip" href={`/explore?q=${encodeURIComponent(c)}`}>{c}</Link>
             ))}
-            <Link className="chip" href="/categories">More →</Link>
+            <Link className="chip" href="/categories">More <ArrowRight size={13} /></Link>
           </div>
+        </div>
+        <div className="hero-bubble">
+          <b>Open Source</b>
+          <span>Build a better tomorrow<br />— together. 💜</span>
         </div>
       </section>
 
       <div className="home-grid">
         <section className="card">
-          <div className="panel-head"><h2>🔥 Trending Repositories</h2><Link className="see-all" href="/trending">See all →</Link></div>
+          <div className="panel-head"><h2><Flame size={20} color="#f97316" fill="#f97316" /> Trending Repositories</h2><Link className="see-all" href="/trending">See all <ArrowRight size={13} /></Link></div>
           {TRENDING.map((r, i) => (
             <Link key={r.name} href={r.href} className="trend-row">
               <span className="rank">{i + 1}</span>
               <img src={r.icon} alt="" />
               <span><span className="name">{r.name}</span><br /><span className="desc">{r.desc}</span></span>
-              <span className="nums"><span>★ {r.stars}</span><span>⑂ {r.forks}</span></span>
+              <span className="nums"><span className="with-ic"><Star size={13} fill="currentColor" /> {r.stars}</span><span className="with-ic"><GitFork size={13} /> {r.forks}</span></span>
             </Link>
           ))}
         </section>
         <section className="card">
-          <div className="panel-head"><h2>🧩 Browse by Category</h2><Link className="see-all" href="/categories">See all →</Link></div>
+          <div className="panel-head"><h2><Shapes size={19} color="#fb923c" /> Browse by Category</h2><Link className="see-all" href="/categories">See all <ArrowRight size={13} /></Link></div>
           <div className="cat-grid">
-            {CATS.map(([icon, label]) => (
-              <Link key={label} href="/categories" className="tile"><span className="ic">{icon}</span>{label}</Link>
+            {CATS.map(([Icon, label, color]) => (
+              <Link key={label} href="/categories" className="tile"><span className="ic"><Icon size={27} color={color} strokeWidth={1.9} /></span>{label}</Link>
             ))}
           </div>
         </section>
@@ -70,26 +75,26 @@ export default function Home() {
         <section className="card">
           <div className="panel-head" style={{ marginBottom: 4 }}>
             <div>
-              <h2>🟣 Developer Learning Roadmap</h2>
+              <h2><Compass size={20} color="#a855f7" /> Developer Learning Roadmap</h2>
               <p className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>Your step-by-step guide to master development skills, from beginner to expert.</p>
             </div>
-            <Link className="btn small" href="/roadmaps">View Full Roadmap →</Link>
+            <Link className="btn small" href="/roadmaps">View Full Roadmap <ArrowRight size={14} /></Link>
           </div>
           <div className="stage-row">
             {STAGES.map((s) => (
               <div key={s.title} className={`stage-cell${s.current ? " current" : ""}`}>
-                <span className={`node ${s.cls}`}>{s.node}</span>
-                <span className="ic">{s.icon}</span>
+                <span className={`node ${s.cls}`}><s.Node size={14} strokeWidth={3} fill={s.cls === "play" ? "currentColor" : "none"} /></span>
+                <span className="ic"><s.Icon size={28} color={s.color} strokeWidth={1.8} /></span>
                 <h3>{s.title}</h3><p>{s.sub}</p>
               </div>
             ))}
           </div>
         </section>
         <aside className="card learn-side">
-          <h3>🎓 GitHub Learning</h3>
+          <h3><GraduationCap size={17} color="#38bdf8" /> GitHub Learning</h3>
           <p>Free courses, tutorials, and projects to level up your skills.</p>
-          <img src={IMG["learning-thumb"]} alt="GitHub Learning course preview" />
-          <Link className="btn ghost small" href="/learning">Start Learning →</Link>
+          <span className="thumb-wrap"><img src={IMG["learning-thumb"]} alt="GitHub Learning course preview" /><span className="thumb-play"><Play size={16} fill="currentColor" /></span></span>
+          <Link className="btn ghost small" href="/learning">Start Learning <ArrowRight size={14} /></Link>
         </aside>
       </div>
     </Shell>

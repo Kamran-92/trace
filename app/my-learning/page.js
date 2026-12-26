@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AppShell } from "@/components/Shell";
 import { myLearning, repositories } from "@/lib/data";
+import { Pin, Plus, Clock, TrendingUp, Check, ArrowRight, Target, Flame } from "lucide-react";
 
 const active = ["react", "nextjs"].map((s) => repositories.find((r) => r.slug === s));
 
@@ -17,18 +18,18 @@ export default function MyLearning() {
       <div className="learn-grid">
         <div className="learn-col">
           <section className="card plan-card">
-            <h2>Today’s plan</h2>
+            <h2 className="with-ic"><Target size={18} color="#a855f7" /> Today’s plan</h2>
             {myLearning.plan.map((p) => (
               <div key={p.title} className="list-row">
                 <span><span className="t">{p.title}</span><span className="s" style={{ display: "block" }}>{p.sub}</span></span>
-                <span className="r dark">{p.time}</span>
+                <span className="r dark with-ic"><Clock size={12} /> {p.time}</span>
               </div>
             ))}
             <Link className="btn" href="/lesson/usestate" style={{ marginTop: 26 }}>Start today’s plan</Link>
           </section>
 
           <section className="card plan-card challenge">
-            <h2>Daily source challenge</h2>
+            <h2 className="with-ic"><Flame size={18} color="#f97316" fill="#f97316" /> Daily source challenge</h2>
             <h3>Find where React schedules an update</h3>
             <p>Intermediate, about 20 min. 7 hours left today.</p>
             <Link className="btn" href="/lesson/usestate">Solve challenge</Link>
@@ -37,18 +38,18 @@ export default function MyLearning() {
 
         <div className="learn-col">
           <section className="card plan-card">
-            <h2>Pinned repositories</h2>
+            <h2 className="with-ic"><Pin size={17} color="#a855f7" /> Pinned repositories</h2>
             {myLearning.pinned.map((p) => (
               <Link key={p.slug} href={`/repo/${p.slug}`} className="list-row">
                 <span><span className="t">{p.name}</span><span className="s" style={{ display: "block" }}>{p.sub}</span></span>
                 <span className="r dark">{p.pct}</span>
               </Link>
             ))}
-            <Link href="/explore"><button className="pin-btn">+ Pin a repository</button></Link>
+            <Link href="/explore"><button className="pin-btn"><Plus size={15} /> Pin a repository</button></Link>
           </section>
 
           <section className="card plan-card">
-            <h2>Trending articles</h2>
+            <h2 className="with-ic"><TrendingUp size={18} color="#a855f7" /> Trending articles</h2>
             {myLearning.articles.map((a) => (
               <div key={a.title} className="list-row">
                 <span><span className="t">{a.title}</span><span className="s" style={{ display: "block" }}>{a.when}</span></span>
@@ -68,7 +69,7 @@ export default function MyLearning() {
               <div className="bar"><i style={{ width: `${repo.progress}%` }} /></div>
               <div className="foot">
                 <span>{repo.progress}% complete</span>
-                <Link className={`btn${i === 0 ? " ghost" : ""}`} href={repo.slug === "react" ? "/lesson/usestate" : `/repo/${repo.slug}`}>Continue</Link>
+                <Link className={`btn${i === 0 ? " ghost" : ""}`} href={repo.slug === "react" ? "/lesson/usestate" : `/repo/${repo.slug}`}>Continue <ArrowRight size={14} /></Link>
               </div>
             </div>
           ))}
@@ -102,7 +103,7 @@ export default function MyLearning() {
           <div key={m.title} className="road-item">
             <span className="road-dot" />
             <span><span className="t">{m.title}</span><span className="s" style={{ display: "block" }}>{m.sub}</span></span>
-            <span className="st" style={{ color: "var(--green)" }}>Completed</span>
+            <span className="st with-ic" style={{ color: "var(--green)" }}><Check size={13} /> Completed</span>
           </div>
         ))}
       </section>

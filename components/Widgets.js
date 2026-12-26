@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Star, Mail, Lock, Eye, EyeOff } from "lucide-react";
 
 export function StarButton({ label = "Star" }) {
   const [starred, setStarred] = useState(false);
   return (
     <button type="button" className={`star-btn${starred ? " starred" : ""}`} onClick={() => setStarred(!starred)}>
-      ★ {starred ? "Starred" : label}
+      <Star size={14} fill={starred ? "currentColor" : "none"} /> {starred ? "Starred" : label}
     </button>
   );
 }
@@ -20,14 +21,14 @@ export function LoginForm() {
     <form onSubmit={submit}>
       <div className="field">
         <label htmlFor="email">Email address</label>
-        <div className="in"><span>✉</span><input id="email" type="email" placeholder="name@example.com" autoComplete="email" /></div>
+        <div className="in"><Mail size={16} /><input id="email" type="email" placeholder="name@example.com" autoComplete="email" /></div>
       </div>
       <div className="field">
         <label htmlFor="password">Password</label>
         <div className="in">
-          <span>🔒</span>
+          <Lock size={16} />
           <input id="password" type={show ? "text" : "password"} placeholder="••••••••" autoComplete="current-password" />
-          <button type="button" className="icon-btn" aria-label="Show password" onClick={() => setShow(!show)}>👁</button>
+          <button type="button" className="icon-btn" aria-label="Show password" onClick={() => setShow(!show)}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button>
         </div>
       </div>
       <div className="form-row">

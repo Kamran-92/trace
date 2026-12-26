@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppShell, RepoCard } from "@/components/Shell";
 import { repositories } from "@/lib/data";
+import { Search, Compass } from "lucide-react";
 
 const LANGS = ["JavaScript", "TypeScript", "C", "Go", "Python"];
 const DIFFS = ["Beginner friendly", "Intermediate", "Advanced"];
@@ -37,8 +38,8 @@ export default function Explore() {
 
   return (
     <AppShell active="Explore">
-      <h1 className="page-title">Explore repositories</h1>
-      <input className="explore-search" placeholder="Search by name or topic" value={q} onChange={(e) => setQ(e.target.value)} />
+      <h1 className="page-title with-ic"><Compass size={30} color="#a855f7" /> Explore repositories</h1>
+      <div className="explore-search-wrap"><Search size={18} /><input className="explore-search" placeholder="Search by name or topic" value={q} onChange={(e) => setQ(e.target.value)} /></div>
       <div className="explore-grid">
         <aside className="filters">
           <h3>Language</h3>

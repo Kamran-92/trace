@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Logo } from "@/components/Shell";
 import { LessonCompleteButton } from "@/components/ProgressActions";
 import { lessons } from "@/lib/data";
+import { ArrowRight, ArrowLeft, Clock, Check, Lock, Play } from "lucide-react";
 
 export function generateStaticParams() {
   return Object.keys(lessons).map((slug) => ({ slug }));
@@ -22,7 +23,7 @@ export default async function LessonPage({ params }) {
           <Link href="/repo/react" className="active">Roadmaps</Link>
           <Link href="/my-learning">My learning</Link>
         </nav>
-        <Link className="btn" href="/explore">Get started →</Link>
+        <Link className="btn" href="/explore">Get started <ArrowRight size={15} /></Link>
       </header>
 
       <div className="lesson-grid">
@@ -33,9 +34,9 @@ export default async function LessonPage({ params }) {
               <span className={`road-dot${item.status === "In progress" ? " now" : ""}${item.status === "Locked" ? " locked" : ""}`} />
               <span>
                 <span className="t">{item.title}</span>
-                <span className="s" style={{ display: "block" }}>{item.time}</span>
+                <span className="s with-ic" style={{ display: "flex" }}><Clock size={11} /> {item.time}</span>
               </span>
-              <span className="st" style={item.status === "Completed" ? { color: "var(--green)" } : {}}>{item.status}</span>
+              <span className="st with-ic" style={item.status === "Completed" ? { color: "var(--green)" } : {}}>{item.status === "Completed" ? <Check size={12} /> : item.status === "Locked" ? <Lock size={11} /> : <Play size={11} />}{item.status}</span>
             </div>
           ))}
         </aside>
@@ -53,7 +54,7 @@ export default async function LessonPage({ params }) {
             <div className="note">{lesson.sourceNote}</div>
           </div>
           <div className="lesson-foot">
-            <Link className="btn ghost" href="/repo/react">Previous: {lesson.previous}</Link>
+            <Link className="btn ghost" href="/repo/react"><ArrowLeft size={15} /> Previous: {lesson.previous}</Link>
             <LessonCompleteButton lessonId={lesson.slug} />
           </div>
         </main>
