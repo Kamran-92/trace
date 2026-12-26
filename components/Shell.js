@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { IMG } from "@/lib/images";
 import Avatar from "@/components/Avatar";
+import { SidebarAuth } from "@/components/Widgets";
 import { House, Flame, LayoutGrid, Map, GraduationCap, Heart, Star, Search, Bell, Plus, ChevronDown, User, FolderGit2, Users, ArrowRight } from "lucide-react";
 
 export function GithubMark() {
@@ -67,7 +68,7 @@ export function Sidebar({ active }) {
       <div className="join-card">
         <h4>Join the community</h4>
         <p>Discover. Learn. Build. Together.</p>
-        <Link className="signin-pill" href="/login"><GithubMark /><span>Sign in with GitHub</span></Link>
+        <SidebarAuth />
       </div>
       <img className="side-mountains" src={IMG["sidebar-mountains"]} alt="" />
       <div className="side-stats">

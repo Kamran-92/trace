@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TopNav, GithubMark } from "@/components/Shell";
-import { LoginForm } from "@/components/Widgets";
+import { AuthPanel } from "@/components/Widgets";
 import { IMG } from "@/lib/images";
 
 export default function Login() {
@@ -18,11 +18,7 @@ export default function Login() {
             <div className="brand"><GithubMark /> GitHub <span className="grad-p">Developer Learning Hub</span></div>
             <h2>Welcome Back</h2>
             <p className="sub">Sign in to access your developer learning dashboard</p>
-            <Link className="oauth primary" href="/my-learning"><GithubMark /> Sign in with GitHub</Link>
-            <Link className="oauth" href="/my-learning"><span style={{ fontWeight: 800 }}><span style={{ color: "#4285f4" }}>G</span></span> Continue with Google</Link>
-            <div className="divider">or continue with email</div>
-            <LoginForm />
-            <p className="login-foot">Don’t have an account? <Link href="/login">Create an account</Link></p>
+            <AuthPanel />
           </section>
         </div>
       </main>

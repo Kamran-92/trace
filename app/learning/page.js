@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RequireAuth } from "@/components/Auth";
 import { Shell } from "@/components/Shell";
 import { IMG } from "@/lib/images";
 import { Clock, Flame, Award, Zap, Trophy, Search, Star, ArrowRight } from "lucide-react";
@@ -14,6 +15,7 @@ const COURSES = [
 
 export default function Learning() {
   return (
+    <RequireAuth>
     <Shell active="Learning">
       <h1 className="page-title" style={{ fontSize: 29 }}>Learning &amp; Courses Hub</h1>
       <p className="page-sub">Master essential developer skills with hands-on courses, interactive labs, and paths.</p>
@@ -89,5 +91,6 @@ export default function Learning() {
         ))}
       </div>
     </Shell>
+    </RequireAuth>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RequireAuth } from "@/components/Auth";
 import { Shell } from "@/components/Shell";
 import { IMG } from "@/lib/images";
 import Avatar from "@/components/Avatar";
@@ -24,6 +25,7 @@ const EVENTS = [
 
 export default function OpenSource() {
   return (
+    <RequireAuth>
     <Shell active="Open Source">
       <section className="hero" style={{ minHeight: 265 }}>
         <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
@@ -98,5 +100,6 @@ export default function OpenSource() {
         </aside>
       </div>
     </Shell>
+    </RequireAuth>
   );
 }

@@ -1,4 +1,5 @@
 import "./globals.css";
+import { AuthProvider } from "@/components/Auth";
 
 export const metadata = {
   title: "GitHub Learning Hub — Build. Learn. Grow.",
@@ -10,7 +11,7 @@ export default function RootLayout({ children }) {
   // bis_skin_checked before React loads, causing false hydration errors.
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning><AuthProvider>{children}</AuthProvider></body>
     </html>
   );
 }

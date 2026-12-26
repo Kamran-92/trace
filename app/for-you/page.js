@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RequireAuth } from "@/components/Auth";
 import { Shell } from "@/components/Shell";
 import { StarButton } from "@/components/Widgets";
 import Avatar from "@/components/Avatar";
@@ -22,6 +23,7 @@ export default function ForYou() {
     return v > 0.82 ? "l4" : v > 0.62 ? "l3" : v > 0.42 ? "l2" : v > 0.24 ? "l1" : "";
   });
   return (
+    <RequireAuth>
     <Shell active="For You">
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 26, alignItems: "center", marginBottom: 26 }}>
         <div>
@@ -107,5 +109,6 @@ export default function ForYou() {
         </div>
       </div>
     </Shell>
+    </RequireAuth>
   );
 }

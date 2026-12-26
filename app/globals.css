@@ -276,6 +276,8 @@ img{display:block}
 .login-foot{text-align:center;color:var(--muted);font-size:14px;margin-top:24px}
 .login-foot a{color:#c084fc;font-weight:600}
 .demo-note{margin-top:16px;border:1px solid #155e6b;background:rgba(8,47,58,.4);color:#a5f3fc;border-radius:11px;padding:12px 15px;font-size:13.5px;text-align:center}
+.demo-note.auth-error{border-color:#7f1d3a;background:rgba(69,10,32,.45);color:#fda4af}
+.oauth:disabled,.signin-btn:disabled{opacity:.6;cursor:wait}
 /* explore / repo / lesson / my-learning (dark restyle) */
 .explore-search{width:100%;background:#12122b;border:1px solid var(--line2);border-radius:13px;padding:15px 20px;font-size:16px;outline:0;margin-bottom:26px}
 .explore-grid{display:grid;grid-template-columns:220px 1fr;gap:36px}
