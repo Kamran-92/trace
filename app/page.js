@@ -55,9 +55,7 @@ export default async function Home() {
           <span>Build a better tomorrow — together.</span>
           <span className="hero-bubble-heart" aria-hidden="true">♥</span>
         </div>
-      </section>
-
-      <div className="pathway-grid">
+        <div className="pathway-grid">
         <article className="pathway-card pathway-student">
           <img
             className="pathway-bg"
@@ -70,7 +68,7 @@ export default async function Home() {
               <GraduationCap size={46} strokeWidth={1.7} aria-hidden="true" />
               <CodeXml size={20} strokeWidth={2.2} className="pathway-icon-sub" aria-hidden="true" />
             </div>
-            <h2>FOR STUDENTS<br />&amp; LEARNERS</h2>
+            <h2>FOR STUDENTS &amp; LEARNERS</h2>
           </div>
           <p className="pathway-desc">
             Master CS foundations, follow career roadmaps, access GitHub
@@ -98,7 +96,7 @@ export default async function Home() {
               <Brain size={40} strokeWidth={1.7} aria-hidden="true" />
               <Video size={20} strokeWidth={2.1} className="pathway-icon-sub" aria-hidden="true" />
             </div>
-            <h2>FOR AI SKILLS<br />&amp; CREATORS</h2>
+            <h2>FOR AI SKILLS &amp; CREATORS</h2>
           </div>
           <p className="pathway-desc">
             Master AI video generation, AI UI/UX &amp; clean design,
@@ -113,7 +111,8 @@ export default async function Home() {
             </Link>
           </div>
         </article>
-      </div>
+        </div>
+      </section>
 
       <div className="home-grid">
         <section className="card">
