@@ -2,6 +2,7 @@ import Link from "next/link";
 import { IMG } from "@/lib/images";
 import Avatar from "@/components/Avatar";
 import { SidebarAuth } from "@/components/Widgets";
+import TopNavActions from "@/components/TopNavActions";
 import { House, Flame, LayoutGrid, Map, GraduationCap, Heart, Star, Search, Bell, Plus, ChevronDown, User, FolderGit2, Users, ArrowRight } from "lucide-react";
 
 export function GithubMark() {
@@ -36,11 +37,9 @@ export function TopNav({ badge, backToHub, searchPlaceholder }) {
         <input name="q" placeholder={searchPlaceholder || "Search repositories, topics, or developers..."} aria-label="Search" />
         <span className="kbd">/</span>
       </form>
-      <button className="icon-btn" aria-label="Notifications"><Bell size={19} /><span className="dotn" /></button>
-      <button className="icon-btn" aria-label="Create new"><Plus size={19} /><ChevronDown size={13} /></button>
       {backToHub
         ? <Link href="/" style={{ fontWeight: 600, whiteSpace: "nowrap" }}>Back to Hub <ArrowRight size={15} /></Link>
-        : <img className="avatar" src={IMG["avatar"]} alt="Your profile" />}
+        : <TopNavActions />}
     </header>
   );
 }
