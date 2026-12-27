@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Star, Mail, Lock, Eye, EyeOff, LogOut } from "lucide-react";
+import { Star, Mail, Lock, Eye, EyeOff, LogOut, LogIn } from "lucide-react";
 // Firebase is imported lazily inside handlers (client-side only) so that
 // lib/firebase.js Auth initialization never runs during server prerendering.
 async function firebaseAuth() {
@@ -37,7 +37,7 @@ export function SidebarAuth() {
   if (loading) return null;
   if (!user) {
     return (
-      <Link className="signin-pill" href="/login"><GithubIcon /><span>Sign in with GitHub</span></Link>
+      <Link className="signin-pill" href="/login"><LogIn size={17} aria-hidden="true" /><span>Sign in</span></Link>
     );
   }
   return (
