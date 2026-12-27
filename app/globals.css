@@ -673,3 +673,8 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .auth-form-wrap .signin-btn:hover{background:linear-gradient(92deg,#8b5cf6,#a855f7)}
 .auth-form-wrap .login-foot{font-size:15px;margin-top:28px;text-align:center}
 .auth-form-wrap .login-foot a{color:#a78bfa}
+
+/* Hero search: beautiful space between icon and text */
+.hero .searchbar{gap:12px;padding-left:22px}
+.hero .searchbar>svg{flex:0 0 auto;color:#cbd5e1}
+.hero .searchbar input{padding-left:2px}
