@@ -678,3 +678,14 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .hero .searchbar{gap:12px;padding-left:22px}
 .hero .searchbar>svg{flex:0 0 auto;color:#cbd5e1}
 .hero .searchbar input{padding-left:2px}
+
+/* Homepage hero — exactly as the 01-home picture */
+.hero-home{min-height:372px}
+.hero-home .hero-in{padding:44px 44px 34px;max-width:720px}
+.hero-home h1{font-size:56px}
+.hero-home p{font-size:18.5px;max-width:540px;margin:18px 0 26px;color:#e6ebf5}
+.hero-home .searchbar{max-width:620px}
+.hero-home .chips{margin-top:18px}
+.hero-home .chip{display:inline-flex;align-items:center;gap:6px}
+.hero-bubble-heart{display:block;text-align:right;color:#e879f9;font-size:13px;margin-top:2px}
+@media(max-width:760px){.hero-home{min-height:0}.hero-home .hero-in{padding:30px 20px}.hero-home h1{font-size:38px}}

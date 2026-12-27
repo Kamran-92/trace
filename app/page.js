@@ -34,21 +34,26 @@ export default async function Home() {
   return (
     <Shell active="Home">
       <section className="hero hero-home">
-        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
+        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
-          <span className="hero-badge">Dual Hub: Students &amp; AI Creators</span>
-          <h1>Build. <span className="hero-accent">Learn.</span> Master AI.</h1>
-          <p>Two pathways, one platform: Learn core computer science or master cutting-edge AI skills.</p>
+          <h1>Build. <span className="hero-accent">Learn.</span> Grow.</h1>
+          <p>Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.</p>
           <form className="searchbar" action="/explore" method="get">
             <Search size={17} aria-hidden="true" />
-            <input name="q" placeholder="Search repositories, roadmaps, AI video & UI/UX tools..." aria-label="Search repositories" />
+            <input name="q" placeholder="Search repositories..." aria-label="Search repositories" />
             <button className="btn" type="submit">Search</button>
           </form>
           <div className="chips">
-            {["AI", "Student Pack", "AI Video", "AI UI/UX & Design", "Roadmaps", "Open Source", "Clean AI Tools"].map((c, i) => (
-              <Link key={c} className={`chip${i === 0 ? " chip-active" : ""}`} href={c === "Roadmaps" ? "/roadmaps" : c === "Open Source" ? "/open-source" : `/explore?q=${encodeURIComponent(c)}`}>{c}</Link>
+            {["AI", "Web Development", "Machine Learning", "DevOps", "Data Science"].map((c) => (
+              <Link key={c} className="chip" href={`/explore?q=${encodeURIComponent(c)}`}>{c}</Link>
             ))}
+            <Link className="chip" href="/categories">More <ArrowRight size={13} aria-hidden="true" /></Link>
           </div>
+        </div>
+        <div className="hero-bubble">
+          <b>Open Source</b>
+          <span>Build a better tomorrow — together.</span>
+          <span className="hero-bubble-heart" aria-hidden="true">♥</span>
         </div>
       </section>
 
