@@ -27,8 +27,8 @@ export default function OpenSource() {
   return (
     <RequireAuth>
     <Shell active="Open Source">
-      <section className="hero" style={{ minHeight: 265 }}>
-        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
+      <section className="hero hero-home" style={{ minHeight: 265 }}>
+        <img className="hero-img" src="/img/hero-cat-ai.jpg" alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
           <h1 style={{ fontSize: 50 }}>Open <span className="grad-p">Source</span> Hub</h1>
           <p style={{ fontSize: 16.5 }}>Contribute, collaborate, and build the future together. Discover beginner-friendly issues, join community events, and make your first open source contribution.</p>
@@ -37,9 +37,9 @@ export default function OpenSource() {
             <Link className="btn ghost" href="/explore">Browse Projects</Link>
           </div>
           <div className="stat-pills">
-            <span className="stat-pill"><Clock size={14} color="#c084fc" /> 14.2k+ Active Issues</span>
-            <span className="stat-pill"><FolderGit2 size={14} color="#c084fc" /> 3.8k+ Participating Repos</span>
-            <span className="stat-pill"><Users size={14} color="#c084fc" /> 85k+ Contributors</span>
+            <span className="stat-pill"><Clock size={14} color="#38bdf8" /> 14.2k+ Active Issues</span>
+            <span className="stat-pill"><FolderGit2 size={14} color="#38bdf8" /> 3.8k+ Participating Repos</span>
+            <span className="stat-pill"><Users size={14} color="#38bdf8" /> 85k+ Contributors</span>
           </div>
         </div>
       </section>

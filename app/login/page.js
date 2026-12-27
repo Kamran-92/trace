@@ -27,7 +27,7 @@ export default function Login() {
           />
           <div className="auth-left-copy">
             <h1>
-              Build. <span className="auth-purple">Learn. Grow.</span>
+              Build. <span className="auth-accent">Learn. Grow.</span>
             </h1>
             <p>
               Discover trending repositories, follow learning paths, and explore

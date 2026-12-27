@@ -202,7 +202,7 @@ export function AuthPanel() {
         )}
         {mode === "login" && (
           <div className="form-row">
-            <label style={{ display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" style={{ accentColor: "#8b5cf6" }} checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember me</label>
+            <label style={{ display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" style={{ accentColor: "#2563eb" }} checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember me</label>
             <a href="#forgot" onClick={(e) => { e.preventDefault(); switchMode("reset"); }}>Forgot password?</a>
           </div>
         )}

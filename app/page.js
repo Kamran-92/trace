@@ -33,26 +33,22 @@ export default async function Home() {
     : TRENDING.map((r) => ({ ...r, owner: r.name.split("/")[0] }));
   return (
     <Shell active="Home">
-      <section className="hero">
+      <section className="hero hero-home">
         <img className="hero-img" src="/img/hero-cat-ai.jpg" alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
-          <h1>Build. <span className="grad">Learn.</span> Grow.</h1>
-          <p>Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.</p>
+          <span className="hero-badge">Dual Hub: Students &amp; AI Creators</span>
+          <h1>Build. <span className="hero-accent">Learn.</span> Master AI.</h1>
+          <p>Two pathways, one platform: Learn core computer science or master cutting-edge AI skills.</p>
           <form className="searchbar" action="/explore" method="get">
             <Search size={17} aria-hidden="true" />
-            <input name="q" placeholder="Search repositories..." aria-label="Search repositories" />
+            <input name="q" placeholder="Search repositories, roadmaps, AI video & UI/UX tools..." aria-label="Search repositories" />
             <button className="btn" type="submit">Search</button>
           </form>
           <div className="chips">
-            {["AI", "Web Development", "Machine Learning", "DevOps", "Data Science"].map((c) => (
-              <Link key={c} className="chip" href={`/explore?q=${encodeURIComponent(c)}`}>{c}</Link>
+            {["AI", "Student Pack", "AI Video", "AI UI/UX & Design", "Roadmaps", "Open Source", "Clean AI Tools"].map((c, i) => (
+              <Link key={c} className={`chip${i === 0 ? " chip-active" : ""}`} href={c === "Roadmaps" ? "/roadmaps" : c === "Open Source" ? "/open-source" : `/explore?q=${encodeURIComponent(c)}`}>{c}</Link>
             ))}
-            <Link className="chip" href="/categories">More <ArrowRight size={13} /></Link>
           </div>
-        </div>
-        <div className="hero-bubble">
-          <b>Open Source</b>
-          <span>Build a better tomorrow<br />— together. 💜</span>
         </div>
       </section>
 
