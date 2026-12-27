@@ -80,7 +80,9 @@ function authErrorMessage(error, provider) {
     case "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
       return "Firebase is not configured in this environment. Set the NEXT_PUBLIC_FIREBASE_* variables (see .env.local.example) and restart.";
     case "auth/network-request-failed": return "Network error. Check your connection and try again.";
-    default: return "Something went wrong. Please try again.";
+    default:
+      if (error?.message?.startsWith("Firebase is not configured")) return error.message;
+      return "Something went wrong. Please try again.";
   }
 }
 
