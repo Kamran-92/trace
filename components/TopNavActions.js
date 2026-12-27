@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Bell, Plus, ChevronDown, Map, Compass, GraduationCap, LayoutGrid, User, BookOpen, LogOut, LogIn, Settings } from "lucide-react";
 import { useAuth } from "@/components/Auth";
-import { IMG } from "@/lib/images";
 
 export default function TopNavActions() {
   const [open, setOpen] = useState(null);
@@ -38,7 +37,15 @@ export default function TopNavActions() {
         </div>
       )}
       <button className="avatar-btn" aria-label="Account menu" aria-haspopup="menu" aria-expanded={open === "profile"} onClick={() => toggle("profile")}>
-        <img className="avatar" src={user?.photoURL || IMG["avatar"]} alt="" />
+        {loading ? (
+          <span className="avatar avatar-placeholder" aria-hidden="true" />
+        ) : user ? (
+          user.photoURL
+            ? <img className="avatar" src={user.photoURL} alt="" />
+            : <span className="avatar avatar-initial" aria-hidden="true">{(user.displayName || user.email || "?").trim().charAt(0).toUpperCase()}</span>
+        ) : (
+          <span className="avatar avatar-guest" aria-hidden="true"><User size={19} /></span>
+        )}
       </button>
       {open === "profile" && (
         <div className="nav-dropdown" role="menu" aria-label="Account">
