@@ -574,3 +574,6 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .hero-home .btn:hover{background:#1d4ed8}
 .hero-home .btn.ghost{background:#0b1220;border:1px solid #334155}
 .hero-home .stat-pill{background:#0b1220;border:1px solid #334155;color:#e2e8f0}
+.hero-home{background:#08102e}
+.hero-home .hero-img{left:auto;width:68%;object-position:center 32%}
+.auth-left-art{object-position:center}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GithubMark } from "@/components/Shell";
 import { AuthPanel } from "@/components/Widgets";
+import { IMG } from "@/lib/images";
 
 export default function Login() {
   return (
@@ -22,8 +23,8 @@ export default function Login() {
         <section className="auth-left">
           <img
             className="auth-left-art"
-            src="/img/login-moon-cat.jpg"
-            alt="Cute developer cat with a laptop on a rocky peak under a glowing full moon"
+            src={IMG["hero-illustration"]}
+            alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon"
           />
           <div className="auth-left-copy">
             <h1>
