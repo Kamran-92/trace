@@ -1,79 +1,94 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
-import { Map, Monitor, Server, Bot, CodeXml, Layers, Check, Star, Lock, ArrowRight, Plus, Minus, Maximize, Medal } from "lucide-react";
+import { useAuth } from "@/components/Auth";
+import { readProgress } from "@/lib/progress";
+import { Brain, Monitor, Database, Layers, Infinity as InfinityIcon, BarChart3, Smartphone, Shield, CodeXml, Atom, FileCode2, Terminal, Network, Container, GitBranch, Search, ArrowRight, Check, Lock, Star } from "lucide-react";
 
+const ROLE = [
+  ["AI Engineer", 42, Brain], ["Frontend", 36, Monitor], ["Backend", 40, Database],
+  ["Full Stack", 48, Layers], ["DevOps", 32, InfinityIcon], ["Data Analyst", 28, BarChart3],
+  ["Android", 34, Smartphone], ["iOS", 30, Smartphone], ["Cybersecurity", 38, Shield],
+];
+const SKILL = [
+  ["Python", 24, CodeXml], ["React", 28, Atom], ["TypeScript", 22, FileCode2],
+  ["Prompt Engineering", 18, Terminal], ["System Design", 24, Network], ["Docker & K8s", 26, Container],
+  ["SQL", 20, Database], ["Git & GitHub", 16, GitBranch], ["LLMs & RAG", 22, Brain],
+];
 const PHASES = [
-  { title: "1. Foundations", st: "Completed", cls: "done", nodes: [["Python Programming", ""], ["Git & Version Control", ""], ["Linear Algebra & Calculus", ""]] },
-  { title: "2. Machine Learning Core", st: "Completed", cls: "done", nodes: [["Data Preprocessing", ""], ["Supervised Learning", ""], ["Unsupervised Learning", ""], ["Model Architecture & Evaluation", ""]] },
-  { title: "3. Deep Learning & Neural Networks", st: "Active", cls: "active", nodes: [["Neural Networks Basics", ""], ["Transformers & Attention", "current", "45% complete"], ["Natural Language Processing (NLP)", "active", "Next Up"], ["Computer Vision & CNNs", "active"]] },
-  { title: "4. Generative AI & LLMs", st: "Locked", cls: "locked", nodes: [["Prompt Engineering", "locked"], ["LLM Fine-Tuning", "locked"], ["RAG & Vector Databases", "locked"]] },
-  { title: "5. MLOps & Model Deployment", st: "Locked", cls: "locked", nodes: [["Model Serving & APIs", "locked"], ["CI/CD for ML", "locked"], ["Scale & Monitoring", "locked"]] },
-  { title: "6. Advanced AI Systems", st: "Locked", cls: "locked", nodes: [["Reinforcement Learning (RLHF)", "locked"], ["Multimodal AI", "locked"]] },
+  { title: "1. Foundations", st: "Completed", nodes: ["Python Programming", "Git & Version Control", "Linear Algebra & Calculus"] },
+  { title: "2. Machine Learning Core", st: "Completed", nodes: ["Data Preprocessing", "Supervised Learning", "Unsupervised Learning", "Model Architecture & Evaluation"] },
+  { title: "3. Deep Learning & Neural Networks", st: "Active", nodes: ["Neural Networks Basics", "Transformers & Attention", "Natural Language Processing (NLP)", "Computer Vision & CNNs"] },
+  { title: "4. Generative AI & LLMs", st: "Locked", nodes: ["Prompt Engineering", "LLM Fine-Tuning", "RAG & Vector Databases"] },
+  { title: "5. MLOps & Model Deployment", st: "Locked", nodes: ["Model Serving & APIs", "CI/CD for ML", "Scale & Monitoring"] },
+  { title: "6. Advanced AI Systems", st: "Locked", nodes: ["Reinforcement Learning (RLHF)", "Multimodal AI"] },
 ];
 
 export default function Roadmaps() {
+  const { user, loading } = useAuth();
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState("AI Engineer");
+  const [pct, setPct] = useState(0);
+  useEffect(() => {
+    if (!user) { setPct(0); return; }
+    const p = readProgress();
+    const done = (p.completedLessons?.length || 0) + (p.completedSteps?.length || 0);
+    setPct(Math.min(100, Math.round((done / 42) * 100)));
+  }, [user]);
+  const signedIn = !!user && !loading;
+  const filter = (list) => list.filter(([t]) => t.toLowerCase().includes(query.trim().toLowerCase()));
+  const role = useMemo(() => filter(ROLE), [query]);
+  const skill = useMemo(() => filter(SKILL), [query]);
+
+  const Card = ([title, nodes, Icon]) => {
+    const active = signedIn && title === "AI Engineer" && pct > 0;
+    return (
+      <button key={title} type="button" onClick={() => setSelected(title)} className={`rm-card${active ? " rm-active" : ""}`}>
+        <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
+        <span className="rm-card-text">
+          <span className="rm-card-title">{title}{active && <span className="rm-pct">• {pct}%</span>}</span>
+          <span className="rm-card-sub">{active ? `${pct}% • ${nodes} Nodes` : `${nodes} Nodes`}</span>
+        </span>
+        <ArrowRight size={17} className="rm-arrow" aria-hidden="true" />
+      </button>
+    );
+  };
+
   return (
     <Shell active="Roadmaps">
-      <div className="road-layout">
+      <div className="rm-head">
         <div>
-          <h1 className="page-title with-ic"><Map size={30} color="#a855f7" /> <span className="grad">Developer Roadmaps</span></h1>
-          <p className="page-sub">Interactive step-by-step guides to master roles, track milestones, and advance your skills.</p>
-          <div className="path-tabs">
-            {[[Monitor, "Frontend"], [Server, "Backend"], [Bot, "AI Engineer"], [CodeXml, "DevOps"], [Layers, "Full Stack"]].map(([Icon, t]) => (
-              <Link key={t} href="/roadmaps" className={`path-tab with-ic${t === "AI Engineer" ? " on" : ""}`}><Icon size={15} /> {t}</Link>
-            ))}
-            <Link href="/categories" style={{ marginLeft: 10, fontWeight: 600 }}>Browse All Paths <ArrowRight size={14} /></Link>
-          </div>
-          <div className="path-meta"><b>AI Engineer Path</b> &nbsp;·&nbsp; Level: Intermediate &nbsp;·&nbsp; 18 / 42 Nodes Completed &nbsp;·&nbsp; ~24h remaining</div>
-          {PHASES.map((p) => (
-            <section key={p.title} className="phase">
-              <h3>{p.title}</h3>
-              <div className={`st ${p.cls}`}>{p.st}</div>
-              <div className="nodes">
-                {p.nodes.map(([label, cls, small], i) => (
-                  <span key={label} style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-                    {i > 0 && <span className="arrow"><ArrowRight size={14} /></span>}
-                    <span className={`node-chip ${cls}`}>{cls === "current" && <small className="with-ic" style={{ color: "#f0abfc", fontWeight: 700 }}><Star size={11} fill="currentColor" /> CURRENT</small>}{cls === "active" && <small style={{ color: "#c4b5fd", fontWeight: 700 }}>ACTIVE</small>}<span className="with-ic">{cls === "locked" ? <Lock size={12} /> : cls === "current" ? <Star size={12} fill="currentColor" /> : cls === "active" ? null : <Check size={12} strokeWidth={3} />}{label}</span>{small && <small>{small}</small>}</span>
-                  </span>
-                ))}
-              </div>
-            </section>
-          ))}
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <span className="path-tab"><Plus size={15} /></span><span className="path-tab"><Minus size={15} /></span><span className="path-tab">100%</span>
-            <span className="path-tab with-ic"><Maximize size={14} /> Center View</span>
-          </div>
+          <h1 className="rm-title">Developer Roadmaps</h1>
+          <p className="rm-sub">Step-by-step paths for every role and skill.</p>
         </div>
-        <aside className="card glow">
-          <h2 style={{ fontSize: 18 }}>Your Path Progress</h2>
-          <div className="ring"><div className="ring-in"><div><b className="grad">42%</b><span>18 of 42 Nodes<br />Completed</span></div></div></div>
-          <div className="legend">
-            <span><span className="dot" style={{ background: "#22d3ee" }} />Completed: <b style={{ color: "#fff" }}>18</b></span>
-            <span><span className="dot" style={{ background: "#a855f7" }} />In Progress: <b style={{ color: "#fff" }}>2</b></span>
-            <span><span className="dot" style={{ background: "#64748b" }} />Locked: <b style={{ color: "#fff" }}>22</b></span>
-          </div>
-          <div className="kv">
-            <div><span>Time Spent</span><b>32.5 hrs</b></div>
-            <div style={{ textAlign: "right" }}><span>Est. Remaining:</span><b>~24 hrs</b></div>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", margin: "22px 0 10px", fontSize: 14 }}>
-            <b>Milestone 3: Deep Learning</b><span>65%</span>
-          </div>
-          <div className="bar"><i style={{ width: "65%" }} /></div>
-          <h3 style={{ margin: "26px 0 14px", fontSize: 16.5 }}>Recommended Next Lessons</h3>
-          <div className="lesson-rec" style={{ borderColor: "#4c2a8f" }}>
-            <h4>Attention Mechanisms in Transformers <span style={{ float: "right" }}><ArrowRight size={15} /></span></h4>
-            <p>45 min · Interactive Lab</p>
-            <Link className="btn small" href="/lesson/usestate">Resume Lesson <ArrowRight size={14} /></Link>
-          </div>
-          <div className="lesson-rec"><h4>Fine-Tuning Pre-trained LLMs</h4><p style={{ margin: 0 }}>1h 15m · Project · 50 XP</p></div>
-          <div className="lesson-rec"><h4>Vector Databases &amp; Semantic Search</h4><p style={{ margin: 0 }}>50 min · Interactive Lab</p></div>
-          <div className="reward">
-            <span className="medal"><Medal size={38} color="#fbbf24" /></span>
-            <div><small>Next Milestone Reward</small><b>Generative AI Specialist Badge</b><br /><span className="xp">+150 XP</span></div>
-          </div>
-        </aside>
+        <div className="rm-head-right">
+          <label className="rm-search"><Search size={16} aria-hidden="true" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search roadmaps..." aria-label="Search roadmaps" /></label>
+          {signedIn && pct > 0 && (
+            <a href="#roadmap-detail" onClick={() => setSelected("AI Engineer")} className="rm-resume">Active: AI Engineer {pct}% • Resume <ArrowRight size={15} /></a>
+          )}
+        </div>
       </div>
+
+      <h2 className="rm-section">ROLE-BASED ROADMAPS</h2>
+      <div className="rm-grid">{role.map(Card)}</div>
+      <h2 className="rm-section">SKILL-BASED ROADMAPS</h2>
+      <div className="rm-grid">{skill.map(Card)}</div>
+      {role.length === 0 && skill.length === 0 && <p className="rm-sub">No roadmaps match “{query}”.</p>}
+
+      <section id="roadmap-detail" className="rm-detail">
+        <h2>{selected} Roadmap</h2>
+        {selected === "AI Engineer" ? PHASES.map((p) => (
+          <div key={p.title} className="rm-phase">
+            <h3>{p.title} <span>{p.st}</span></h3>
+            <div className="rm-nodes">{p.nodes.map((n) => (
+              <span key={n} className="rm-node">{p.st === "Locked" ? <Lock size={12} /> : p.st === "Active" ? <Star size={12} /> : <Check size={12} />}{n}</span>
+            ))}</div>
+          </div>
+        )) : (
+          <p className="rm-sub">Interactive milestones for {selected} open from the learning hub. <Link href="/learning">Start learning <ArrowRight size={14} /></Link></p>
+        )}
+      </section>
     </Shell>
   );
 }
