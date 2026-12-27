@@ -34,7 +34,7 @@ export default async function Home() {
   return (
     <Shell active="Home">
       <section className="hero">
-        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
+        <img className="hero-img" src="/img/hero-cat-ai.jpg" alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
           <h1>Build. <span className="grad">Learn.</span> Grow.</h1>
           <p>Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.</p>
@@ -58,12 +58,15 @@ export default async function Home() {
 
       <div className="pathway-grid">
         <article className="pathway-card pathway-student">
-          <div className="pathway-portal" aria-hidden="true">
-            <span className="pathway-ring" />
-          </div>
+          <img
+            className="pathway-bg"
+            src="/img/card-student-portal.jpg"
+            alt=""
+            aria-hidden="true"
+          />
           <div className="pathway-body">
             <div className="pathway-icon">
-              <GraduationCap size={44} strokeWidth={1.7} aria-hidden="true" />
+              <GraduationCap size={46} strokeWidth={1.7} aria-hidden="true" />
               <CodeXml size={20} strokeWidth={2.2} className="pathway-icon-sub" aria-hidden="true" />
             </div>
             <div className="pathway-copy">
@@ -85,12 +88,15 @@ export default async function Home() {
         </article>
 
         <article className="pathway-card pathway-ai">
-          <div className="pathway-portal" aria-hidden="true">
-            <span className="pathway-ring" />
-          </div>
+          <img
+            className="pathway-bg"
+            src="/img/card-ai-portal.jpg"
+            alt=""
+            aria-hidden="true"
+          />
           <div className="pathway-body">
             <div className="pathway-icon">
-              <Video size={40} strokeWidth={1.7} aria-hidden="true" />
+              <Video size={42} strokeWidth={1.7} aria-hidden="true" />
               <WandSparkles size={20} strokeWidth={2.1} className="pathway-icon-sub" aria-hidden="true" />
             </div>
             <div className="pathway-copy">

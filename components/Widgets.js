@@ -92,6 +92,17 @@ function safeNext() {
   return "/my-learning";
 }
 
+function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: 18, height: 18, flex: "0 0 18px" }}>
+      <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z" />
+      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.94H1.3v3.1A12 12 0 0 0 12 24z" />
+      <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z" />
+      <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.3 6.6l4 3.1c.94-2.83 3.58-4.94 6.7-4.94z" />
+    </svg>
+  );
+}
+
 export function AuthPanel() {
   const router = useRouter();
   const { user, loading } = useAuth();
@@ -167,11 +178,11 @@ export function AuthPanel() {
 
   return (
     <>
-      <button type="button" className="oauth primary" disabled={busy} onClick={() => oauth("GitHub")}>
+      <button type="button" className="oauth primary auth-gh-btn" disabled={busy} onClick={() => oauth("GitHub")}>
         <GithubIcon /> Sign in with GitHub
       </button>
-      <button type="button" className="oauth" disabled={busy} onClick={() => oauth("Google")}>
-        <span style={{ fontWeight: 800 }}><span style={{ color: "#4285f4" }}>G</span></span> Continue with Google
+      <button type="button" className="oauth auth-google-btn" disabled={busy} onClick={() => oauth("Google")}>
+        <GoogleIcon /> Continue with Google
       </button>
       <div className="divider">or continue with email</div>
       <form onSubmit={submit} noValidate>
