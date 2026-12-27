@@ -2,13 +2,14 @@ import Link from "next/link";
 import { AppShell } from "@/components/Shell";
 import { myLearning, repositories } from "@/lib/data";
 import { Pin, Plus, Clock, TrendingUp, Check, ArrowRight, Target, Flame } from "lucide-react";
+import UserGreeting from "@/components/UserGreeting";
 
 const active = ["react", "nextjs"].map((s) => repositories.find((r) => r.slug === s));
 
 export default function MyLearning() {
   return (
     <AppShell active="Dashboard">
-      <h1 className="learn-title">Good afternoon, Kamran</h1>
+      <UserGreeting />
       <div className="learn-stats">
         <div><b>{myLearning.overall}%</b><span>Overall progress</span></div>
         <div><b>{myLearning.milestones}</b><span>Milestones completed</span></div>
