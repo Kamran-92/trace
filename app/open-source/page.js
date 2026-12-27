@@ -28,7 +28,7 @@ export default function OpenSource() {
     <RequireAuth>
     <Shell active="Open Source">
       <section className="hero hero-home" style={{ minHeight: 265 }}>
-        <img className="hero-img" src={IMG["hero-illustration"]} alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
+        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
           <h1 style={{ fontSize: 50 }}>Open <span className="grad-p">Source</span> Hub</h1>
           <p style={{ fontSize: 16.5 }}>Contribute, collaborate, and build the future together. Discover beginner-friendly issues, join community events, and make your first open source contribution.</p>

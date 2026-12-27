@@ -34,7 +34,7 @@ export default async function Home() {
   return (
     <Shell active="Home">
       <section className="hero hero-home">
-        <img className="hero-img" src={IMG["hero-illustration"]} alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
+        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
           <span className="hero-badge">Dual Hub: Students &amp; AI Creators</span>
           <h1>Build. <span className="hero-accent">Learn.</span> Master AI.</h1>

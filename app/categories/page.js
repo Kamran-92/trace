@@ -19,7 +19,7 @@ export default function Categories() {
   return (
     <Shell active="Categories">
       <section className="hero hero-home" style={{ minHeight: 250 }}>
-        <img className="hero-img" src={IMG["hero-illustration"]} alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
+        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
           <h1 style={{ fontSize: 48 }}>Explore <span className="grad-p">Categories.</span></h1>
           <p style={{ fontSize: 16.5 }}>Discover repositories, popular topics, learning paths, and open-source projects across every domain.</p>
