@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Bell, Plus, ChevronDown, Map, Compass, GraduationCap, LayoutGrid, User, BookOpen, LogOut, LogIn } from "lucide-react";
+import { Bell, Plus, ChevronDown, Map, Compass, GraduationCap, LayoutGrid, User, BookOpen, LogOut, LogIn, Settings } from "lucide-react";
 import { useAuth } from "@/components/Auth";
 import { IMG } from "@/lib/images";
 
@@ -47,6 +47,7 @@ export default function TopNavActions() {
             <Link href="/profile" onClick={() => setOpen(null)}><User size={16} /> View profile</Link>
             <Link href="/my-learning" onClick={() => setOpen(null)}><BookOpen size={16} /> My learning</Link>
             <Link href="/roadmaps" onClick={() => setOpen(null)}><Map size={16} /> My roadmaps</Link>
+            <Link href="/settings" onClick={() => setOpen(null)}><Settings size={16} /> Settings</Link>
             <button className="nav-dd-btn" onClick={async () => { setOpen(null); await signOut(); }}><LogOut size={16} /> Sign out</button>
           </>) : (
             <Link href="/login" onClick={() => setOpen(null)}><LogIn size={16} /> Sign in</Link>
