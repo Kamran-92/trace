@@ -636,3 +636,40 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .pathway-btn{padding:14px 24px;border-radius:10px;font-size:15.5px;font-weight:700;background:linear-gradient(92deg,#0891b2,#22d3ee);box-shadow:0 0 22px rgba(34,211,238,.5)}
 .pathway-ai .pathway-btn{background:linear-gradient(92deg,#9333ea,#c084fc);box-shadow:0 0 22px rgba(168,85,247,.55)}
 @media(max-width:760px){.pathway-card{min-height:0;padding:22px}.pathway-desc{max-width:100%}.pathway-body h2{font-size:21px}.pathway-icon{flex-basis:60px;width:60px;height:60px}.pathway-foot{flex-wrap:wrap}}
+
+/* Sign-in page — exactly as the reference picture */
+.auth-topbar{height:76px;padding:0 34px}
+.auth-topbar-brand svg{width:34px;height:34px;flex-basis:34px}
+.auth-topbar-name{font-size:21px}
+.auth-topbar-sub{font-size:17px}
+.auth-topbar-back{font-size:15px}
+.auth-split{min-height:calc(100vh - 76px)}
+.auth-left-art{object-position:68% bottom}
+.auth-left::after{background:linear-gradient(180deg,rgba(16,12,40,.55),rgba(16,12,40,0) 42%)}
+.auth-left-copy{padding:clamp(56px,10vh,110px) 40px 0;max-width:620px}
+.auth-left-copy h1{font-size:clamp(40px,3.8vw,54px);font-weight:800}
+.auth-accent{background:linear-gradient(92deg,#a78bfa,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-left-copy p{font-size:17px;line-height:1.6;max-width:480px;color:#c3cbdd}
+.auth-right{padding:48px 36px}
+.auth-form-wrap{width:min(545px,100%)}
+.auth-brand{font-size:19px;margin-bottom:34px}
+.auth-brand svg{width:31px;height:31px;flex-basis:31px}
+.auth-brand-sub{color:#818cf8;font-size:18px}
+.auth-form-wrap h2{font-size:38px;font-weight:800;margin-bottom:10px}
+.auth-sub{font-size:16px;margin-bottom:34px}
+.auth-form-wrap .oauth{height:54px;border-radius:10px;font-size:16px;margin-bottom:16px}
+.auth-form-wrap .oauth.primary.auth-gh-btn{background:linear-gradient(92deg,#6366f1,#7c6cf8);box-shadow:0 8px 24px rgba(99,102,241,.35)}
+.auth-form-wrap .oauth.primary.auth-gh-btn:hover{background:linear-gradient(92deg,#5558e8,#6d5df0)}
+.auth-form-wrap .oauth.auth-google-btn{background:#1d212e;border:1px solid #2e3347}
+.auth-form-wrap .divider{font-size:13.5px;margin:26px 0}
+.auth-form-wrap .field{margin-bottom:22px}
+.auth-form-wrap .field label{font-size:15px;margin-bottom:10px}
+.auth-form-wrap .field .in{border-radius:10px;padding:15px 16px}
+.auth-form-wrap .field .in:focus-within{border-color:#8b5cf6}
+.auth-form-wrap .field input{font-size:15.5px}
+.auth-form-wrap .form-row{font-size:14.5px;margin-bottom:28px}
+.auth-form-wrap .form-row a{color:#a78bfa}
+.auth-form-wrap .signin-btn{height:56px;border-radius:10px;background:linear-gradient(92deg,#7c3aed,#9333ea);font-size:16.5px;font-weight:700;box-shadow:0 10px 28px rgba(124,58,237,.4)}
+.auth-form-wrap .signin-btn:hover{background:linear-gradient(92deg,#8b5cf6,#a855f7)}
+.auth-form-wrap .login-foot{font-size:15px;margin-top:28px;text-align:center}
+.auth-form-wrap .login-foot a{color:#a78bfa}

@@ -23,8 +23,8 @@ export default function Login() {
         <section className="auth-left">
           <img
             className="auth-left-art"
-            src={IMG["hero-illustration"]}
-            alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon"
+            src={IMG["hero-cat"]}
+            alt="Chibi cat with a laptop on a rocky peak under a huge full moon"
           />
           <div className="auth-left-copy">
             <h1>
