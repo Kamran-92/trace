@@ -578,3 +578,20 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .hero-home .hero-img{left:auto;right:0;width:68%;object-position:center 32%;opacity:1;filter:none}
 @media(max-width:760px){.hero-home .hero-img{left:0;width:100%;object-position:72% center;opacity:.42}}
 .auth-left-art{object-position:center}
+
+/* Homepage pathway cards — glassmorphism reference (Design 4) */
+.pathway-card{min-height:252px;padding:26px 28px;border-radius:18px;background:rgba(10,22,38,.55);border:1px solid rgba(56,189,248,.65);box-shadow:0 0 28px rgba(34,211,238,.28),inset 0 1px 0 rgba(125,211,252,.35);backdrop-filter:blur(10px)}
+.pathway-card.pathway-ai{background:rgba(28,16,48,.55);border-color:rgba(168,85,247,.7);box-shadow:0 0 28px rgba(168,85,247,.32),inset 0 1px 0 rgba(216,180,254,.35)}
+.pathway-card::after{background:rgba(6,12,24,.18)}
+.pathway-card.pathway-ai::after{background:rgba(18,8,36,.18)}
+.pathway-body{align-items:center;gap:18px;max-width:100%}
+.pathway-icon{flex:0 0 68px;width:68px;height:68px;border-radius:15px;background:rgba(14,42,66,.72);border:1px solid rgba(125,211,252,.35);color:#38bdf8}
+.pathway-ai .pathway-icon{background:rgba(46,24,78,.72);border-color:rgba(216,180,254,.35);color:#c084fc}
+.pathway-body h2{font-size:25px;font-weight:800;line-height:1.18;letter-spacing:.01em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.pathway-desc{position:relative;z-index:2;margin-top:18px;font-size:15px;line-height:1.55;color:#e2e8f0;max-width:56%;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pathway-foot{margin-top:22px}
+.pathway-pill{padding:8px 16px;font-size:12.5px;background:rgba(10,20,36,.72);border-color:rgba(125,211,252,.4);color:#e0f2fe}
+.pathway-ai .pathway-pill{background:rgba(30,16,54,.72);border-color:rgba(216,180,254,.4);color:#f3e8ff}
+.pathway-btn{padding:12px 22px;border-radius:10px;font-size:14.5px;background:#0891b2;box-shadow:0 0 20px rgba(34,211,238,.45)}
+.pathway-ai .pathway-btn{background:#9333ea;box-shadow:0 0 20px rgba(168,85,247,.5)}
+@media(max-width:760px){.pathway-card{min-height:0;padding:20px}.pathway-desc{max-width:100%}.pathway-body h2{font-size:20px}.pathway-icon{flex-basis:56px;width:56px;height:56px}}

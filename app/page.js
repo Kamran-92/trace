@@ -65,17 +65,15 @@ export default async function Home() {
               <GraduationCap size={46} strokeWidth={1.7} aria-hidden="true" />
               <CodeXml size={20} strokeWidth={2.2} className="pathway-icon-sub" aria-hidden="true" />
             </div>
-            <div className="pathway-copy">
-              <h2>FOR STUDENTS &amp; LEARNERS</h2>
-              <p>
-                Master CS foundations, follow career roadmaps, access GitHub
-                Student Pack, and contribute to open source.
-              </p>
-            </div>
+            <h2>FOR STUDENTS<br />&amp; LEARNERS</h2>
           </div>
+          <p className="pathway-desc">
+            Master CS foundations, follow career roadmaps, access GitHub
+            Student Pack, and contribute to open source.
+          </p>
           <div className="pathway-foot">
             <span className="pathway-pill">
-              Foundation to Pro &bull; Roadmaps &bull; Student Pack
+              Foundation to Pro &bull; Roadmaps &bull; Student Perks
             </span>
             <Link href="/learning" className="pathway-btn">
               Explore Student Hub <ArrowRight size={14} aria-hidden="true" />
@@ -92,17 +90,15 @@ export default async function Home() {
           />
           <div className="pathway-body">
             <div className="pathway-icon">
-              <Video size={42} strokeWidth={1.7} aria-hidden="true" />
-              <WandSparkles size={20} strokeWidth={2.1} className="pathway-icon-sub" aria-hidden="true" />
+              <Brain size={40} strokeWidth={1.7} aria-hidden="true" />
+              <Video size={20} strokeWidth={2.1} className="pathway-icon-sub" aria-hidden="true" />
             </div>
-            <div className="pathway-copy">
-              <h2>FOR AI SKILLS &amp; CREATORS</h2>
-              <p>
-                Master AI video generation, AI UI/UX &amp; clean design,
-                slop-free AI tools, prompt engineering, and top GenAI repos.
-              </p>
-            </div>
+            <h2>FOR AI SKILLS<br />&amp; CREATORS</h2>
           </div>
+          <p className="pathway-desc">
+            Master AI video generation, AI UI/UX &amp; clean design,
+            slop-free AI tools, prompt engineering, and top GenAI repos.
+          </p>
           <div className="pathway-foot">
             <span className="pathway-pill">
               Video Gen &bull; Clean AI UI/UX &bull; Model Repos
