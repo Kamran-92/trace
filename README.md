@@ -50,3 +50,14 @@ must never share or commit private credentials through Git.
 If any value is missing, the app shows a clear error naming the missing
 variables and these setup steps. Restart the dev server after editing
 `.env.local`.
+
+### Production Firebase Setup
+
+No deployment provider configuration (Vercel/Netlify/etc.) exists in this
+repository, so configure whichever hosting platform you use manually:
+add the same seven `NEXT_PUBLIC_FIREBASE_*` variables in the hosting
+platform's environment settings. They must be present during the Next.js
+production build (they are embedded into the client bundle at build time),
+so after adding or changing them you must run a new production
+build/deployment. A local `.env.local` is never uploaded automatically and
+is not available on another PC or on the hosting platform.
