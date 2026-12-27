@@ -689,3 +689,23 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .hero-home .chip{display:inline-flex;align-items:center;gap:6px}
 .hero-bubble-heart{display:block;text-align:right;color:#e879f9;font-size:13px;margin-top:2px}
 @media(max-width:760px){.hero-home{min-height:0}.hero-home .hero-in{padding:30px 20px}.hero-home h1{font-size:38px}}
+
+/* Sign-in: complete page fits one screen, no scrolling (reference proportions) */
+.auth-page{height:100dvh;min-height:0;overflow:hidden}
+.auth-topbar{height:64px;flex:0 0 64px}
+.auth-split{flex:1;min-height:0}
+.auth-left-copy{padding:clamp(36px,7vh,84px) 40px 0}
+.auth-right{padding:20px 36px;overflow:hidden}
+.auth-brand{margin-bottom:clamp(14px,2.6vh,30px)}
+.auth-form-wrap h2{font-size:clamp(28px,4.2vh,38px)}
+.auth-sub{margin-bottom:clamp(14px,2.8vh,32px)}
+.auth-form-wrap .oauth{height:clamp(44px,6.2vh,54px);margin-bottom:clamp(9px,1.6vh,16px)}
+.auth-form-wrap .divider{margin:clamp(12px,2.2vh,24px) 0}
+.auth-form-wrap .field{margin-bottom:clamp(11px,2vh,20px)}
+.auth-form-wrap .field label{margin-bottom:7px}
+.auth-form-wrap .field .in{padding:clamp(10px,1.7vh,15px) 16px}
+.auth-form-wrap .form-row{margin-bottom:clamp(14px,2.6vh,26px)}
+.auth-form-wrap .signin-btn{height:clamp(46px,6.4vh,56px)}
+.auth-form-wrap .login-foot{margin-top:clamp(13px,2.4vh,26px)}
+@media(max-width:1100px){.auth-split{grid-template-columns:1fr}.auth-left{display:none}.auth-right{padding:18px 22px}}
+@media(max-height:640px){.auth-brand{display:none}.auth-left-copy{display:none}}
