@@ -559,7 +559,7 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 
 /* Homepage / Categories / Open Source heroes (reference image 1):
    solid colors only — no purple UI, no gradients. Illustration untouched. */
-.hero-home::after{background:rgba(5,10,20,.22)}
+.hero-home::after{content:none;background:none}
 .hero-home .hero-badge{display:inline-block;padding:6px 16px;margin-bottom:18px;border-radius:999px;border:1px solid #334155;background:#0b1220;color:#e2e8f0;font-size:13px;font-weight:600}
 .hero-home .hero-accent{color:#38bdf8}
 .hero-home .grad,.hero-home .grad-p{background:none;-webkit-background-clip:initial;background-clip:initial;color:#38bdf8}
@@ -575,5 +575,6 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .hero-home .btn.ghost{background:#0b1220;border:1px solid #334155}
 .hero-home .stat-pill{background:#0b1220;border:1px solid #334155;color:#e2e8f0}
 .hero-home{background:#08102e}
-.hero-home .hero-img{left:auto;width:68%;object-position:center 32%}
+.hero-home .hero-img{left:auto;right:0;width:68%;object-position:center 32%;opacity:1;filter:none}
+@media(max-width:760px){.hero-home .hero-img{left:0;width:100%;object-position:72% center;opacity:.42}}
 .auth-left-art{object-position:center}
