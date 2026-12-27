@@ -1,8 +1,10 @@
+"use client";
 import Link from "next/link";
 import { IMG } from "@/lib/images";
 import Avatar from "@/components/Avatar";
 import { SidebarAuth } from "@/components/Widgets";
 import TopNavActions from "@/components/TopNavActions";
+import { useAuth } from "@/components/Auth";
 import { House, Flame, LayoutGrid, Map, GraduationCap, Heart, Star, Search, Bell, Plus, ChevronDown, User, FolderGit2, Users, ArrowRight } from "lucide-react";
 
 export function GithubMark() {
@@ -55,10 +57,12 @@ const SIDE = [
 ];
 
 export function Sidebar({ active }) {
+  const { user, loading } = useAuth();
+  const items = user && !loading ? SIDE : SIDE.slice(0, 4);
   return (
     <aside className="sidebar">
       <nav className="side-nav">
-        {SIDE.map((n) => (
+        {items.map((n) => (
           <Link key={n.label} href={n.href} className={active === n.label ? "active" : ""}>
             <span className="ic"><n.Icon size={18} strokeWidth={2} /></span>{n.label}
           </Link>
@@ -69,13 +73,6 @@ export function Sidebar({ active }) {
         <p>Discover. Learn. Build. Together.</p>
         <SidebarAuth />
       </div>
-      <img className="side-mountains" src={IMG["sidebar-mountains"]} alt="" />
-      <div className="side-stats">
-        <div className="row"><span className="ic"><User size={20} /></span><div><b>100M+</b><span>Developers</span></div></div>
-        <div className="row"><span className="ic"><FolderGit2 size={20} /></span><div><b>420M+</b><span>Repositories</span></div></div>
-        <div className="row"><span className="ic"><Users size={20} /></span><div><b style={{ fontSize: 13.5, paddingTop: 3 }}>A Global Community</b></div></div>
-      </div>
-      <div className="side-foot"><span className="heart"><Heart size={14} fill="currentColor" /></span><span>Built for developers.<br />Powered by open source.</span></div>
     </aside>
   );
 }

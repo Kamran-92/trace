@@ -895,3 +895,8 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 
 /* Dark theme browser autofill on login inputs */
 .auth-form input:-webkit-autofill,.auth-form input:-webkit-autofill:hover,.auth-form input:-webkit-autofill:focus,.auth-form input:-webkit-autofill:active{-webkit-box-shadow:0 0 0 1000px #0c0c1e inset;box-shadow:0 0 0 1000px #0c0c1e inset;-webkit-text-fill-color:#ffffff;caret-color:#ffffff;transition:background-color 9999s ease-in-out 0s}
+
+/* Static minimal sidebar: fixed in place, zero internal scrolling */
+:root{--navbar-height:59px}
+.sidebar{position:sticky;top:var(--navbar-height);height:calc(100vh - var(--navbar-height));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:16px 12px;align-self:flex-start}
+@media(max-width:760px){.sidebar{display:none}}
