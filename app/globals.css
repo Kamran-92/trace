@@ -878,3 +878,6 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .settings-ok{color:#4ade80;margin:0}.settings-err{color:#f87171;margin:0}
 .avatar-placeholder,.avatar-initial,.avatar-guest{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(100,116,180,.5);background:rgba(24,26,48,.8);color:#cbd5e1}
 .avatar-initial{background:linear-gradient(135deg,#6d28d9,#312e81);color:#fff;font-weight:700}
+
+/* Sign up / auth main heading pure white */
+.auth-left-copy h1,.auth-left-copy .auth-accent{color:#FFFFFF;background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:#FFFFFF}
