@@ -9,7 +9,7 @@ export default function Login() {
     <div className="auth-page">
       <header className="auth-topbar">
         <Link href="/" className="auth-topbar-brand">
-          <GithubMark />
+          <img className="brand-logo" src={IMG["trace-logo"]} alt="Trace" />
           <span className="auth-topbar-name">GitHub</span>
           <span className="auth-topbar-sep" aria-hidden="true">|</span>
           <span className="auth-topbar-sub">Developer Learning Hub</span>
@@ -40,7 +40,7 @@ export default function Login() {
         <section className="auth-right">
           <div className="auth-form-wrap">
             <div className="auth-brand">
-              <GithubMark />
+              <img className="brand-logo" src={IMG["trace-logo"]} alt="Trace" />
               <span>GitHub</span>
               <span className="auth-brand-sub">Developer Learning Hub</span>
             </div>

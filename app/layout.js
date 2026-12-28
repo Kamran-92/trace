@@ -1,7 +1,9 @@
 import "./globals.css";
 import { AuthProvider } from "@/components/Auth";
+import { IMG } from "@/lib/images";
 
 export const metadata = {
+  icons: { icon: IMG["trace-logo"] },
   title: "GitHub Learning Hub — Build. Learn. Grow.",
   description: "Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.",
 };
