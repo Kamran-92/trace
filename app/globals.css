@@ -985,3 +985,12 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .aiskills-hero{min-height:360px}
 .aiskills-hero .hero-img{top:16px;height:calc(100% - 16px);object-fit:cover;object-position:right top}
 @media(max-width:760px){.aiskills-hero{min-height:300px}}
+
+/* AI Skills hero = Home composition: full scene, left column search/chips */
+.aiskills-hero{min-height:560px;padding-top:34px;padding-bottom:34px}
+.aiskills-hero .hero-img{top:0;height:100%;object-fit:cover;object-position:right top}
+.aiskills-hero::after{background:linear-gradient(90deg,#07071a 8%,rgba(7,7,26,.82) 34%,rgba(7,7,26,.18) 58%,transparent 75%),linear-gradient(0deg,#07071a 0%,transparent 10%)}
+.aiskills-hero-in{max-width:660px}
+.aiskills-hero .aiskills-search-wrap{max-width:620px;margin-top:22px}
+.aiskills-hero .aiskills-chips{max-width:640px;margin-bottom:0}
+@media(max-width:1023px){.aiskills-hero{min-height:480px}.aiskills-hero-in,.aiskills-hero .aiskills-search-wrap,.aiskills-hero .aiskills-chips{max-width:100%}}

@@ -210,9 +210,6 @@ export default function AiSkillsHub() {
             <Star size={12} fill="currentColor" aria-hidden="true" />
             <span>For UI/UX, Video Gen, Slop Removal &amp; Creative AI</span>
           </div>
-        </div>
-      </section>
-
       <div className="aiskills-search-wrap">
         <Search size={17} aria-hidden="true" />
         <input
@@ -244,6 +241,8 @@ export default function AiSkillsHub() {
           </button>
         ))}
       </div>
+        </div>
+      </section>
 
       {filtered.length > 0 ? (
         <div className="aiskills-grid">
