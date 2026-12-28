@@ -980,3 +980,8 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 
 /* AI Skills hero: same top-anchored framing as Home/Categories, head not clipped */
 .aiskills-hero .hero-img{object-fit:cover;object-position:right top}
+
+/* AI Skills hero framing v2: taller hero + headroom so ears/moon never clip */
+.aiskills-hero{min-height:360px}
+.aiskills-hero .hero-img{top:16px;height:calc(100% - 16px);object-fit:cover;object-position:right top}
+@media(max-width:760px){.aiskills-hero{min-height:300px}}
