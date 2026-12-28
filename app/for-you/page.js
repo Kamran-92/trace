@@ -3,6 +3,7 @@ import { RequireAuth } from "@/components/Auth";
 import { Shell } from "@/components/Shell";
 import { StarButton } from "@/components/Widgets";
 import Avatar from "@/components/Avatar";
+import WelcomeGreeting from "@/components/WelcomeGreeting";
 import { Sparkles, Star, GitFork, User, TrendingUp, Bookmark, Users, ArrowRight } from "lucide-react";
 
 const RECS = [
@@ -27,7 +28,7 @@ export default function ForYou() {
     <Shell active="For You">
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 26, alignItems: "center", marginBottom: 26 }}>
         <div>
-          <h1 className="page-title" style={{ fontSize: 33 }}>Welcome back, <span className="grad-p">Alex!</span></h1>
+          <WelcomeGreeting />
           <p className="muted">Here’s what’s happening across your network and recommended for you today.</p>
         </div>
         <section className="contrib-graph">

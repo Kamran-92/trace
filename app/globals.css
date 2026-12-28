@@ -1005,3 +1005,6 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 @media(max-width:1023px){.aiskills-hero{min-height:0}.aiskills-hero .aiskills-chips{max-width:100%}}
 .aiskills-hero-in{max-width:720px}
 .aiskills-hero .aiskills-chips{max-width:720px}
+
+/* Shared user avatar fallback: blue initial, never broken */
+.avatar-initial{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:700;flex-shrink:0}

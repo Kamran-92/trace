@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Bell, Plus, ChevronDown, Map, Compass, GraduationCap, LayoutGrid, User, BookOpen, LogOut, LogIn, Settings } from "lucide-react";
 import { useAuth } from "@/components/Auth";
+import UserAvatar from "@/components/UserAvatar";
 
 export default function TopNavActions() {
   const [open, setOpen] = useState(null);
@@ -43,9 +44,7 @@ export default function TopNavActions() {
         {loading ? (
           <span className="avatar avatar-placeholder" aria-hidden="true" />
         ) : user ? (
-          user.photoURL && !imgError
-            ? <img className="avatar" src={user.photoURL} alt="" referrerPolicy="no-referrer" onError={() => setImgError(true)} />
-            : <span className="avatar avatar-initial" aria-hidden="true">{initials}</span>
+          <UserAvatar size={38} />
         ) : (
           <span className="avatar avatar-guest" aria-hidden="true"><User size={19} /></span>
         )}

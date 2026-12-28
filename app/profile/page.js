@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { RequireAuth, useAuth } from "@/components/Auth";
 import { readProgress } from "@/lib/progress";
-import { IMG } from "@/lib/images";
+import UserAvatar from "@/components/UserAvatar";
 
 function ProfileContent() {
   const { user } = useAuth();
@@ -16,7 +16,7 @@ function ProfileContent() {
       <p className="page-sub">Your account and learning progress.</p>
       <section className="card" style={{ maxWidth: 640, padding: 28 }}>
         <div style={{ display: "flex", gap: 18, alignItems: "center" }}>
-          <img className="avatar" style={{ width: 72, height: 72 }} src={user?.photoURL || IMG["avatar"]} alt="" />
+          <UserAvatar size={72} />
           <div>
             <h2 style={{ margin: 0 }}>{user?.displayName || "Signed-in user"}</h2>
             {user?.email && <p style={{ color: "var(--muted)", margin: "6px 0 0" }}>{user.email}</p>}
