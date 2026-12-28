@@ -974,3 +974,6 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 
 /* Trace brand logo */
 .brand-logo{width:34px;height:34px;object-fit:cover;border-radius:8px;mix-blend-mode:screen;flex-shrink:0}
+
+/* Trace logo: crisp transparent PNG, no blend mode */
+.brand-logo{width:38px;height:38px;object-fit:contain;display:block;flex-shrink:0;mix-blend-mode:normal;background:#0B0D14;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:3px;box-sizing:border-box}
