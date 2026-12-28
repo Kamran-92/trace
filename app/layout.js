@@ -3,9 +3,19 @@ import { AuthProvider } from "@/components/Auth";
 import { IMG } from "@/lib/images";
 
 export const metadata = {
-  icons: { icon: IMG["trace-logo"] },
-  title: "GitHub Learning Hub — Build. Learn. Grow.",
-  description: "Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.",
+  title: {
+    default: "Trace — Developer Roadmaps & AI Skills",
+    template: "%s | Trace",
+  },
+  description: "Discover developer roadmaps, trending open-source repositories, and AI skills.",
+  icons: {
+    icon: IMG["trace-favicon"],
+    apple: IMG["trace-apple-icon"],
+  },
+};
+
+export const viewport = {
+  themeColor: "#0B0D14",
 };
 
 export default function RootLayout({ children }) {
