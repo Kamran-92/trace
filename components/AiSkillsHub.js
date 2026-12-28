@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { IMG } from "@/lib/images";
 import {
   ArrowLeft,
   Search,
@@ -183,8 +184,8 @@ export default function AiSkillsHub() {
       <section className="hero aiskills-hero">
         <img
           className="hero-img"
-          src="/img/hero-cat-ai.jpg"
-          alt="Chibi developer mascot with clear visor, headphones, and laptop on a rocky peak under a huge full moon"
+          src={IMG["hero-cat"]}
+          alt="Chibi cat with a laptop on a rocky peak under a huge full moon"
         />
         <div className="hero-in aiskills-hero-in">
           <div className="aiskills-crumb">

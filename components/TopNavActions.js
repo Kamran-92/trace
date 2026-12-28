@@ -6,6 +6,7 @@ import { useAuth } from "@/components/Auth";
 
 export default function TopNavActions() {
   const [open, setOpen] = useState(null);
+  const [imgError, setImgError] = useState(false);
   const ref = useRef(null);
   const { user, loading, signOut } = useAuth();
   useEffect(() => {
@@ -17,6 +18,8 @@ export default function TopNavActions() {
   }, []);
   const toggle = (name) => setOpen(open === name ? null : name);
   const name = user?.displayName || user?.email || "Guest";
+  useEffect(() => { setImgError(false); }, [user?.photoURL]);
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("") || "?";
   return (
     <div className="top-actions" ref={ref}>
       <button className="icon-btn" aria-label="Notifications" aria-haspopup="menu" aria-expanded={open === "bell"} onClick={() => toggle("bell")}><Bell size={19} /></button>
@@ -40,9 +43,9 @@ export default function TopNavActions() {
         {loading ? (
           <span className="avatar avatar-placeholder" aria-hidden="true" />
         ) : user ? (
-          user.photoURL
-            ? <img className="avatar" src={user.photoURL} alt="" />
-            : <span className="avatar avatar-initial" aria-hidden="true">{(user.displayName || user.email || "?").trim().charAt(0).toUpperCase()}</span>
+          user.photoURL && !imgError
+            ? <img className="avatar" src={user.photoURL} alt="" referrerPolicy="no-referrer" onError={() => setImgError(true)} />
+            : <span className="avatar avatar-initial" aria-hidden="true">{initials}</span>
         ) : (
           <span className="avatar avatar-guest" aria-hidden="true"><User size={19} /></span>
         )}

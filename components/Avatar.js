@@ -21,6 +21,7 @@ export default function Avatar({ owner, src, size = 40, round = false, className
       width={size}
       height={size}
       loading="lazy"
+      referrerPolicy="no-referrer"
       style={{ ...style, objectFit: "cover" }}
       onError={() => setFailed(true)}
     />
