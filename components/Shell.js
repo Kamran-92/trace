@@ -16,7 +16,7 @@ export function GithubMark() {
 export function Logo({ badge }) {
   return (
     <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
-      <Link href="/" className="logo"><img className="brand-logo" src={IMG["trace-logo-nav"]} alt="Trace" /> GitHub</Link>
+      <Link href="/" className="logo"><img className="brand-logo" src={IMG["trace-logo-nav"]} alt="Trace" /> Trace</Link>
       {badge && <span className="hub-badge">Learning Hub</span>}
     </span>
   );
