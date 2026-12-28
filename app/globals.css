@@ -994,3 +994,14 @@ a.repo-card.repo-link:hover{border-color:var(--violet)}
 .aiskills-hero .aiskills-search-wrap{max-width:620px;margin-top:22px}
 .aiskills-hero .aiskills-chips{max-width:640px;margin-bottom:0}
 @media(max-width:1023px){.aiskills-hero{min-height:480px}.aiskills-hero-in,.aiskills-hero .aiskills-search-wrap,.aiskills-hero .aiskills-chips{max-width:100%}}
+
+/* AI Skills hero tight rhythm: no excess gap, chips in 2 rows */
+.aiskills-hero{min-height:0;padding-top:28px;padding-bottom:24px;margin-bottom:20px}
+.aiskills-hero h1{font-size:52px;margin-bottom:10px}
+.aiskills-hero p{margin-bottom:10px}
+.aiskills-hero .aiskills-search-wrap{margin-top:18px;margin-bottom:14px}
+.aiskills-hero .aiskills-chips{max-width:700px;gap:8px}
+.aiskills-hero .aiskills-chips .chip{padding:6px 11px;font-size:12px}
+@media(max-width:1023px){.aiskills-hero{min-height:0}.aiskills-hero .aiskills-chips{max-width:100%}}
+.aiskills-hero-in{max-width:720px}
+.aiskills-hero .aiskills-chips{max-width:720px}
