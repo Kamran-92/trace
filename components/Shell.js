@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { IMG } from "@/lib/images";
 import Avatar from "@/components/Avatar";
 import { SidebarAuth } from "@/components/Widgets";
 import TopNavActions from "@/components/TopNavActions";
 import { useAuth } from "@/components/Auth";
-import { House, Flame, LayoutGrid, Map, GraduationCap, Heart, Star, Search, Bell, Plus, ChevronDown, User, FolderGit2, Users, ArrowRight } from "lucide-react";
+import { House, Flame, LayoutGrid, Map, GraduationCap, Heart, Star, Search, Bell, Plus, ChevronDown, User, FolderGit2, Users, ArrowRight, Menu, X, Compass, Sparkles, BookOpen } from "lucide-react";
 
 export function GithubMark() {
   return (
@@ -22,9 +24,94 @@ export function Logo({ badge }) {
   );
 }
 
+const SIDE = [
+  { label: "Home", href: "/", Icon: House },
+  { label: "Trending", href: "/trending", Icon: Flame },
+  { label: "Categories", href: "/categories", Icon: LayoutGrid },
+  { label: "Roadmaps", href: "/roadmaps", Icon: Map },
+  { label: "Learning", href: "/learning", Icon: GraduationCap },
+  { label: "Open Source", href: "/open-source", Icon: Heart },
+  { label: "For You", href: "/for-you", Icon: Star },
+];
+
+const MOBILE_EXTRA = [
+  { label: "Explore", href: "/explore", Icon: Compass },
+  { label: "AI Skills", href: "/ai-skills", Icon: Sparkles },
+];
+const MOBILE_SIGNED_IN_EXTRA = [
+  { label: "My Learning", href: "/my-learning", Icon: BookOpen },
+];
+
+export function MobileNav() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const { user, loading } = useAuth();
+  const buttonRef = useRef(null);
+  const panelRef = useRef(null);
+  const signedIn = Boolean(user && !loading);
+  const items = signedIn
+    ? [...SIDE, ...MOBILE_EXTRA, ...MOBILE_SIGNED_IN_EXTRA]
+    : [...SIDE.slice(0, 4), ...MOBILE_EXTRA];
+
+  // Close after navigation
+  useEffect(() => { setOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => {
+      if (e.key === "Escape") { setOpen(false); buttonRef.current?.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    panelRef.current?.querySelector("a")?.focus();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const isActive = (href) => href === "/" ? pathname === "/" : pathname?.startsWith(href);
+
+  return (
+    <>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="hamburger-btn"
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={open}
+        aria-controls="mobile-nav-panel"
+        onClick={() => setOpen((v) => !v)}
+      >
+        {open ? <X size={22} /> : <Menu size={22} />}
+      </button>
+      {open && (
+        <>
+          <div className="mobile-nav-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
+          <nav id="mobile-nav-panel" ref={panelRef} className="mobile-nav-panel" aria-label="Mobile navigation">
+            {items.map((n) => (
+              <Link
+                key={n.label}
+                href={n.href}
+                className={isActive(n.href) ? "active" : ""}
+                aria-current={isActive(n.href) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <span className="ic"><n.Icon size={19} strokeWidth={2} /></span>{n.label}
+              </Link>
+            ))}
+          </nav>
+        </>
+      )}
+    </>
+  );
+}
+
 export function TopNav({ badge, backToHub, searchPlaceholder }) {
   return (
     <header className="topnav">
+      <MobileNav />
       <Logo badge={badge} />
       <nav className="top-links">
         <Link href="/categories" className="pill-active">Explore <ChevronDown size={14} /></Link>
@@ -46,15 +133,6 @@ export function TopNav({ badge, backToHub, searchPlaceholder }) {
   );
 }
 
-const SIDE = [
-  { label: "Home", href: "/", Icon: House },
-  { label: "Trending", href: "/trending", Icon: Flame },
-  { label: "Categories", href: "/categories", Icon: LayoutGrid },
-  { label: "Roadmaps", href: "/roadmaps", Icon: Map },
-  { label: "Learning", href: "/learning", Icon: GraduationCap },
-  { label: "Open Source", href: "/open-source", Icon: Heart },
-  { label: "For You", href: "/for-you", Icon: Star },
-];
 
 export function Sidebar({ active }) {
   const { user, loading } = useAuth();

@@ -1099,3 +1099,23 @@ img,video{max-width:100%}
   .stage-cell .node{display:none}
   .stage-cell{padding:16px 12px}
 }
+
+/* Mobile hamburger navigation (shown up to 1024px; desktop unchanged) */
+.hamburger-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 auto;background:none;border:1px solid var(--line2);border-radius:10px;color:#e6e6f5;cursor:pointer}
+.hamburger-btn:hover{background:#171738}
+.hamburger-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.mobile-nav-backdrop{position:fixed;left:0;right:0;top:var(--navbar-height,59px);height:calc(100dvh - var(--navbar-height,59px));background:rgba(4,4,16,.62);backdrop-filter:blur(2px);z-index:49;animation:mobileNavFade .18s ease-out}
+.mobile-nav-panel{position:fixed;top:var(--navbar-height,59px);left:0;right:0;z-index:50;max-height:calc(100dvh - var(--navbar-height,59px));overflow-y:auto;background:rgba(10,10,28,.98);border-bottom:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.5);padding:12px 14px 18px;display:flex;flex-direction:column;gap:4px;animation:mobileNavSlide .2s ease-out}
+.mobile-nav-panel a{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border-radius:10px;font-size:15px;color:#e9e9f7}
+.mobile-nav-panel a .ic{width:20px;text-align:center;display:inline-flex;justify-content:center}
+.mobile-nav-panel a:hover{background:#171738}
+.mobile-nav-panel a:focus-visible{outline:2px solid var(--violet);outline-offset:-2px}
+.mobile-nav-panel a.active{background:linear-gradient(92deg,#6d28d9,#8b5cf6);font-weight:600;box-shadow:0 0 22px rgba(139,92,246,.5)}
+@keyframes mobileNavSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mobileNavFade{from{opacity:0}to{opacity:1}}
+@media(max-width:1024px){
+  .hamburger-btn{display:inline-flex}
+}
+@media(max-width:760px){
+  .topnav{gap:10px}
+}
