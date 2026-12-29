@@ -1119,3 +1119,10 @@ img,video{max-width:100%}
 @media(max-width:760px){
   .topnav{gap:10px}
 }
+
+/* Responsive spacing fix: course cards carry excess empty height on small screens */
+@media(max-width:760px){
+  .course{padding:16px}
+  .course img{width:88px;height:66px;flex:0 0 88px}
+  .course .foot{padding-top:10px}
+}
