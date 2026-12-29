@@ -26,7 +26,7 @@ export default function ForYou() {
   return (
     <RequireAuth>
     <Shell active="For You">
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 26, alignItems: "center", marginBottom: 26 }}>
+      <div className="foryou-top">
         <div>
           <WelcomeGreeting />
           <p className="muted">Here’s what’s happening across your network and recommended for you today.</p>
@@ -34,7 +34,7 @@ export default function ForYou() {
         <section className="contrib-graph">
           <b style={{ fontSize: 14.5 }}>Contribution Activity</b>
           <span className="muted" style={{ fontSize: 13.5 }}> &nbsp;•&nbsp; 1,428 contributions in the past year &nbsp;•&nbsp; 74-day streak</span>
-          <div style={{ display: "flex", justifyContent: "space-between", color: "var(--dim)", fontSize: 11.5, marginTop: 12, paddingLeft: 22 }}>
+          <div className="graph-months">
             {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((m) => <span key={m}>{m}</span>)}
           </div>
           <div style={{ display: "flex", gap: 8 }}>
