@@ -1144,3 +1144,22 @@ img,video{max-width:100%}
 @media(max-width:600px){
   .graph-months span:nth-child(even){display:none}
 }
+
+/* Onboarding modal (matches Trace dark/purple theme tokens) */
+.ob-overlay{position:fixed;inset:0;background:rgba(5,5,18,.82);backdrop-filter:blur(6px);z-index:200;display:grid;place-items:center;padding:16px}
+.ob-card{position:relative;max-width:560px;width:100%;padding:30px;max-height:92vh;overflow-y:auto;border-color:var(--line2);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(139,92,246,.15)}
+.ob-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);background:#171738;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+.ob-close:hover{color:var(--text);border-color:var(--violet)}
+.ob-title{color:#fff;font-size:26px;margin:14px 0 8px}
+.ob-sub{margin-bottom:20px}
+.ob-field{display:block;color:var(--text);font-weight:600;font-size:14px;margin-bottom:16px}
+.ob-field input,.ob-field select{display:block;width:100%;margin-top:7px;background:#12122b;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;color:var(--text);font-weight:400;outline:none;box-sizing:border-box}
+.ob-field input::placeholder{color:var(--dim)}
+.ob-field input:focus,.ob-field select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.22)}
+.ob-label{color:var(--text);font-weight:600;font-size:14px;margin:0 0 10px}
+.ob-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ob-chip{cursor:pointer;opacity:.65;transition:opacity .15s,border-color .15s,background .15s}
+.ob-chip:hover{opacity:1}
+.ob-chip.selected{opacity:1;border-color:var(--violet);background:rgba(124,58,237,.28);color:#fff;box-shadow:0 0 14px rgba(139,92,246,.35)}
+.ob-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:560px){.ob-card{padding:22px}.ob-actions .btn{flex:1}}

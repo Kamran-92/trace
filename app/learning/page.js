@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { RequireAuth } from "@/components/Auth";
 import { Shell } from "@/components/Shell";
+import Onboarding from "@/components/Onboarding";
 import { IMG } from "@/lib/images";
 import { Clock, Flame, Award, Zap, Trophy, Search, Star, ArrowRight } from "lucide-react";
 
@@ -28,6 +29,7 @@ export default function Learning() {
   return (
     <RequireAuth>
     <Shell active="Learning">
+      <Onboarding />
       <h1 className="page-title" style={{ fontSize: 29 }}>Learning &amp; Courses Hub</h1>
       <p className="page-sub">Master essential developer skills with hands-on courses, interactive labs, and paths.</p>
       <div className="learn-top">
