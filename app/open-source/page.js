@@ -79,12 +79,12 @@ export default function OpenSource() {
 
       <div className="two-col">
         <section className="card">
-          <div className="panel-head"><h2><Calendar size={19} color="#a855f7" /> Featured Community Events</h2><Link className="see-all" href="/open-source">See all <ArrowRight size={13} /></Link></div>
+          <div className="panel-head"><h2><Calendar size={19} color="#a855f7" /> Featured Community Events</h2><Link className="see-all" href="/explore">Explore repositories <ArrowRight size={13} /></Link></div>
           <div className="event-grid">
             {EVENTS.map((e) => (
               <article key={e.title} className="event">
                 <h4>{e.title}</h4><div className="when">{e.when}</div><p>{e.desc}</p>
-                <Link className="btn small" href="/login">{e.btn} <ArrowRight size={14} /></Link>
+                <span className="btn small" aria-disabled="true" title="Registration details coming soon">{e.btn} — details coming soon</span>
               </article>
             ))}
           </div>

@@ -8,8 +8,9 @@ import UserAvatar from "@/components/UserAvatar";
 
 function ProfileContent() {
   const { user } = useAuth();
-  const [progress, setProgress] = useState(null);
-  useEffect(() => { setProgress(readProgress()); }, []);
+  const [state, setState] = useState({ uid: null, progress: null });
+  useEffect(() => { setState({ uid: user?.uid || null, progress: user ? readProgress(user.uid) : null }); }, [user]);
+  const progress = user && state.uid === user.uid ? state.progress : null;
   return (
     <Shell active="">
       <h1 className="page-title">Your Profile</h1>

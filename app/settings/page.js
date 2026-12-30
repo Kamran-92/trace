@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { RequireAuth, useAuth } from "@/components/Auth";
-import { IMG } from "@/lib/images";
+import UserAvatar from "@/components/UserAvatar";
+import { authErrorMessage } from "@/lib/authErrors";
 
 function SettingsContent() {
   const { user } = useAuth();
@@ -51,7 +52,7 @@ function SettingsContent() {
       localStorage.setItem(key, JSON.stringify({ bio, prefs }));
       setStatus("Settings saved.");
     } catch (err) {
-      setError(err?.message || "Could not save settings. Please try again.");
+      setError(authErrorMessage(err));
     } finally { setSaving(false); }
   };
 
@@ -62,7 +63,7 @@ function SettingsContent() {
       <p className="page-sub">Manage your profile and preferences.</p>
       <form className="card settings-card" onSubmit={save}>
         <div className="settings-user">
-          <img className="avatar" style={{ width: 64, height: 64 }} src={photoURL || user?.photoURL || IMG["avatar"]} alt="" />
+          <UserAvatar size={64} />
           <div>
             <b>{user?.displayName || "Signed-in user"}</b>
             {user?.email && <p>{user.email}</p>}

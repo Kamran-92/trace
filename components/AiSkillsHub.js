@@ -206,7 +206,7 @@ export default function AiSkillsHub() {
           <div className="aiskills-meta">
             <span>8 Main Categories</span>
             <Star size={12} fill="currentColor" aria-hidden="true" />
-            <span>6,300+ Repositories</span>
+            <span>64 curated entries</span>
             <Star size={12} fill="currentColor" aria-hidden="true" />
             <span>For UI/UX, Video Gen, Slop Removal &amp; Creative AI</span>
           </div>
@@ -267,7 +267,7 @@ export default function AiSkillsHub() {
                       rel="noopener noreferrer"
                     >
                       <span className="aiskills-repo-name">{repo.name}</span>
-                      <span className="aiskills-repo-stars">
+                      <span className="aiskills-repo-stars" title="Approximate, unverified star count">~
                         <Star size={12} fill="currentColor" aria-hidden="true" />
                         {repo.stars}
                       </span>

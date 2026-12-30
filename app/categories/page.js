@@ -4,15 +4,15 @@ import { IMG } from "@/lib/images";
 import { Search, Brain, CodeXml, TrendingUp, Cloud, Smartphone, ShieldCheck, Gamepad2, Box, Heart, Star, Users, ArrowRight } from "lucide-react";
 
 const CATS = [
-  { cls: "c-purple", Icon: Brain, title: "AI & Machine Learning", desc: "Deep learning, neural networks, LLMs, computer vision, and NLP.", topics: "PyTorch · TensorFlow · LLMs · Computer Vision", repos: "1.4M+ Repositories", learners: "680k+ Active Learners" },
-  { cls: "c-blue", Icon: CodeXml, title: "Web Development", desc: "Frontend, backend, full-stack frameworks, APIs, and tooling.", topics: "React · Node.js · TypeScript · Next.js", repos: "3.8M+ Repositories", learners: "1.2M+ Active Learners" },
-  { cls: "c-teal", Icon: TrendingUp, title: "Data Science", desc: "Data analysis, statistics, visualization, ETL, and predictive modeling.", topics: "Python · Pandas · R · Data Visualization", repos: "950k+ Repositories", learners: "450k+ Active Learners" },
-  { cls: "c-blue", Icon: Cloud, title: "DevOps & Cloud", desc: "CI/CD pipelines, containerization, orchestration, and infrastructure as code.", topics: "Docker · Kubernetes · AWS · Terraform", repos: "1.2M+ Repositories", learners: "510k+ Active Learners" },
-  { cls: "c-pink", Icon: Smartphone, title: "Mobile Development", desc: "Native and cross-platform apps for iOS, Android, and wearable devices.", topics: "Flutter · React Native · Swift · Kotlin", repos: "780k+ Repositories", learners: "340k+ Active Learners" },
-  { cls: "c-green", Icon: ShieldCheck, title: "Cybersecurity", desc: "Penetration testing, network security, cryptography, and threat analysis.", topics: "Cryptography · SecOps · Pen Testing · AppSec", repos: "460k+ Repositories", learners: "250k+ Active Learners" },
-  { cls: "c-purple", Icon: Gamepad2, title: "Game Development", desc: "Game engines, 3D graphics, physics, sound design, and interactive media.", topics: "Unity · Unreal Engine · Godot · C++", repos: "340k+ Repositories", learners: "170k+ Active Learners" },
-  { cls: "c-blue", Icon: Box, title: "Blockchain & Web3", desc: "Decentralized apps, smart contracts, consensus protocols, and ledger tech.", topics: "Solidity · Ethereum · Rust · Web3.js", repos: "290k+ Repositories", learners: "135k+ Active Learners" },
-  { cls: "c-pink", Icon: Heart, title: "Open Source Tools", desc: "Community utilities, developer tools, libraries, and public good software.", topics: "CLI · Libraries · Developer Tools · Utilities", repos: "2.1M+ Repositories", learners: "820k+ Active Learners" },
+  { cls: "c-purple", Icon: Brain, title: "AI & Machine Learning", desc: "Deep learning, neural networks, LLMs, computer vision, and NLP.", topics: "PyTorch · TensorFlow · LLMs · Computer Vision" },
+  { cls: "c-blue", Icon: CodeXml, title: "Web Development", desc: "Frontend, backend, full-stack frameworks, APIs, and tooling.", topics: "React · Node.js · TypeScript · Next.js" },
+  { cls: "c-teal", Icon: TrendingUp, title: "Data Science", desc: "Data analysis, statistics, visualization, ETL, and predictive modeling.", topics: "Python · Pandas · R · Data Visualization" },
+  { cls: "c-blue", Icon: Cloud, title: "DevOps & Cloud", desc: "CI/CD pipelines, containerization, orchestration, and infrastructure as code.", topics: "Docker · Kubernetes · AWS · Terraform" },
+  { cls: "c-pink", Icon: Smartphone, title: "Mobile Development", desc: "Native and cross-platform apps for iOS, Android, and wearable devices.", topics: "Flutter · React Native · Swift · Kotlin" },
+  { cls: "c-green", Icon: ShieldCheck, title: "Cybersecurity", desc: "Penetration testing, network security, cryptography, and threat analysis.", topics: "Cryptography · SecOps · Pen Testing · AppSec" },
+  { cls: "c-purple", Icon: Gamepad2, title: "Game Development", desc: "Game engines, 3D graphics, physics, sound design, and interactive media.", topics: "Unity · Unreal Engine · Godot · C++" },
+  { cls: "c-blue", Icon: Box, title: "Blockchain & Web3", desc: "Decentralized apps, smart contracts, consensus protocols, and ledger tech.", topics: "Solidity · Ethereum · Rust · Web3.js" },
+  { cls: "c-pink", Icon: Heart, title: "Open Source Tools", desc: "Community utilities, developer tools, libraries, and public good software.", topics: "CLI · Libraries · Developer Tools · Utilities" },
 ];
 
 export default function Categories() {
@@ -43,7 +43,6 @@ export default function Categories() {
             <h3>{c.title}</h3>
             <p>{c.desc}</p>
             <div className="topics">{c.topics}</div>
-            <div className="stats"><span className="with-ic"><Star size={13} fill="currentColor" /> {c.repos}</span><span className="with-ic"><Users size={14} /> {c.learners}</span></div>
             <Link className="go" href={`/explore?q=${encodeURIComponent(c.title)}`}>Explore Category <ArrowRight size={14} /></Link>
           </article>
         ))}

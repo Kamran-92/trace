@@ -6,6 +6,7 @@ import { IMG } from "@/lib/images";
 import Avatar from "@/components/Avatar";
 import { SidebarAuth } from "@/components/Widgets";
 import TopNavActions from "@/components/TopNavActions";
+import Onboarding from "@/components/Onboarding";
 import { useAuth } from "@/components/Auth";
 import { House, Flame, LayoutGrid, Map, GraduationCap, Heart, Star, Search, Bell, Plus, ChevronDown, User, FolderGit2, Users, ArrowRight, Menu, X, Compass, Sparkles, BookOpen } from "lucide-react";
 
@@ -159,6 +160,7 @@ export function Shell({ active, children }) {
   return (
     <>
       <TopNav />
+      <Onboarding />
       <div className="shell">
         <Sidebar active={active} />
         <div className="main-col"><main className="content">{children}</main></div>

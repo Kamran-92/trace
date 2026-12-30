@@ -1,19 +1,37 @@
+"use client";
 import Link from "next/link";
 import { AppShell } from "@/components/Shell";
 import { myLearning, repositories } from "@/lib/data";
 import { Pin, Plus, Clock, TrendingUp, Check, ArrowRight, Target, Flame } from "lucide-react";
 import UserGreeting from "@/components/UserGreeting";
+import { useEffect, useState } from "react";
+import { RequireAuth, useAuth } from "@/components/Auth";
+import { readProgress, roadmapProgress } from "@/lib/progress";
+import { readOnboarding } from "@/lib/onboarding";
+import { readSaved, toggleSaved } from "@/lib/saved";
+import { roadmapById } from "@/lib/roadmaps";
 
 const active = ["react", "nextjs"].map((s) => repositories.find((r) => r.slug === s));
 
-export default function MyLearning() {
+function MyLearningContent() {
+  const { user } = useAuth();
+  const [state, setState] = useState({ uid: null, lessons: 0, steps: 0, pct: 0 });
+  useEffect(() => {
+    if (!user) { setState({ uid: null, lessons: 0, steps: 0, pct: 0 }); return; }
+    const p = readProgress(user.uid);
+    setState({ uid: user.uid, lessons: p.completedLessons.length, steps: (p.completedSteps || []).length, pct: roadmapProgress(user.uid, roadmapById(readOnboarding(user.uid)?.selectedRoadmap)).pct });
+  }, [user]);
+  const mine = user && state.uid === user.uid ? state : { lessons: 0, steps: 0, pct: 0 };
+  const [pinState, setPinState] = useState({ uid: null, list: [] });
+  useEffect(() => { setPinState({ uid: user?.uid || null, list: user ? readSaved(user.uid, "pins") : [] }); }, [user]);
+  const pins = user && pinState.uid === user.uid ? pinState.list : [];
   return (
     <AppShell active="Dashboard">
       <UserGreeting />
       <div className="learn-stats">
-        <div><b>{myLearning.overall}%</b><span>Overall progress</span></div>
-        <div><b>{myLearning.milestones}</b><span>Milestones completed</span></div>
-        <div><b>{myLearning.activeCount}</b><span>Active repositories</span></div>
+        <div><b>{mine.pct}%</b><span>Roadmap progress</span></div>
+        <div><b>{mine.lessons}</b><span>Lessons completed</span></div>
+        <div><b>{mine.steps}</b><span>Steps completed</span></div>
       </div>
 
       <div className="learn-grid">
@@ -43,10 +61,10 @@ export default function MyLearning() {
             {myLearning.pinned.map((p) => (
               <a key={p.slug} href={`https://github.com/${p.name.replaceAll(" ", "")}`} target="_blank" rel="noopener noreferrer" className="list-row repo-link">
                 <span><span className="t">{p.name}</span><span className="s" style={{ display: "block" }}>{p.sub}</span></span>
-                <span className="r dark">{p.pct}</span>
+                
               </a>
             ))}
-            <Link href="/explore"><button className="pin-btn"><Plus size={15} /> Pin a repository</button></Link>
+            
           </section>
 
           <section className="card plan-card">
@@ -68,9 +86,9 @@ export default function MyLearning() {
               <a className="repo-stretch" href={`https://github.com/${repo.owner}/${repo.name}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${repo.owner}/${repo.name} on GitHub`} />
               <h3>{repo.owner} / {repo.name}</h3>
               <p className="next">Next: {repo.nextLesson}</p>
-              <div className="bar"><i style={{ width: `${repo.progress}%` }} /></div>
+              <div className="bar"><i style={{ width: "0%" }} /></div>
               <div className="foot">
-                <span>{repo.progress}% complete</span>
+                <span>Not started</span>
                 <Link className={`btn${i === 0 ? " ghost" : ""}`} href={repo.slug === "react" ? "/lesson/usestate" : `/repo/${repo.slug}`}>Continue <ArrowRight size={14} /></Link>
               </div>
             </div>
@@ -111,4 +129,8 @@ export default function MyLearning() {
       </section>
     </AppShell>
   );
+}
+
+export default function MyLearning() {
+  return <RequireAuth><MyLearningContent /></RequireAuth>;
 }

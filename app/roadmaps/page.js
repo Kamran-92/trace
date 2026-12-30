@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { useAuth } from "@/components/Auth";
-import { readProgress } from "@/lib/progress";
+import { readProgress, roadmapProgress, setRoadmapStep } from "@/lib/progress";
+import { readOnboarding, saveOnboarding } from "@/lib/onboarding";
+import { ROADMAPS, roadmapById } from "@/lib/roadmaps";
 import { Brain, Monitor, Database, Layers, Infinity as InfinityIcon, BarChart3, Smartphone, Shield, CodeXml, Atom, FileCode2, Terminal, Network, Container, GitBranch, Search, ArrowRight, Check, Lock, Star } from "lucide-react";
 
 const ROLE = [
@@ -29,29 +31,36 @@ export default function Roadmaps() {
   const { user, loading } = useAuth();
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState("AI Engineer");
-  const [pct, setPct] = useState(0);
-  useEffect(() => {
-    if (!user) { setPct(0); return; }
-    const p = readProgress();
-    const done = (p.completedLessons?.length || 0) + (p.completedSteps?.length || 0);
-    setPct(Math.min(100, Math.round((done / 42) * 100)));
-  }, [user]);
+  const [pctState, setPctState] = useState({ uid: null, pct: 0, doneIds: [], selectedId: null });
+  const refresh = () => {
+    if (!user) { setPctState({ uid: null, pct: 0, doneIds: [], selectedId: null }); return; }
+    const ob = readOnboarding(user.uid);
+    const rm = roadmapById(ob?.selectedRoadmap) || ROADMAPS.find((r) => r.title === selected);
+    const prog = roadmapProgress(user.uid, rm);
+    setPctState({ uid: user.uid, pct: prog.pct, doneIds: readProgress(user.uid).roadmapSteps[rm.id] || [], selectedId: ob?.selectedRoadmap || null });
+  };
+  useEffect(refresh, [user, selected]);
+  const pct = user && pctState.uid === user.uid ? pctState.pct : 0;
+  const doneIds = user && pctState.uid === user.uid ? pctState.doneIds : [];
+  const selectedRoadmap = ROADMAPS.find((r) => r.title === selected);
   const signedIn = !!user && !loading;
   const filter = (list) => list.filter(([t]) => t.toLowerCase().includes(query.trim().toLowerCase()));
   const role = useMemo(() => filter(ROLE), [query]);
   const skill = useMemo(() => filter(SKILL), [query]);
 
   const Card = ([title, nodes, Icon]) => {
-    const active = signedIn && title === "AI Engineer" && pct > 0;
+    const rm = ROADMAPS.find((r) => r.title === title);
+    const active = signedIn && pctState.selectedId === rm?.id;
+    const total = rm ? rm.steps.length : nodes;
     return (
-      <button key={title} type="button" onClick={() => setSelected(title)} className={`rm-card${active ? " rm-active" : ""}`}>
+      <Link key={title} href={`/roadmaps/${rm?.id}`} className={`rm-card${active ? " rm-active" : ""}`}>
         <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
         <span className="rm-card-text">
           <span className="rm-card-title">{title}{active && <span className="rm-pct">• {pct}%</span>}</span>
-          <span className="rm-card-sub">{active ? `${pct}% • ${nodes} Nodes` : `${nodes} Nodes`}</span>
+          <span className="rm-card-sub">{active ? `${pct}% • ${total} Steps` : `${total} Steps`}</span>
         </span>
         <ArrowRight size={17} className="rm-arrow" aria-hidden="true" />
-      </button>
+      </Link>
     );
   };
 
@@ -64,8 +73,8 @@ export default function Roadmaps() {
         </div>
         <div className="rm-head-right">
           <label className="rm-search"><Search size={16} aria-hidden="true" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search roadmaps..." aria-label="Search roadmaps" /></label>
-          {signedIn && pct > 0 && (
-            <a href="#roadmap-detail" onClick={() => setSelected("AI Engineer")} className="rm-resume">Active: AI Engineer {pct}% • Resume <ArrowRight size={15} /></a>
+          {signedIn && pctState.selectedId && (
+            <a href="#roadmap-detail" onClick={() => setSelected("AI Engineer")} className="rm-resume">Your roadmap: {pct}% • Resume <ArrowRight size={15} /></a>
           )}
         </div>
       </div>
@@ -78,6 +87,19 @@ export default function Roadmaps() {
 
       <section id="roadmap-detail" className="rm-detail">
         <h2>{selected} Roadmap</h2>
+        {signedIn && selectedRoadmap && (
+          <div className="rm-phase">
+            <h3>Your steps — {roadmapProgress(user.uid, selectedRoadmap).done}/{selectedRoadmap.steps.length} completed ({roadmapProgress(user.uid, selectedRoadmap).pct}%)</h3>
+            <div className="rm-nodes">{selectedRoadmap.steps.map((step) => (
+              <button key={step.id} type="button" className="rm-node" onClick={() => { setRoadmapStep(user.uid, selectedRoadmap.id, step.id, !doneIds.includes(step.id)); refresh(); }}>
+                {doneIds.includes(step.id) ? <Check size={12} /> : <Star size={12} />}{step.title}
+              </button>
+            ))}</div>
+            {pctState.selectedId !== selectedRoadmap.id && (
+              <button type="button" className="btn" onClick={() => { const ob = readOnboarding(user.uid) || {}; saveOnboarding(user.uid, { ...ob, selectedRoadmap: selectedRoadmap.id }); refresh(); }}>Select this roadmap</button>
+            )}
+          </div>
+        )}
         {selected === "AI Engineer" ? PHASES.map((p) => (
           <div key={p.title} className="rm-phase">
             <h3>{p.title} <span>{p.st}</span></h3>

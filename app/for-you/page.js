@@ -1,4 +1,8 @@
+"use client";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/components/Auth";
+import { readSaved, toggleSaved } from "@/lib/saved";
 import { RequireAuth } from "@/components/Auth";
 import { Shell } from "@/components/Shell";
 import { StarButton } from "@/components/Widgets";
@@ -13,14 +17,20 @@ const RECS = [
   { why: "Trending in your DevOps & Cloud network", name: "supabase/supabase", desc: "The open source Firebase alternative. Build production-ready backends.", tags: ["PostgreSQL", "TypeScript", "Go"], stars: "65.2k", forks: "7.1k" },
 ];
 const ACTIVITY = [
-  { title: "Next.js & AI Integration Course", sub: "Module 4 of 6: Vector Databases", pct: 66, btn: "Resume" },
-  { title: "System Design Roadmap", sub: "3. Advanced Concepts", pct: 48, btn: "Continue" },
-  { title: "Docker & Kubernetes Basics", sub: "92% Completed • 1 module remaining", pct: 92, btn: "Review" },
+  { title: "Next.js & AI Integration Course", sub: "Not started yet", pct: 0, btn: "Start" },
+  { title: "System Design Roadmap", sub: "Not started yet", pct: 0, btn: "Start" },
+  { title: "Docker & Kubernetes Basics", sub: "Not started yet", pct: 0, btn: "Start" },
 ];
 
 export default function ForYou() {
+  const { user } = useAuth();
+  const [chip, setChip] = useState("All");
+  const [bm, setBm] = useState({ uid: null, list: [] });
+  useEffect(() => { setBm({ uid: user?.uid || null, list: user ? readSaved(user.uid, "bookmarks") : [] }); }, [user]);
+  const bookmarks = user && bm.uid === user.uid ? bm.list : [];
+  const recs = RECS.filter((r) => chip === "All" || r.tags.join(" ").toLowerCase().includes(chip.split(" ")[0].toLowerCase()) || (chip === "Web Development" && r.tags.includes("React")));
   const cells = Array.from({ length: 52 * 7 }, (_, i) => {
-    const v = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+    const v = 0;
     return v > 0.82 ? "l4" : v > 0.62 ? "l3" : v > 0.42 ? "l2" : v > 0.24 ? "l1" : "";
   });
   return (
@@ -33,7 +43,7 @@ export default function ForYou() {
         </div>
         <section className="contrib-graph">
           <b style={{ fontSize: 14.5 }}>Contribution Activity</b>
-          <span className="muted" style={{ fontSize: 13.5 }}> &nbsp;•&nbsp; 1,428 contributions in the past year &nbsp;•&nbsp; 74-day streak</span>
+          <span className="muted" style={{ fontSize: 13.5 }}> &nbsp;•&nbsp; No contribution data yet</span>
           <div className="graph-months">
             {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((m) => <span key={m}>{m}</span>)}
           </div>
@@ -51,11 +61,11 @@ export default function ForYou() {
         <section className="card">
           <h2 className="with-ic" style={{ fontSize: 18, marginBottom: 16 }}><Sparkles size={18} color="#c084fc" /> Recommended Repositories for You</h2>
           <div className="chips" style={{ marginBottom: 18 }}>
-            {["All", "AI & Machine Learning", "Web Development", "DevOps", "Python", "TypeScript"].map((c, i) => (
-              <Link key={c} href="/for-you" className={`chip${i === 0 ? " on" : ""}`} style={{ padding: "5px 14px", fontSize: 13 }}>{c}</Link>
+            {["All", "AI & Machine Learning", "Web Development", "DevOps", "Python", "TypeScript"].map((c) => (
+              <button key={c} type="button" onClick={() => setChip(c)} className={`chip${chip === c ? " on" : ""}`} style={{ padding: "5px 14px", fontSize: 13 }}>{c}</button>
             ))}
           </div>
-          {RECS.map((r) => (
+          {recs.map((r) => (
             <article key={r.name} className={`rec-card repo-card-link${r.hot ? " hot" : ""}`}>
               <a className="repo-stretch" href={`https://github.com/${r.name}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.name} on GitHub`} />
               <div style={{ display: "flex", justifyContent: "space-between", gap: 14 }}>
@@ -69,7 +79,7 @@ export default function ForYou() {
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 9, alignItems: "flex-start" }}>
-                  <StarButton />
+                  <StarButton repo={r.name} /><button type="button" className="star-btn" onClick={() => user && setBm({ uid: user.uid, list: toggleSaved(user.uid, "bookmarks", { id: r.name, title: r.name }) })}>{bookmarks.some((b) => b.id === r.name) ? "Bookmarked" : "Bookmark"}</button>
                   {r.hot && <a className="star-btn" href={`https://github.com/${r.name}`} target="_blank" rel="noopener noreferrer">View</a>}
                 </div>
               </div>
@@ -94,10 +104,8 @@ export default function ForYou() {
           </aside>
           <aside className="card side-list">
             <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><Bookmark size={17} color="#a855f7" /> Saved Bookmarks</h3>
-            {[["Deep Dive into Prompt Engineering in Python", "Guide • Saved 2 days ago"], ["facebook/react-native-ai", "Repository • Saved 4 days ago"], ["Building Scalable RAG Pipelines with LangChain", "Tutorial • Saved 1 week ago"], ["Docker Multi-Container Best Practices", "Article • Saved 1 week ago"]].map(([t, s]) => (
-              <div key={t} className="item"><b>{t}</b><p>{s}</p></div>
-            ))}
-            <Link className="see-all" href="/for-you" style={{ display: "inline-block", marginTop: 12 }}>View all bookmarks (14) <ArrowRight size={13} /></Link>
+            {bookmarks.length === 0 ? <div className="item"><p>No bookmarks yet. Use Bookmark on a recommended repository.</p></div>
+              : bookmarks.map((b) => <div key={b.id} className="item"><b>{b.title}</b><p>Repository</p></div>)}
           </aside>
           <aside className="card side-list">
             <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><Users size={17} color="#a855f7" /> Trending in Your Network</h3>

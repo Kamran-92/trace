@@ -67,7 +67,7 @@ export default async function Trending({ searchParams }) {
           <span className="with-ic"><Star size={13} fill="currentColor" /> {day.stars}</span><span className="with-ic"><GitFork size={13} /> {day.forks}</span>
           <span className="stars-today"><Flame size={13} fill="currentColor" /> {day.today}</span>
           <span style={{ marginLeft: "auto", display: "flex", gap: 10, position: "relative", zIndex: 2 }}>
-            <StarButton /><a className="star-btn" href={`https://github.com/${day.owner}/${day.name}`} target="_blank" rel="noopener noreferrer">View Repo</a>
+            <StarButton repo={`${day.owner}/${day.name}`} /><a className="star-btn" href={`https://github.com/${day.owner}/${day.name}`} target="_blank" rel="noopener noreferrer">View Repo</a>
           </span>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default async function Trending({ searchParams }) {
             </div>
           </div>
           <span className="stars-today"><Flame size={13} fill="currentColor" /> {r.today}</span>
-          <StarButton />
+          <StarButton repo={`${r.owner}/${r.name}`} />
         </article>
       ))}
     </Shell>
