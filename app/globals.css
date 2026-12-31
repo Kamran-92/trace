@@ -1194,3 +1194,18 @@ img,video{max-width:100%}
 .continue .btn{background:#7C3AED;background-image:none;box-shadow:none;color:#FFFFFF;border:none;border-radius:10px;padding:10px 20px;font-weight:600}
 @media(max-width:900px){.continue-art{width:200px}}
 @media(max-width:680px){.continue{flex-direction:column;padding:24px}.continue-art{width:200px;margin:0 auto}}
+
+/* /learning card tightening: one-line CTA, compact height, unclipped rock */
+.continue{padding:20px 26px}
+.continue-in h2{margin-bottom:8px}
+.continue-status{margin:14px 0 8px}
+.continue-desc{margin:12px 0 4px}
+.continue-cta{flex-wrap:nowrap;gap:16px;margin-top:12px}
+.continue-ready{font-size:13.5px}
+.continue .btn{padding:9px 16px;font-size:14px;white-space:nowrap;flex-shrink:0}
+.continue-art{width:220px;align-items:center}
+.continue-art img{max-height:225px;width:auto;max-width:100%}
+.continue-progress{gap:0}
+.continue-progress .stars-today{margin-left:-14px;position:relative;z-index:1}
+@media(max-width:1023px){.continue-cta{flex-wrap:wrap}}
+@media(max-width:640px){.continue{padding:20px}.continue-art{width:200px}}
