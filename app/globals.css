@@ -1528,3 +1528,11 @@ html{scroll-behavior:smooth}
  .categories-hero-img{position:relative;width:min(420px,100%);max-width:100%;height:auto;margin:12px auto 0;order:3}
  .categories-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Onboarding recommendation highlight */
+.rm-rec-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:#1E1535;border:1px solid #4A3A75;border-radius:14px;padding:20px 22px;margin:20px 0 6px}
+.rm-rec-banner h2{color:#fff;font-size:18px;margin:0 0 6px}
+.rm-rec-banner p{color:#B9B2D6;font-size:13.5px;margin:0;max-width:640px;line-height:1.55}
+.rm-rec-banner p strong{color:#fff}
+.rm-card.rm-recommended{border-color:#7C3AED}
+.rm-rec-badge{margin-left:8px;font-size:10.5px;font-weight:600;color:#fff;background:#7C3AED;border-radius:999px;padding:2px 8px;vertical-align:2px}

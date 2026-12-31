@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useAuth } from "@/components/Auth";
 import { readOnboarding, saveOnboarding } from "@/lib/onboarding";
 import { ROADMAPS, recommendRoadmap } from "@/lib/roadmaps";
@@ -19,7 +20,7 @@ export default function Onboarding() {
   }, [user, loading]);
   if (!user || state.uid !== user.uid || !state.show) return null;
   const toggle = (i) => setForm((f) => ({ ...f, interests: f.interests.includes(i) ? f.interests.filter((x) => x !== i) : [...f.interests, i] }));
-  const finish = (roadmapId) => { saveOnboarding(user.uid, { ...form, selectedRoadmap: roadmapId }); setState({ uid: user.uid, show: false }); };
+  const finish = (roadmapId) => { saveOnboarding(user.uid, { ...form, recommendedRoadmap: rec.roadmap.id, recommendationReason: rec.reason, selectedRoadmap: roadmapId }); setState({ uid: user.uid, show: false }); };
   const cancel = () => setState({ uid: user.uid, show: false }); // not saved: shows again next /learning visit
   return (
     <div className="ob-overlay" role="dialog" aria-modal="true" aria-label="Set up your learning path">
@@ -42,11 +43,11 @@ export default function Onboarding() {
           <label className="ob-field">What is your main learning goal?
             <input value={form.goal} onChange={(e) => setForm({ ...form, goal: e.target.value })} placeholder="e.g. Get my first developer job" /></label>
           <div className="ob-actions">
-            <button type="button" className="btn ghost" onClick={cancel}>Skip for now</button>
+            <Link href="/roadmaps" className="btn ghost">Skip for now</Link>
             <button type="button" className="btn" onClick={() => { const r = recommendRoadmap(form); setRec(r); setChoice(r.roadmap.id); }}>Recommend my roadmap</button>
           </div>
         </>) : (<>
-          <span className="hub-badge">Recommended for you</span>
+          <span className="hub-badge">Recommended for You</span>
           <h2 className="ob-title">{rec.roadmap.title}</h2>
           <p className="page-sub ob-sub">{rec.reason} It has {rec.roadmap.steps.length} steps and your progress starts at 0%.</p>
           <label className="ob-field">Accept this roadmap or choose another:
@@ -54,7 +55,7 @@ export default function Onboarding() {
               {ROADMAPS.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
             </select></label>
           <div className="ob-actions">
-            <button type="button" className="btn ghost" onClick={cancel}>Skip for now</button>
+            <Link href="/roadmaps" className="btn ghost">Skip for now</Link>
             <button type="button" className="btn" onClick={() => finish(choice)}>Start this roadmap</button>
           </div>
         </>)}

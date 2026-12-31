@@ -28,7 +28,7 @@ export default function Roadmaps() {
     const ob = readOnboarding(user.uid);
     const rm = roadmapById(ob?.selectedRoadmap);
     const prog = rm ? roadmapProgress(user.uid, rm) : { pct: 0 };
-    setPctState({ uid: user.uid, pct: prog.pct, doneIds: [], selectedId: ob?.selectedRoadmap || null });
+    setPctState({ uid: user.uid, pct: prog.pct, doneIds: [], selectedId: ob?.selectedRoadmap || null, recommendedId: ob?.recommendedRoadmap || null, reason: ob?.recommendationReason || "" });
   };
   useEffect(refresh, [user]);
   const pct = user && pctState.uid === user.uid ? pctState.pct : 0;
@@ -40,12 +40,13 @@ export default function Roadmaps() {
   const Card = ([title, nodes, Icon]) => {
     const rm = ROADMAPS.find((r) => r.title === title);
     const active = signedIn && pctState.selectedId === rm?.id;
+    const recommended = signedIn && pctState.recommendedId === rm?.id;
     const total = rm ? rm.steps.length : nodes;
     return (
-      <Link key={title} href={`/roadmaps/${rm?.id}`} className={`rm-card${active ? " rm-active" : ""}`}>
+      <Link key={title} href={`/roadmaps/${rm?.id}`} className={`rm-card${active ? " rm-active" : ""}${recommended ? " rm-recommended" : ""}`}>
         <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
         <span className="rm-card-text">
-          <span className="rm-card-title">{title}{active && <span className="rm-pct">• {pct}%</span>}</span>
+          <span className="rm-card-title">{title}{recommended && <span className="rm-rec-badge">Recommended</span>}{active && <span className="rm-pct">• {pct}%</span>}</span>
           <span className="rm-card-sub">{active ? `${pct}% • ${total} Steps` : `${total} Steps`}</span>
         </span>
         <ArrowRight size={17} className="rm-arrow" aria-hidden="true" />
@@ -68,6 +69,15 @@ export default function Roadmaps() {
         </div>
       </div>
 
+      {signedIn && pctState.recommendedId && roadmapById(pctState.recommendedId) && (
+        <section className="rm-rec-banner">
+          <div>
+            <h2>Recommended for You</h2>
+            <p><strong>{roadmapById(pctState.recommendedId).title}</strong> — {pctState.reason || "Matched to your onboarding answers."} All 18 roadmaps below remain open to choose from.</p>
+          </div>
+          <Link href={`/roadmaps/${pctState.recommendedId}`} className="btn">Open recommended roadmap <ArrowRight size={15} /></Link>
+        </section>
+      )}
       <h2 className="rm-section">ROLE-BASED ROADMAPS</h2>
       <div className="rm-grid">{role.map(Card)}</div>
       <h2 className="rm-section">SKILL-BASED ROADMAPS</h2>
