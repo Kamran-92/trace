@@ -1653,3 +1653,8 @@ html{scroll-behavior:smooth}
 .auth-left-copy p{margin:0;font-size:1rem;line-height:1.55;color:#A6A1B8}
 .auth-left-art{position:static!important;display:block;width:100%!important;max-width:460px;height:auto!important;max-height:55%;object-fit:contain;object-position:bottom center;margin:auto auto 0!important;pointer-events:none}
 .auth-left-copy{order:1}.auth-left-art{order:2}
+
+/* Dual-hub cards: uniform border, no top accent, no redundant meta */
+.home-page .home-dual .pathway-card,.home-page .home-dual .pathway-ai{background:#161227;background-image:none;border:1px solid #2C2446!important;border-radius:14px;box-shadow:none;height:100%}
+.home-page .home-dual .pathway-pill{display:none}
+.home-page .home-dual .pathway-foot{border-top:1px solid #241E3A;padding-top:14px;justify-content:flex-end}
