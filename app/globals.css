@@ -1209,3 +1209,9 @@ img,video{max-width:100%}
 .continue-progress .stars-today{margin-left:-14px;position:relative;z-index:1}
 @media(max-width:1023px){.continue-cta{flex-wrap:wrap}}
 @media(max-width:640px){.continue{padding:20px}.continue-art{width:200px}}
+
+/* /learning audit: crisp mascot sizing, flat active chip, equal course cards */
+.continue-art img{max-height:215px}
+.chips .chip.on{background:#7C3AED;background-image:none;box-shadow:none}
+.course-grid{align-items:stretch}
+.course{height:100%;box-sizing:border-box}
