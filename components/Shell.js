@@ -113,17 +113,9 @@ export function TopNav({ badge, backToHub, searchPlaceholder }) {
     <header className="topnav">
       <MobileNav />
       <Logo badge={badge} />
-      <nav className="top-links">
-        <Link href="/categories" className="pill-active">Explore <ChevronDown size={14} /></Link>
-        <Link href="/learning">Learn <ChevronDown size={14} /></Link>
-        <Link href="/roadmaps">Roadmaps</Link>
-        <Link href="/trending">Trending</Link>
-        <Link href="/categories">Topics</Link>
-        <Link href="/for-you">More <ChevronDown size={14} /></Link>
-      </nav>
       <form className="top-search" action="/explore" method="get">
         <Search size={16} aria-hidden="true" />
-        <input name="q" placeholder={searchPlaceholder || "Search repositories, topics, or developers..."} aria-label="Search" />
+        <input name="q" placeholder={searchPlaceholder || "Search repos, roadmaps, or AI skills..."} aria-label="Search" />
         <span className="kbd">/</span>
       </form>
       {backToHub
@@ -147,8 +139,8 @@ export function Sidebar({ active }) {
         ))}
       </nav>
       <div className="join-card">
-        <h4>Join the community</h4>
-        <p>Discover. Learn. Build. Together.</p>
+        {!(user && !loading) && (<><h4>Join the community</h4>
+        <p>Discover. Learn. Build. Together.</p></>)}
         <SidebarAuth />
       </div>
     </aside>

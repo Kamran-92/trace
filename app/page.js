@@ -32,7 +32,7 @@ export default async function Home() {
   let live = null;
   try { live = await fetchTrending({ perPage: 5 }); } catch { live = null; }
   const trending = live?.length
-    ? live.map((r) => ({ name: r.fullName, owner: r.owner, avatar: r.avatar, desc: r.description, stars: r.starsLabel, forks: r.forksLabel, href: r.url || `https://github.com/${r.fullName}` }))
+    ? live.map((r) => ({ name: r.fullName, owner: r.owner, avatar: r.avatar, desc: (r.description || "").replace(/\s*\[NOTE:[^\]]*\]/g, ""), stars: r.starsLabel, forks: r.forksLabel, href: r.url || `https://github.com/${r.fullName}` }))
     : TRENDING.map((r) => ({ ...r, owner: r.name.split("/")[0] }));
   return (
     <Shell active="Home">
@@ -41,18 +41,12 @@ export default async function Home() {
         <img className="hero-img" src={IMG["hero-cutout"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
           <h1>Build. <span className="hero-accent">Learn.</span> Grow.</h1>
-          <p>Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.</p>
-          <form className="searchbar" action="/explore" method="get">
-            <Search size={17} aria-hidden="true" />
-            <input name="q" placeholder="Search repositories..." aria-label="Search repositories" />
-            <button className="btn" type="submit">Search</button>
-          </form>
-          <div className="chips">
-            {[["AI","AI"],["Web Dev","Web Development"],["ML","Machine Learning"],["DevOps","DevOps"],["Data Science","Data Science"]].map(([label,c]) => (
-              <Link key={c} className="chip" href={`/explore?q=${encodeURIComponent(c)}`}>{label}</Link>
-            ))}
-            <Link className="chip" href="/categories">More <ArrowRight size={13} aria-hidden="true" /></Link>
+          <p>Discover trending GitHub repos, follow 18 structured roadmaps, and master practical AI skills in one calm workspace.</p>
+          <div className="hero-ctas">
+            <Link href="/roadmaps" className="hero-cta-primary">Start a Roadmap <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link href="/trending" className="hero-cta-ghost">Browse Trending</Link>
           </div>
+          <p className="hero-proof">18 Roadmaps &nbsp;·&nbsp; 9 Categories &nbsp;·&nbsp; Curated AI Skills</p>
         </div>
       </section>
       <div className="pathway-grid home-dual">
@@ -67,6 +61,7 @@ export default async function Home() {
             Master CS foundations, follow career roadmaps, access GitHub
             Student Pack, and contribute to open source.
           </p></div></div>
+          <div className="hub-chips"><span>18 Roadmaps</span><span>Student Pack</span><span>Open Source</span></div>
           <div className="pathway-foot">
             <span className="pathway-pill">
               Foundation to Pro &bull; Roadmaps &bull; Student Perks
@@ -88,6 +83,7 @@ export default async function Home() {
             Master AI video generation, AI UI/UX &amp; clean design,
             slop-free AI tools, prompt engineering, and top GenAI repos.
           </p></div></div>
+          <div className="hub-chips"><span>Video Gen</span><span>Clean UI/UX</span><span>GenAI Repos</span></div>
           <div className="pathway-foot">
             <span className="pathway-pill">
               Video Gen &bull; Clean AI UI/UX &bull; Model Repos
@@ -99,7 +95,7 @@ export default async function Home() {
         </article>
       </div>
 
-      <div className="home-grid">
+      <div className="home-console">
         <HomeTabs
           trendingRows={<>{trending.map((r, i) => (
             <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" className="trend-row repo-link">
@@ -110,45 +106,33 @@ export default async function Home() {
               <ArrowRight size={15} className="home-row-arrow" aria-hidden="true" />
             </a>
           ))}</>}
-          roadmaps={ROADMAPS.slice(0, 5).map((r) => ({ title: `${r.title} Roadmap`, desc: r.description, meta: `${r.steps.length} steps`, href: `/roadmaps/${r.id}` }))}
+          roadmaps={ROADMAPS.slice(0, 5).map((r) => ({ title: `${r.title} Roadmap`, desc: (r.description || "").replace(/\s*\[NOTE:[^\]]*\]/g, ""), meta: `${r.steps.length} steps`, href: `/roadmaps/${r.id}` }))}
           aiSkills={["UI/UX Design","AI Video Generation & Motion","AI Slop Removal & Design Cleanup","Prompt Engineering & Workflows","Generative Graphics & Branding"].map((t) => ({ title: t, desc: "Curated AI skill entries", meta: "8 entries", href: "/ai-skills" }))}
-          openSource={repositories.slice(0, 5).map((r) => ({ title: `${r.owner}/${r.name}`, desc: r.description, meta: `${r.starsLabel} stars`, href: `/repo/${r.slug}` }))}
+          openSource={repositories.slice(0, 5).map((r) => ({ title: `${r.owner}/${r.name}`, desc: (r.description || "").replace(/\s*\[NOTE:[^\]]*\]/g, ""), meta: `${r.starsLabel} stars`, href: `/repo/${r.slug}` }))}
         />
-        <section className="card">
-          <div className="panel-head"><h2><Shapes size={19} color="#fb923c" /> Browse by Category</h2><Link className="see-all" href="/categories">See all <ArrowRight size={13} /></Link></div>
-          <div className="cat-grid">
-            {CATS.map(([Icon, label, color]) => (
-              <Link key={label} href="/categories" className="tile"><span className="ic"><Icon size={27} color={color} strokeWidth={1.9} /></span>{label}</Link>
-            ))}
-          </div>
-        </section>
       </div>
 
-      <div className="roadmap-band">
+      <div className="home-bottom">
         <section className="card">
-          <div className="panel-head" style={{ marginBottom: 4 }}>
-            <div>
-              <h2><Compass size={20} color="#a855f7" /> Developer Learning Roadmap</h2>
-              <p className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>Your step-by-step guide to master development skills, from beginner to expert.</p>
-            </div>
-            <Link className="btn small" href="/roadmaps">View Full Roadmap <ArrowRight size={14} /></Link>
-          </div>
-          <div className="stage-row">
-            {STAGES.map((s) => (
-              <div key={s.title} className={`stage-cell${s.current ? " current" : ""}`}>
-                <span className={`node ${s.cls}`}><s.Node size={14} strokeWidth={3} fill={s.cls === "play" ? "currentColor" : "none"} /></span>
-                <span className="ic"><s.Icon size={28} color={s.color} strokeWidth={1.8} /></span>
-                <h3>{s.title}</h3><p>{s.sub}</p>
+          <div className="panel-head"><h2>Popular Starter Paths</h2><Link className="see-all" href="/roadmaps">View all 18 <ArrowRight size={13} /></Link></div>
+          <div className="starter-grid">
+            {[["ai-engineer","AI Engineer","20 steps · LLM & ML"],["frontend","Frontend Developer","Role roadmap"],["devops","DevOps & Cloud","Role roadmap"]].map(([id,title,sub]) => (
+              <div key={id} className="starter-card">
+                <h3>{title}</h3><p>{sub}</p>
+                <span className="starter-track"><span style={{ width: "0%" }} /></span>
+                <Link href={`/roadmaps/${id}`}>Start path <ArrowRight size={13} /></Link>
               </div>
             ))}
           </div>
         </section>
-        <aside className="card learn-side">
-          <h3><GraduationCap size={17} color="#38bdf8" /> GitHub Learning</h3>
-          <p>Free courses, tutorials, and projects to level up your skills.</p>
-          <span className="home-play-tile"><Play size={26} strokeWidth={1.8} /></span>
-          <Link className="btn ghost small" href="/learning">Start Learning <ArrowRight size={14} /></Link>
-        </aside>
+        <section className="card">
+          <div className="panel-head"><h2>Explore by Topic</h2><Link className="see-all" href="/categories">See all <ArrowRight size={13} /></Link></div>
+          <div className="topic-grid">
+            {CATS.map(([Icon, label, color]) => (
+              <Link key={label} href="/categories" className="topic-pill"><Icon size={15} color={color} strokeWidth={1.9} />{label.replace("AI & Machine Learning","AI & ML").replace("Web Development","Web Dev").replace("DevOps & Cloud","DevOps").replace("Mobile Development","Mobile").replace("Game Development","Game Dev")}</Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
     </Shell>
