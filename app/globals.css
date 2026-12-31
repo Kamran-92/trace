@@ -1163,3 +1163,16 @@ img,video{max-width:100%}
 .ob-chip.selected{opacity:1;border-color:var(--violet);background:rgba(124,58,237,.28);color:#fff;box-shadow:0 0 14px rgba(139,92,246,.35)}
 .ob-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:6px}
 @media(max-width:560px){.ob-card{padding:22px}.ob-actions .btn{flex:1}}
+
+/* /learning CONTINUE LEARNING card: solid flat purple, no gradient/glow */
+.continue{background:#1E1535;background-image:none;border:1px solid #3B2E5C;box-shadow:none}
+.continue::before,.continue::after{content:none;background:none}
+.continue .art{width:270px;height:100%;top:0;right:6px;object-fit:contain;object-position:right bottom;mask-image:none;-webkit-mask-image:none}
+.continue-in{max-width:460px}
+.continue .level{background:#261C40;border:1px solid #4A3A75}
+.continue .stars-today{background:#7C3AED;background-image:none;box-shadow:none;color:#FFFFFF}
+.continue .bar{background:#2C214A}
+.continue .bar i{background:#7C3AED;background-image:none}
+.continue .btn{background:#7C3AED;background-image:none;box-shadow:none;color:#FFFFFF}
+.continue .btn:hover{background:#7C3AED;filter:brightness(1.08)}
+@media(max-width:760px){.continue .art{width:170px;opacity:.35}.continue-in{max-width:100%}}
