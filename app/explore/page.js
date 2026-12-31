@@ -17,7 +17,7 @@ export default function Explore() {
   const [roadmapOnly, setRoadmapOnly] = useState(false);
   const [sort, setSort] = useState("stars");
   const [live, setLive] = useState(null);
-  const [liveState, setLiveState] = useState("idle");
+  const [liveState, setLiveState] = useState("loading");
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("q");
@@ -86,7 +86,7 @@ export default function Explore() {
         </aside>
         <section>
           <div className="results-head">
-            <span>{showLive ? liveResults.length : results.length} repositories {liveState === "live" && showLive ? <span className="live-badge"><i /> Live from GitHub</span> : liveState === "loading" ? "· searching GitHub…" : ""}</span>
+            <span>{liveState === "loading" && q.trim() ? "Searching repositories…" : <>{showLive ? liveResults.length : results.length} repositories {liveState === "live" && showLive ? <span className="live-badge"><i /> Live from GitHub</span> : ""}</>}</span>
             <label>Sort:{" "}
               <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort repositories">
                 <option value="stars">most stars</option>
@@ -95,7 +95,9 @@ export default function Explore() {
               </select>
             </label>
           </div>
-          {showLive ? (
+          {liveState === "loading" && q.trim() ? (
+            <div className="explore-cards">{[0,1,2,3].map((i) => <div key={i} className="explore-skeleton" aria-hidden="true" />)}</div>
+          ) : showLive ? (
             liveResults.length ? (
               <div className="explore-cards">
                 {liveResults.map((r) => (
