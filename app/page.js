@@ -56,10 +56,8 @@ export default async function Home() {
             </div>
             <div className="pathway-copy"><h2>FOR STUDENTS &amp; LEARNERS</h2>
           <p className="pathway-desc">
-            Master CS foundations, follow career roadmaps, access GitHub
-            Student Pack, and contribute to open source.
+            CS foundations, career roadmaps, student perks, and open source.
           </p></div></div>
-          <div className="hub-chips"><span>18 Roadmaps</span><span>Student Pack</span><span>Open Source</span></div>
           <div className="pathway-foot">
             <span className="pathway-pill">
               Foundation to Pro &bull; Roadmaps &bull; Student Perks
@@ -78,10 +76,8 @@ export default async function Home() {
             </div>
             <div className="pathway-copy"><h2>FOR AI SKILLS &amp; CREATORS</h2>
           <p className="pathway-desc">
-            Master AI video generation, AI UI/UX &amp; clean design,
-            slop-free AI tools, prompt engineering, and top GenAI repos.
+            AI video, clean UI/UX, prompt craft, and curated GenAI repos.
           </p></div></div>
-          <div className="hub-chips"><span>Video Gen</span><span>Clean UI/UX</span><span>GenAI Repos</span></div>
           <div className="pathway-foot">
             <span className="pathway-pill">
               Video Gen &bull; Clean AI UI/UX &bull; Model Repos

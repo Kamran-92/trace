@@ -1662,3 +1662,4 @@ html{scroll-behavior:smooth}
 /* Homepage hero text cleanup spacing */
 .home-page .hero-in{display:flex;flex-direction:column;justify-content:center}
 .home-page .hero-ctas{margin-top:22px}
+.home-page .home-dual .pathway-card{padding:18px 22px}
