@@ -1678,3 +1678,4 @@ a.categories-card:hover{transform:translateY(-2px);border-color:#43356E}
 .explore-skeleton{background:#161227;border:1px solid #2C2446;border-radius:12px;min-height:150px;animation:explore-pulse 1.4s ease-in-out infinite}
 @keyframes explore-pulse{0%,100%{opacity:.55}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.explore-skeleton{animation:none}}
+.course .foot{justify-content:flex-end}

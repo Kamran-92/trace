@@ -31,13 +31,11 @@ export default function Learning() {
     <Shell active="Learning">
       <Onboarding />
       <h1 className="page-title" style={{ fontSize: 29 }}>Learning &amp; Courses Hub</h1>
-      <p className="page-sub">Master essential developer skills with hands-on courses, interactive labs, and paths.</p>
       <div className="learn-top">
         <section className="continue">
           <div className="continue-in">
             <div className="continue-head"><span className="eyebrow">CONTINUE LEARNING</span><span className="level">Intermediate</span><span className="continue-meta">12 lessons · ~3.5 hrs</span></div>
             <h2>Mastering GitHub Actions &amp; CI/CD Workflows</h2>
-            <p className="muted continue-desc">Automate testing, build pipelines, and deploy directly to cloud environments.</p>
             <p className="continue-pct">0% · Not started</p>
             <div className="continue-progress">
               <div className="bar"><i style={{ width: "0%" }} /></div>
@@ -96,7 +94,7 @@ export default function Learning() {
               <span className="meta with-ic"><Clock size={13} /> {c.meta}</span>
             </div>
             <div className="foot">
-              <span className="with-ic" aria-disabled="true">Lessons coming soon</span><Link className="with-ic" href="/roadmaps">Related roadmap <ArrowRight size={14} /></Link>
+              <Link className="with-ic" href="/roadmaps">Related roadmap <ArrowRight size={14} /></Link>
             </div>
           </article>
         ))}
