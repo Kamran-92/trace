@@ -38,9 +38,6 @@ export default function Learning() {
             <div className="continue-head"><span className="eyebrow">CONTINUE LEARNING</span><span className="level">Intermediate</span><span className="continue-meta">12 lessons · ~3.5 hrs</span></div>
             <h2>Mastering GitHub Actions &amp; CI/CD Workflows</h2>
             <p className="muted continue-desc">Automate testing, build pipelines, and deploy directly to cloud environments.</p>
-            <div className="continue-checks">
-              {["YAML Workflows", "Automated Tests", "Cloud Deploy"].map((c) => <span key={c}>✓ {c}</span>)}
-            </div>
             <p className="continue-pct">0% · Not started</p>
             <div className="continue-progress">
               <div className="bar"><i style={{ width: "0%" }} /></div>
@@ -54,7 +51,7 @@ export default function Learning() {
             <img src={IMG["astronaut"]} alt="Developer mascot" />
           </div>
         </section>
-        <aside className="card">
+        <aside className="card learn-streak">
           <h3 style={{ fontSize: 16 }}>Daily Streak &amp; Achievements</h3>
           <p className="with-ic" style={{ marginTop: 12, fontSize: 14 }}>No streak yet <Flame size={15} color="#f97316" fill="#f97316" /></p>
           <div className="streak-days">

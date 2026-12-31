@@ -1623,3 +1623,13 @@ html{scroll-behavior:smooth}
 .continue-outline{display:inline-flex;align-items:center;background:transparent;border:1px solid #3B2E61;color:#fff;font-weight:500;font-size:14px;padding:9px 18px;border-radius:8px;box-shadow:none}
 .continue-outline:hover{border-color:#4A3A75}
 .continue-art{background:transparent!important;border:0!important;border-radius:0;box-shadow:none;padding:0;backdrop-filter:none}
+
+/* Learning top cards compact + even height */
+.learn-top{align-items:stretch}
+.continue,.learn-streak{background:#161227;background-image:none;border:1px solid #2C2446;border-radius:14px;box-shadow:none;padding:20px 22px;min-height:0}
+.continue-head{margin-bottom:12px}
+.continue-desc{margin:8px 0 14px}
+.continue-cta{margin-top:14px}
+.continue-art img{max-height:210px}
+.learn-streak .streak-days{margin:10px 0 4px}
+.learn-streak h3{margin:0}
