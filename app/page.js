@@ -3,6 +3,9 @@ import { Shell } from "@/components/Shell";
 import Avatar from "@/components/Avatar";
 import { fetchTrending } from "@/lib/github";
 import { IMG } from "@/lib/images";
+import HomeTabs from "@/components/HomeTabs";
+import { ROADMAPS } from "@/lib/roadmaps";
+import { repositories } from "@/lib/data";
 import { Search, Flame, Star, GitFork, Brain, CodeXml, BarChart3, Cloud, Smartphone, ShieldCheck, Gamepad2, Box, MoreHorizontal, Laptop, Code, Cpu, Settings, Trophy, Check, Play, Lock, Medal, ArrowRight, GraduationCap, Shapes, Compass, Video, WandSparkles } from "lucide-react";
 
 const TRENDING = [
@@ -33,6 +36,7 @@ export default async function Home() {
     : TRENDING.map((r) => ({ ...r, owner: r.name.split("/")[0] }));
   return (
     <Shell active="Home">
+    <div className="home-page">
       <section className="hero hero-home">
         <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
@@ -50,19 +54,8 @@ export default async function Home() {
             <Link className="chip" href="/categories">More <ArrowRight size={13} aria-hidden="true" /></Link>
           </div>
         </div>
-        <div className="hero-bubble">
-          <b>Open Source</b>
-          <span>Build a better tomorrow — together.</span>
-          <span className="hero-bubble-heart" aria-hidden="true">♥</span>
-        </div>
         <div className="pathway-grid">
         <article className="pathway-card pathway-student">
-          <img
-            className="pathway-bg"
-            src="/img/card-student-portal.jpg"
-            alt=""
-            aria-hidden="true"
-          />
           <div className="pathway-body">
             <div className="pathway-icon">
               <GraduationCap size={46} strokeWidth={1.7} aria-hidden="true" />
@@ -85,12 +78,6 @@ export default async function Home() {
         </article>
 
         <article className="pathway-card pathway-ai">
-          <img
-            className="pathway-bg"
-            src="/img/card-ai-portal.jpg"
-            alt=""
-            aria-hidden="true"
-          />
           <div className="pathway-body">
             <div className="pathway-icon">
               <Brain size={40} strokeWidth={1.7} aria-hidden="true" />
@@ -115,17 +102,20 @@ export default async function Home() {
       </section>
 
       <div className="home-grid">
-        <section className="card">
-          <div className="panel-head"><h2><Flame size={20} color="#f97316" fill="#f97316" /> Trending Repositories</h2><Link className="see-all" href="/trending">See all <ArrowRight size={13} /></Link></div>
-          {trending.map((r, i) => (
+        <HomeTabs
+          trendingRows={<>{trending.map((r, i) => (
             <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" className="trend-row repo-link">
               <span className="rank">{i + 1}</span>
               <Avatar owner={r.owner} src={r.avatar} size={40} />
-              <span><span className="name">{r.name}</span><br /><span className="desc">{r.desc}</span></span>
-              <span className="nums"><span className="with-ic"><Star size={13} fill="currentColor" /> {r.stars}</span><span className="with-ic"><GitFork size={13} /> {r.forks}</span></span>
+              <span className="home-tab-copy"><span className="name">{r.name}</span><br /><span className="desc">{r.desc}</span></span>
+              <span className="nums"><span className="num-col"><b>{r.stars}</b><small>stars</small></span><span className="num-col"><b>{r.forks}</b><small>forks</small></span></span>
+              <ArrowRight size={15} className="home-row-arrow" aria-hidden="true" />
             </a>
-          ))}
-        </section>
+          ))}</>}
+          roadmaps={ROADMAPS.slice(0, 5).map((r) => ({ title: `${r.title} Roadmap`, desc: r.description, meta: `${r.steps.length} steps`, href: `/roadmaps/${r.id}` }))}
+          aiSkills={["UI/UX Design","AI Video Generation & Motion","AI Slop Removal & Design Cleanup","Prompt Engineering & Workflows","Generative Graphics & Branding"].map((t) => ({ title: t, desc: "Curated AI skill entries", meta: "8 entries", href: "/ai-skills" }))}
+          openSource={repositories.slice(0, 5).map((r) => ({ title: `${r.owner}/${r.name}`, desc: r.description, meta: `${r.starsLabel} stars`, href: `/repo/${r.slug}` }))}
+        />
         <section className="card">
           <div className="panel-head"><h2><Shapes size={19} color="#fb923c" /> Browse by Category</h2><Link className="see-all" href="/categories">See all <ArrowRight size={13} /></Link></div>
           <div className="cat-grid">
@@ -158,10 +148,11 @@ export default async function Home() {
         <aside className="card learn-side">
           <h3><GraduationCap size={17} color="#38bdf8" /> GitHub Learning</h3>
           <p>Free courses, tutorials, and projects to level up your skills.</p>
-          <span className="thumb-wrap"><img src={IMG["learning-thumb"]} alt="GitHub Learning course preview" /><span className="thumb-play"><Play size={16} fill="currentColor" /></span></span>
+          <span className="home-play-tile"><Play size={26} strokeWidth={1.8} /></span>
           <Link className="btn ghost small" href="/learning">Start Learning <ArrowRight size={14} /></Link>
         </aside>
       </div>
+    </div>
     </Shell>
   );
 }
