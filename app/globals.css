@@ -1536,3 +1536,30 @@ html{scroll-behavior:smooth}
 .rm-rec-banner p strong{color:#fff}
 .rm-card.rm-recommended{border-color:#7C3AED}
 .rm-rec-badge{margin-left:8px;font-size:10.5px;font-weight:600;color:#fff;background:#7C3AED;border-radius:999px;padding:2px 8px;vertical-align:2px}
+
+/* Open Source page — matches Home theme (scoped) */
+.os-hero{position:relative;overflow:hidden;background:#0F0B1B;background-image:radial-gradient(520px 340px at 82% 38%,rgba(76,58,140,.28),transparent 70%);border-bottom:1px solid #241E3A;margin:-26px -34px 22px;padding:36px 34px 30px}
+.os-hero-img{position:absolute;right:0;bottom:0;height:96%;width:auto;max-width:48%;object-fit:contain;object-position:right bottom;z-index:1;pointer-events:none}
+.os-hero-in{position:relative;z-index:2;max-width:610px}
+.os-hero h1{font-size:clamp(2rem,3.6vw,3.1rem);font-weight:800;color:#fff;letter-spacing:-.02em;margin:0}
+.os-hero p{color:#9CA3B8;font-size:15.5px;line-height:1.55;max-width:520px;margin:14px 0 22px}
+.os-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.os-cta-primary{display:inline-flex;align-items:center;gap:8px;background:#7C3AED;color:#fff;font-weight:600;font-size:14px;padding:12px 20px;border-radius:9px;box-shadow:none}
+.os-cta-primary:hover{background:#6D28D9}
+.os-cta-ghost{display:inline-flex;align-items:center;background:#161227;border:1px solid #2C2446;color:#E9E4FA;font-weight:500;font-size:14px;padding:12px 20px;border-radius:9px}
+.os-cta-ghost:hover{border-color:#43356E;color:#fff}
+.os-page .os-issues{background:#161227;background-image:none;border:1px solid #2C2446;border-radius:14px;box-shadow:none}
+.os-filters{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid #241E3A;margin-bottom:4px}
+.os-filters button{background:none;border:0;border-bottom:2px solid transparent;color:#9CA3B8;font:inherit;font-size:14px;padding:6px 2px 10px;cursor:pointer}
+.os-filters button:hover{color:#fff}
+.os-filters button.on{color:#fff;font-weight:600;border-bottom-color:#7C3AED}
+.os-page .os-issue{display:flex;align-items:center;gap:14px;padding:16px 6px;border-bottom:1px solid #241E3A}
+.os-page .os-issue:last-child{border-bottom:0}
+.os-issue-copy{flex:1;min-width:0}
+.os-arrow{color:#7D7698;flex:0 0 auto}
+.os-page .os-issue:hover .os-arrow{color:#fff}
+@media(max-width:767px){
+ .os-hero{margin:-20px -16px 20px;padding:26px 16px 22px;display:flex;flex-direction:column}
+ .os-hero-img{position:relative;width:min(420px,100%);max-width:100%;height:auto;margin:12px auto 0;order:3}
+ .os-page .os-issue{flex-wrap:wrap}
+}
