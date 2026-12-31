@@ -1,52 +1,65 @@
+"use client";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { IMG } from "@/lib/images";
-import { Search, Brain, CodeXml, TrendingUp, Cloud, Smartphone, ShieldCheck, Gamepad2, Box, Heart, Star, Users, ArrowRight } from "lucide-react";
+import { Search, Brain, CodeXml, TrendingUp, Cloud, Smartphone, ShieldCheck, Gamepad2, Box, Heart, ArrowRight } from "lucide-react";
 
 const CATS = [
-  { cls: "c-purple", Icon: Brain, title: "AI & Machine Learning", desc: "Deep learning, neural networks, LLMs, computer vision, and NLP.", topics: "PyTorch · TensorFlow · LLMs · Computer Vision" },
-  { cls: "c-blue", Icon: CodeXml, title: "Web Development", desc: "Frontend, backend, full-stack frameworks, APIs, and tooling.", topics: "React · Node.js · TypeScript · Next.js" },
-  { cls: "c-teal", Icon: TrendingUp, title: "Data Science", desc: "Data analysis, statistics, visualization, ETL, and predictive modeling.", topics: "Python · Pandas · R · Data Visualization" },
-  { cls: "c-blue", Icon: Cloud, title: "DevOps & Cloud", desc: "CI/CD pipelines, containerization, orchestration, and infrastructure as code.", topics: "Docker · Kubernetes · AWS · Terraform" },
-  { cls: "c-pink", Icon: Smartphone, title: "Mobile Development", desc: "Native and cross-platform apps for iOS, Android, and wearable devices.", topics: "Flutter · React Native · Swift · Kotlin" },
-  { cls: "c-green", Icon: ShieldCheck, title: "Cybersecurity", desc: "Penetration testing, network security, cryptography, and threat analysis.", topics: "Cryptography · SecOps · Pen Testing · AppSec" },
-  { cls: "c-purple", Icon: Gamepad2, title: "Game Development", desc: "Game engines, 3D graphics, physics, sound design, and interactive media.", topics: "Unity · Unreal Engine · Godot · C++" },
-  { cls: "c-blue", Icon: Box, title: "Blockchain & Web3", desc: "Decentralized apps, smart contracts, consensus protocols, and ledger tech.", topics: "Solidity · Ethereum · Rust · Web3.js" },
-  { cls: "c-pink", Icon: Heart, title: "Open Source Tools", desc: "Community utilities, developer tools, libraries, and public good software.", topics: "CLI · Libraries · Developer Tools · Utilities" },
+  { group: "Data & AI", color: "#A78BFA", Icon: Brain, title: "AI & Machine Learning", desc: "Deep learning, neural networks, LLMs, computer vision, and NLP.", tags: ["PyTorch", "TensorFlow", "LLMs"] },
+  { group: "Engineering", color: "#38BDF8", Icon: CodeXml, title: "Web Development", desc: "Frontend, backend, full-stack frameworks, APIs, and tooling.", tags: ["React", "Node.js", "Next.js"] },
+  { group: "Data & AI", color: "#2DD4BF", Icon: TrendingUp, title: "Data Science", desc: "Data analysis, statistics, visualization, ETL, and predictive modeling.", tags: ["Python", "Pandas", "Data Viz"] },
+  { group: "Infrastructure", color: "#38BDF8", Icon: Cloud, title: "DevOps & Cloud", desc: "CI/CD pipelines, containerization, orchestration, and infrastructure as code.", tags: ["Docker", "Kubernetes", "AWS"] },
+  { group: "Engineering", color: "#F472B6", Icon: Smartphone, title: "Mobile Development", desc: "Native and cross-platform apps for iOS, Android, and wearable devices.", tags: ["Flutter", "React Native", "Swift"] },
+  { group: "Infrastructure", color: "#34D399", Icon: ShieldCheck, title: "Cybersecurity", desc: "Penetration testing, network security, cryptography, and threat analysis.", tags: ["SecOps", "Pen Testing", "AppSec"] },
+  { group: "Engineering", color: "#A78BFA", Icon: Gamepad2, title: "Game Development", desc: "Game engines, 3D graphics, physics, sound design, and interactive media.", tags: ["Unity", "Unreal Engine", "C++"] },
+  { group: "Engineering", color: "#60A5FA", Icon: Box, title: "Blockchain & Web3", desc: "Decentralized apps, smart contracts, consensus protocols, and ledger tech.", tags: ["Solidity", "Ethereum", "Web3.js"] },
+  { group: "Infrastructure", color: "#F472B6", Icon: Heart, title: "Open Source Tools", desc: "Community utilities, developer tools, libraries, and public good software.", tags: ["CLI", "Libraries", "DevTools"] },
 ];
+const FILTERS = ["All", "Engineering", "Data & AI", "Infrastructure"];
 
 export default function Categories() {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("All");
+  const shown = useMemo(() => CATS.filter((c) =>
+    (filter === "All" || c.group === filter) &&
+    `${c.title} ${c.desc} ${c.tags.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase())
+  ), [query, filter]);
   return (
     <Shell active="Categories">
-      <section className="hero hero-home" style={{ minHeight: 250 }}>
-        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat mascot with visor headset and laptop on a rocky peak under a huge full moon" />
-        <div className="hero-in">
-          <h1 style={{ fontSize: 48 }}>Explore <span className="grad-p">Categories.</span></h1>
-          <p style={{ fontSize: 16.5 }}>Discover repositories, popular topics, learning paths, and open-source projects across every domain.</p>
-          <form className="searchbar" action="/explore" method="get">
+    <div className="categories-page">
+      <section className="categories-hero">
+        <img className="categories-hero-img" src={IMG["hero-cutout"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
+        <div className="categories-hero-in">
+          <h1>Explore Categories</h1>
+          <p>Browse 9 curated developer domains covering tools, frameworks, and real projects.</p>
+          <form className="categories-search" onSubmit={(e) => e.preventDefault()}>
             <Search size={17} aria-hidden="true" />
-            <input name="q" placeholder="Search categories, topics, or tags..." aria-label="Search categories" />
-            <button className="btn" type="submit">Search</button>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search categories, topics, or tags..." aria-label="Search categories" />
+            <button type="submit">Search</button>
           </form>
-          <div className="chips" style={{ marginTop: 16 }}>
-            {["AI", "Web Development", "Python", "React", "Rust", "Kubernetes", "Machine Learning", "Cloud", "Data Science"].map((c) => (
-              <Link key={c} className="chip" href={`/explore?q=${encodeURIComponent(c)}`}>{c}</Link>
+          <div className="categories-filters">
+            {FILTERS.map((f) => (
+              <button key={f} type="button" className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>
+                {f}{f === "All" && <span className="categories-count">9</span>}
+              </button>
             ))}
-            <Link className="chip" href="/explore">More <ArrowRight size={13} /></Link>
           </div>
         </div>
       </section>
-      <div className="cat-cards">
-        {CATS.map((c) => (
-          <article key={c.title} className={`cat-card ${c.cls}`}>
-            <span className="ic"><c.Icon size={38} strokeWidth={1.7} /></span>
+      <div className="categories-grid">
+        {shown.map((c) => (
+          <article key={c.title} className="categories-card">
+            <span className="categories-icon" style={{ color: c.color }}><c.Icon size={22} strokeWidth={1.8} /></span>
             <h3>{c.title}</h3>
             <p>{c.desc}</p>
-            <div className="topics">{c.topics}</div>
-            <Link className="go" href={`/explore?q=${encodeURIComponent(c.title)}`}>Explore Category <ArrowRight size={14} /></Link>
+            <div className="categories-tags">{c.tags.map((t) => <span key={t}>{t}</span>)}</div>
+            <Link className="categories-go" style={{ color: c.color }} href={`/explore?q=${encodeURIComponent(c.title)}`}>Explore Category <ArrowRight size={14} /></Link>
           </article>
         ))}
+        {shown.length === 0 && <p className="categories-empty">No categories match “{query}”.</p>}
       </div>
+    </div>
     </Shell>
   );
 }
