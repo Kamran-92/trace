@@ -1612,3 +1612,14 @@ html{scroll-behavior:smooth}
 .continue-art{background:#1C1633;border:1px solid #35295C;border-radius:12px;box-shadow:none;padding:18px;width:280px}
 .continue-art img{max-height:260px}
 @media(max-width:900px){.continue-art{width:100%}.continue-meta{display:none}}
+
+/* Continue Learning — checklist + frameless mascot */
+.continue-head .level{border-radius:999px}
+.continue-checks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px}
+.continue-checks span{background:#1E1833;border:1px solid #2E254B;border-radius:6px;padding:6px 12px;font-size:12.5px;color:#C9C4DE}
+.continue-pct{color:#8B85A3;font-size:12.5px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.continue-progress .bar{height:6px;border-radius:999px;overflow:hidden}
+.continue-cta{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.continue-outline{display:inline-flex;align-items:center;background:transparent;border:1px solid #3B2E61;color:#fff;font-weight:500;font-size:14px;padding:9px 18px;border-radius:8px;box-shadow:none}
+.continue-outline:hover{border-color:#4A3A75}
+.continue-art{background:transparent!important;border:0!important;border-radius:0;box-shadow:none;padding:0;backdrop-filter:none}
