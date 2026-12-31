@@ -1215,3 +1215,20 @@ img,video{max-width:100%}
 .chips .chip.on{background:#7C3AED;background-image:none;box-shadow:none}
 .course-grid{align-items:stretch}
 .course{height:100%;box-sizing:border-box}
+
+/* /learning course cards: simple flat design, clean icon tiles (no AI artwork) */
+.course{background:#151126;background-image:none;border:1px solid #2A2147;border-radius:16px;padding:22px;transition:border-color .18s ease,transform .18s ease}
+.course:hover{border-color:#4A3A75;transform:translateY(-2px)}
+.course .top{align-items:flex-start}
+.course-icon{width:52px;height:52px;flex:0 0 52px;border-radius:14px;display:flex;align-items:center;justify-content:center;border:1px solid}
+.course-icon.violet{background:#261C40;border-color:#4A3A75;color:#C4B5FD}
+.course-icon.cyan{background:#0C2B33;border-color:#155E6B;color:#67E8F9}
+.course-icon.rose{background:#331524;border-color:#6B2140;color:#FDA4AF}
+.course-icon.amber{background:#33240C;border-color:#6B4A15;color:#FCD34D}
+.course-icon.green{background:#0E2E1F;border-color:#1B5B3A;color:#6EE7B7}
+.course-icon.blue{background:#12233F;border-color:#234A7A;color:#93C5FD}
+.course h3{font-size:17.5px;line-height:1.35}
+.course .level{background:#261C40;border:1px solid #4A3A75;color:#C4B5FD}
+.course .level.beginner{background:#0E2E1F;border-color:#1B5B3A;color:#6EE7B7}
+.course .foot{border-top:1px solid #241B42;padding-top:16px}
+@media(max-width:760px){.course{padding:18px}.course-icon{width:46px;height:46px;flex-basis:46px}}

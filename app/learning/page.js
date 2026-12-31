@@ -5,15 +5,15 @@ import { RequireAuth } from "@/components/Auth";
 import { Shell } from "@/components/Shell";
 import Onboarding from "@/components/Onboarding";
 import { IMG } from "@/lib/images";
-import { Clock, Flame, Award, Zap, Trophy, Search, Star, ArrowRight } from "lucide-react";
+import { Clock, Flame, Award, Zap, Trophy, Search, Star, ArrowRight, Sparkles, GitBranch, ShieldCheck, Rocket, HeartHandshake, Blocks } from "lucide-react";
 
 const COURSES = [
-  { title: "GitHub Copilot: AI-Powered Development", cat: "AI & Copilot", level: "Intermediate", meta: "3.5 hrs • 12 lessons", img: IMG["course-1"], foot: "Start Course", },
-  { title: "Advanced Git: Branching, Merging & Rebase", cat: "Git & Workflows", level: "Advanced", meta: "4 hrs • 15 lessons", img: IMG["course-2"], foot: "Start Course" },
-  { title: "GitHub Security: CodeQL & Dependabot", cat: "Security", level: "Advanced", meta: "3 hrs • 10 lessons", img: IMG["course-3"], foot: "Start Course" },
-  { title: "GitHub Actions: Core Fundamentals", cat: "GitHub Actions", level: "Beginner", meta: "2.5 hrs • 8 lessons", img: IMG["course-4"], foot: "Start Course" },
-  { title: "Open Source Contribution Essentials", cat: "Open Source", level: "Beginner", meta: "2 hrs • 6 lessons", img: IMG["course-5"], foot: "Start Course" },
-  { title: "Building GitHub Apps & Integrations", cat: "DevOps", level: "Intermediate", meta: "5 hrs • 18 lessons", img: IMG["course-6"], foot: "Start Course" },
+  { title: "GitHub Copilot: AI-Powered Development", cat: "AI & Copilot", level: "Intermediate", meta: "3.5 hrs • 12 lessons", Icon: Sparkles, tone: "violet", foot: "Start Course", },
+  { title: "Advanced Git: Branching, Merging & Rebase", cat: "Git & Workflows", level: "Advanced", meta: "4 hrs • 15 lessons", Icon: GitBranch, tone: "cyan", foot: "Start Course" },
+  { title: "GitHub Security: CodeQL & Dependabot", cat: "Security", level: "Advanced", meta: "3 hrs • 10 lessons", Icon: ShieldCheck, tone: "rose", foot: "Start Course" },
+  { title: "GitHub Actions: Core Fundamentals", cat: "GitHub Actions", level: "Beginner", meta: "2.5 hrs • 8 lessons", Icon: Rocket, tone: "amber", foot: "Start Course" },
+  { title: "Open Source Contribution Essentials", cat: "Open Source", level: "Beginner", meta: "2 hrs • 6 lessons", Icon: HeartHandshake, tone: "green", foot: "Start Course" },
+  { title: "Building GitHub Apps & Integrations", cat: "DevOps", level: "Intermediate", meta: "5 hrs • 18 lessons", Icon: Blocks, tone: "blue", foot: "Start Course" },
 ];
 
 export default function Learning() {
@@ -95,7 +95,7 @@ export default function Learning() {
                 <span className={`level${c.level === "Beginner" ? " beginner" : ""}`}>{c.level}</span>
                 <p className="meta with-ic"><Clock size={13} /> {c.meta}</p>
               </div>
-              <img src={c.img} alt="" />
+              <span className={`course-icon ${c.tone}`}><c.Icon size={26} strokeWidth={1.8} /></span>
             </div>
             <div className="foot">
               <span className="with-ic" aria-disabled="true">Lessons coming soon</span><Link className="with-ic" href="/roadmaps">Related roadmap <ArrowRight size={14} /></Link>
