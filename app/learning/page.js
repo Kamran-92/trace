@@ -32,39 +32,28 @@ export default function Learning() {
       <Onboarding />
       <h1 className="page-title" style={{ fontSize: 29 }}>Learning &amp; Courses Hub</h1>
       <div className="learn-top">
-        <section className="continue">
-          <div className="continue-in">
-            <div className="continue-head"><span className="eyebrow">CONTINUE LEARNING</span><span className="level">Intermediate</span><span className="continue-meta">12 lessons · ~3.5 hrs</span></div>
-            <h2>Mastering GitHub Actions &amp; CI/CD Workflows</h2>
-            <p className="continue-pct">0% · Not started</p>
-            <div className="continue-progress">
-              <div className="bar"><i style={{ width: "0%" }} /></div>
-            </div>
-            <div className="continue-cta">
-              <Link className="btn" href="/roadmaps">Start Course <ArrowRight size={15} /></Link>
-              <Link className="continue-outline" href="/roadmaps">Choose a roadmap</Link>
+        <aside className="card learn-streak streak-bar">
+          <div className="streak-zone">
+            <h3 style={{ fontSize: 16 }}>Daily Streak</h3>
+            <p className="with-ic" style={{ marginTop: 8, fontSize: 14 }}>No streak yet <Flame size={15} color="#f97316" fill="#f97316" /></p>
+            <div className="streak-days">
+              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
+                <div key={d}><div className="d"><Flame size={17} color="#fb923c" fill="#f97316" /></div><span>{d}</span></div>
+              ))}
             </div>
           </div>
-          <div className="continue-art">
-            <img src={IMG["astronaut"]} alt="Developer mascot" />
+          <div className="streak-zone streak-xp">
+            <p style={{ fontSize: 14, marginBottom: 10 }}>Level 1 &nbsp;•&nbsp; 0 XP</p>
+            <div className="bar"><i style={{ width: "0%" }} /></div>
           </div>
-        </section>
-        <aside className="card learn-streak">
-          <h3 style={{ fontSize: 16 }}>Daily Streak &amp; Achievements</h3>
-          <p className="with-ic" style={{ marginTop: 12, fontSize: 14 }}>No streak yet <Flame size={15} color="#f97316" fill="#f97316" /></p>
-          <div className="streak-days">
-            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-              <div key={d}><div className="d"><Flame size={17} color="#fb923c" fill="#f97316" /></div><span>{d}</span></div>
-            ))}
+          <div className="streak-zone">
+            <p style={{ fontSize: 14 }}>Achievements</p>
+            <div className="achieve">
+              <div><div className="a"><Award size={30} color="#38bdf8" /></div><span>CI/CD Master</span></div>
+              <div><div className="a"><Zap size={30} color="#c084fc" fill="#a855f7" /></div><span>Git Wizard</span></div>
+              <div><div className="a"><Trophy size={30} color="#fbbf24" /></div><span>Open Source Hero</span></div>
+            </div>
           </div>
-          <p style={{ marginTop: 16, fontSize: 14 }}>Achievements</p>
-          <div className="achieve">
-            <div><div className="a"><Award size={30} color="#38bdf8" /></div><span>CI/CD Master</span></div>
-            <div><div className="a"><Zap size={30} color="#c084fc" fill="#a855f7" /></div><span>Git Wizard</span></div>
-            <div><div className="a"><Trophy size={30} color="#fbbf24" /></div><span>Open Source Hero</span></div>
-          </div>
-          <p style={{ fontSize: 14, marginBottom: 10 }}>Level 1 &nbsp;•&nbsp; 0 XP</p>
-          <div className="bar"><i style={{ width: "0%" }} /></div>
         </aside>
       </div>
 

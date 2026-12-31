@@ -1681,3 +1681,8 @@ a.categories-card:hover{transform:translateY(-2px);border-color:#43356E}
 .course .foot{justify-content:flex-end}
 a.course{cursor:pointer;transition:transform 160ms ease,border-color 160ms ease,background-color 160ms ease}
 a.course:hover{transform:translateY(-2px);border-color:#43356E}
+.learn-top{display:block;margin-bottom:22px}
+.streak-bar{width:100%;background:#161227;border:1px solid #2C2446;border-radius:14px;padding:16px 22px;box-shadow:none;background-image:none;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.streak-zone+.streak-zone{border-left:1px solid #241E3A;padding-left:24px}
+.streak-xp{flex:1;max-width:260px}
+@media(max-width:1023px){.streak-bar{flex-direction:column;align-items:stretch}.streak-zone+.streak-zone{border-left:0;border-top:1px solid #241E3A;padding-left:0;padding-top:16px}.streak-xp{max-width:none}}
