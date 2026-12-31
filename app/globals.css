@@ -1633,3 +1633,9 @@ html{scroll-behavior:smooth}
 .continue-art img{max-height:210px}
 .learn-streak .streak-days{margin:10px 0 4px}
 .learn-streak h3{margin:0}
+
+/* Login left hero — flat matte, cutout flush right/bottom */
+.auth-left{background:#0F0B1B!important;background-image:radial-gradient(420px 320px at 72% 62%,rgba(79,70,229,.16),transparent 70%)!important;position:relative;overflow:hidden}
+.auth-left-art{position:absolute!important;right:0!important;bottom:0!important;width:auto!important;height:62%!important;max-width:92%;object-fit:contain!important;object-position:right bottom!important;margin:0!important;mask:none!important;filter:none!important}
+.auth-left-copy{position:relative;z-index:1;max-width:520px}
+.auth-left-copy h1,.auth-left-copy h1 .auth-accent{color:#fff!important}
