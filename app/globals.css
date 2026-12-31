@@ -1667,3 +1667,9 @@ html{scroll-behavior:smooth}
 .home-page a.starter-card:hover{transform:translateY(-2px);border-color:#43356E;background:#1F1938}
 .home-page .starter-go{color:#C4B5FD;font-size:13px;font-weight:500;display:inline-flex;gap:6px;align-items:center;margin-top:auto}
 .home-page a.starter-card:hover .starter-go{color:#fff}
+.day-card{background:#161227!important;background-image:none!important;border:1px solid #2C2446!important;border-radius:14px;box-shadow:none!important}
+.day-card .trend-mascot{position:absolute;right:22px;top:50%;transform:translateY(-50%);height:150px;width:auto;object-fit:contain;border:0;background:none;filter:none}
+.trend-card{background:#161227!important;background-image:none!important;border:1px solid #2C2446!important;box-shadow:none!important}
+.stars-today{background:none!important;box-shadow:none!important;color:#9CA3B8!important}
+.day-badge{background:#261C40!important;box-shadow:none!important}
+@media(max-width:900px){.day-card .trend-mascot{display:none}}

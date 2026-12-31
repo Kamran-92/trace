@@ -3,7 +3,7 @@ import { Shell } from "@/components/Shell";
 import { StarButton } from "@/components/Widgets";
 import Avatar from "@/components/Avatar";
 import { IMG } from "@/lib/images";
-import { fetchTrending } from "@/lib/github";
+import { fetchCuratedRepos } from "@/lib/github";
 import { Flame, Star, GitFork, Sparkles } from "lucide-react";
 
 const FALLBACK = [
@@ -21,7 +21,7 @@ export default async function Trending({ searchParams }) {
   const timeframe = ["today", "week", "month"].includes(sp?.timeframe) ? sp.timeframe : "today";
 
   let live = null;
-  try { live = await fetchTrending({ language, timeframe, perPage: 6 }); } catch { live = null; }
+  try { live = await fetchCuratedRepos(["ollama/ollama", "langgenius/dify", "n8n-io/n8n", "langchain-ai/langchain", "open-webui/open-webui", "microsoft/autogen"]); } catch { live = null; }
   const repos = live?.length
     ? live.map((r) => ({ owner: r.owner, name: r.name, avatar: r.avatar, desc: r.description, tags: r.topics, lang: r.language, color: r.langColor, stars: r.starsLabel, forks: r.forksLabel, today: `${r.starsLabel} stars total` }))
     : FALLBACK;
@@ -31,7 +31,6 @@ export default async function Trending({ searchParams }) {
   return (
     <Shell active="Trending">
       <h1 className="page-title with-ic"><Flame size={32} color="#f97316" fill="#f97316" /> <span className="grad">Trending Now</span></h1>
-      <p className="page-sub">See what the GitHub community is most excited about today. {live?.length ? <span className="live-badge"><i /> Live from GitHub</span> : null}</p>
       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 14 }}>
         <div className="tabs"><span className="on">Repositories</span><Link href="/for-you">Developers</Link></div>
         <form className="selects" method="get">
@@ -50,7 +49,7 @@ export default async function Trending({ searchParams }) {
 
       <section className="day-card repo-card-link">
         <a className="repo-stretch" href={`https://github.com/${day.owner}/${day.name}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${day.owner}/${day.name} on GitHub`} />
-        <img className="art" src={IMG["autogen-art"]} alt="" />
+        <img className="art trend-mascot" src={IMG["astronaut"]} alt="" />
         <span className="day-badge"><Sparkles size={13} /> REPOSITORY OF THE DAY</span>
         <div className="repo-line">
           <Avatar owner={day.owner} src={day.avatar} size={38} />
@@ -67,7 +66,7 @@ export default async function Trending({ searchParams }) {
           <span className="with-ic"><Star size={13} fill="currentColor" /> {day.stars}</span><span className="with-ic"><GitFork size={13} /> {day.forks}</span>
           <span className="stars-today"><Flame size={13} fill="currentColor" /> {day.today}</span>
           <span style={{ marginLeft: "auto", display: "flex", gap: 10, position: "relative", zIndex: 2 }}>
-            <StarButton repo={`${day.owner}/${day.name}`} /><a className="star-btn" href={`https://github.com/${day.owner}/${day.name}`} target="_blank" rel="noopener noreferrer">View Repo</a>
+            <StarButton repo={`${day.owner}/${day.name}`} /><a className="star-btn" href={`https://github.com/${day.owner}/${day.name}`} target="_blank" rel="noopener noreferrer">View Repo →</a>
           </span>
         </div>
       </section>
