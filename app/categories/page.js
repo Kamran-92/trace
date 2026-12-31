@@ -32,7 +32,7 @@ export default function Categories() {
         <img className="categories-hero-img" src={IMG["hero-cutout"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
         <div className="categories-hero-in">
           <h1>Explore Categories</h1>
-          <p>Browse 9 curated developer domains covering tools, frameworks, and real projects.</p>
+          <p>Explore curated developer domains, tools, frameworks, and real projects.</p>
           <form className="categories-search" onSubmit={(e) => e.preventDefault()}>
             <Search size={17} aria-hidden="true" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search categories, topics, or tags..." aria-label="Search categories" />
@@ -41,7 +41,7 @@ export default function Categories() {
           <div className="categories-filters">
             {FILTERS.map((f) => (
               <button key={f} type="button" className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>
-                {f}{f === "All" && <span className="categories-count">9</span>}
+                {f}
               </button>
             ))}
           </div>
@@ -49,13 +49,13 @@ export default function Categories() {
       </section>
       <div className="categories-grid">
         {shown.map((c) => (
-          <article key={c.title} className="categories-card">
+          <Link key={c.title} href={`/explore?q=${encodeURIComponent(c.title)}`} className="categories-card">
             <span className="categories-icon" style={{ color: c.color }}><c.Icon size={22} strokeWidth={1.8} /></span>
             <h3>{c.title}</h3>
             <p>{c.desc}</p>
             <div className="categories-tags">{c.tags.map((t) => <span key={t}>{t}</span>)}</div>
-            <Link className="categories-go" style={{ color: c.color }} href={`/explore?q=${encodeURIComponent(c.title)}`}>Explore Category <ArrowRight size={14} /></Link>
-          </article>
+            <span className="categories-go" style={{ color: c.color }}>Explore Category <ArrowRight size={14} /></span>
+          </Link>
         ))}
         {shown.length === 0 && <p className="categories-empty">No categories match “{query}”.</p>}
       </div>

@@ -1673,3 +1673,5 @@ html{scroll-behavior:smooth}
 .stars-today{background:none!important;box-shadow:none!important;color:#9CA3B8!important}
 .day-badge{background:#261C40!important;box-shadow:none!important}
 @media(max-width:900px){.day-card .trend-mascot{display:none}}
+a.categories-card{cursor:pointer;transition:transform 160ms ease,border-color 160ms ease,background-color 160ms ease}
+a.categories-card:hover{transform:translateY(-2px);border-color:#43356E}
