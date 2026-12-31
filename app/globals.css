@@ -1586,3 +1586,15 @@ html{scroll-behavior:smooth}
 .fy-bm button:hover{color:#fff}
 @media(max-width:1023px){.fy-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){.fy-top{grid-template-columns:minmax(0,1fr)}.fy-rec-head{flex-direction:column}.fy-rec-actions{justify-content:flex-start}}
+
+/* For You balance polish (scoped) */
+.forYouStats{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.forYouStats span{background:#161227;border:1px solid #2C2446;border-radius:11px;padding:12px 18px;min-width:96px}
+.forYouStats b{display:block;color:#fff;font-size:17px;font-variant-numeric:tabular-nums}
+.forYouStats small{color:#8B85A3;font-size:11.5px}
+.forYouView{background:#7C3AED!important;border-color:#7C3AED!important;color:#fff!important;box-shadow:none!important}
+.forYouStart{display:block;text-align:center;background:#7C3AED;color:#fff;font-weight:600;font-size:13.5px;padding:10px;border-radius:9px;margin-top:12px;box-shadow:none}
+.forYouStart:hover{background:#6D28D9}
+.forYouQuick{display:flex;align-items:center;gap:10px;background:#1B162E;border:1px solid #2C2446;border-radius:10px;padding:13px 14px;font-size:13.5px;color:#E9E4FA;margin-bottom:10px}
+.forYouQuick svg:last-child{margin-left:auto;color:#7D7698}
+.forYouQuick:hover{border-color:#43356E;color:#fff}

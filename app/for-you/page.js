@@ -10,7 +10,7 @@ import { Shell } from "@/components/Shell";
 import { StarButton } from "@/components/Widgets";
 import Avatar from "@/components/Avatar";
 import WelcomeGreeting from "@/components/WelcomeGreeting";
-import { Sparkles, Star, GitFork, TrendingUp, Bookmark, ArrowRight, X } from "lucide-react";
+import { Sparkles, Star, GitFork, TrendingUp, Bookmark, ArrowRight, X, Compass, Map, Heart } from "lucide-react";
 
 const RECS = [
   { name: "microsoft/semantic-kernel", desc: "Build AI agents with ease using LLMs and semantic prompt templates.", tags: ["Python", "AI", "Agents"], stars: "83.2k", forks: "12.4k" },
@@ -47,7 +47,12 @@ export default function ForYou() {
     <div className="foryou-top">
         <div>
           <WelcomeGreeting />
-          <p className="muted">Here’s what’s happening across your network and recommended for you today.</p>
+          <p className="muted">Personalized repos, starter roadmaps, and bookmarks based on your interests.</p>
+          <div className="forYouStats">
+            <span><b>{bookmarks.length}</b><small>Bookmarks</small></span>
+            <span><b>{learning[0] ? `${learning[0].prog.done}/${learning[0].rm.steps.length}` : "0"}</b><small>Steps</small></span>
+            <span><b>{ob?.interests?.length || 0}</b><small>Topics</small></span>
+          </div>
         </div>
         <section className="contrib-graph">
           <b style={{ fontSize: 14.5 }}>Contribution Activity</b>
@@ -91,7 +96,7 @@ export default function ForYou() {
                   <button type="button" className="star-btn" onClick={() => toggleBm({ id: r.name, title: r.name })}>
                     {bookmarks.some((b) => b.id === r.name) ? "Bookmarked" : "Bookmark"}
                   </button>
-                  <a className="star-btn" href={`https://github.com/${r.name}`} target="_blank" rel="noopener noreferrer">View</a>
+                  <a className="star-btn forYouView" href={`https://github.com/${r.name}`} target="_blank" rel="noopener noreferrer">View</a>
                 </div>
               </div>
             </article>
@@ -112,20 +117,27 @@ export default function ForYou() {
                   <p>{prog.done} of {rm.steps.length} steps completed · {prog.pct}%</p>
                   <div className="bar" style={{ height: 6 }}><i style={{ width: `${prog.pct}%` }} /></div>
                 </div>
-                <Link className="star-btn" href={`/roadmaps/${rm.id}`}>{prog.done ? "Continue" : "Start"}</Link>
+                <Link className="forYouStart" href={`/roadmaps/${rm.id}`}>{prog.done ? "Continue" : "Start"}</Link>
               </div>
             ))}
           </aside>
           <aside className="card side-list">
             <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><Bookmark size={17} color="#a855f7" /> Saved Bookmarks</h3>
             {bookmarks.length === 0
-              ? <div className="item"><p>No bookmarks yet. Use Bookmark on a recommended repository.</p></div>
+              ? <div className="item"><p>Save any repository to build your personal study list.</p><Link href="/trending" className="fy-link">Browse Trending <ArrowRight size={13} /></Link></div>
               : bookmarks.map((b) => (
                 <div key={b.id} className="item fy-bm">
                   <span><b>{b.title}</b><p>Repository</p></span>
                   <button type="button" aria-label={`Remove bookmark ${b.title}`} onClick={() => toggleBm(b)}><X size={15} /></button>
                 </div>
               ))}
+          </aside>
+          <aside className="card side-list">
+            <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 4 }}><Compass size={17} color="#a855f7" /> Quick Next Steps</h3>
+            <p className="muted" style={{ fontSize: 13, marginBottom: 12 }}>Explore essential developer hubs.</p>
+            <Link href="/roadmaps" className="forYouQuick"><Map size={16} /> 18 Role &amp; Skill Roadmaps <ArrowRight size={15} /></Link>
+            <Link href="/ai-skills" className="forYouQuick"><Sparkles size={16} /> 8 AI Skill Tracks <ArrowRight size={15} /></Link>
+            <Link href="/open-source" className="forYouQuick"><Heart size={16} /> Open Source Hub <ArrowRight size={15} /></Link>
           </aside>
         </div>
       </div>
