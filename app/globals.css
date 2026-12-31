@@ -1408,3 +1408,38 @@ html{scroll-behavior:smooth}
  .home-page .trend-row .nums{order:5;flex-basis:100%;margin-left:68px;justify-content:flex-start}
  .home-page .trend-row .name{word-break:break-word}
 }
+
+/* Homepage hero proportions fix */
+.home-page .hero-home{padding:34px 34px 30px;min-height:0;border-bottom:1px solid #241E3A;margin-bottom:0}
+.home-page .hero-home .hero-img{width:min(45%,600px);height:100%;object-position:right bottom}
+.home-page .hero-home .hero-in{max-width:610px}
+.home-page .hero-home .chips{flex-wrap:nowrap;gap:8px}
+.home-page .hero-home .chip{padding:5px 12px;font-size:12.5px;white-space:nowrap}
+.home-page .home-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 0}
+.home-page .home-dual .pathway-card{background:#161227;background-image:none;border:1px solid #2C2446;border-radius:14px;box-shadow:none;backdrop-filter:none;padding:18px 22px;min-height:0;height:auto;display:flex;flex-direction:column;gap:14px;clip-path:none;position:relative;overflow:hidden}
+.home-page .home-dual .pathway-card::before,.home-page .home-dual .pathway-card::after{content:none;background:none;box-shadow:none}
+.home-page .home-dual .pathway-card:hover{transform:none;border-color:#43356E;box-shadow:none}
+.home-page .home-dual .pathway-body{display:flex!important;align-items:flex-start;gap:14px;padding-right:0;max-width:100%}
+.home-page .home-dual .pathway-icon{position:static;display:flex;flex-direction:column;align-items:center;width:auto;height:auto;flex:0 0 auto;margin-top:2px;background:none;border:0;color:#22D3EE;padding:0}
+.home-page .home-dual .pathway-ai .pathway-icon{color:#A78BFA}
+.home-page .home-dual .pathway-icon svg:first-child{width:32px;height:32px}
+.home-page .home-dual .pathway-icon-sub{display:block;width:16px;height:16px;margin-top:1px}
+.home-page .home-dual .pathway-copy{min-width:0}
+.home-page .home-dual .pathway-card h2{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em;color:#fff;text-shadow:none;white-space:normal}
+.home-page .home-dual .pathway-desc{margin:4px 0 0;padding-right:0;max-width:100%;color:#9CA3B8;font-size:13.5px;line-height:1.45;text-shadow:none}
+.home-page .home-dual .pathway-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px;padding-top:0;position:static}
+.home-page .home-dual .pathway-pill{position:static;background:none;border:0;backdrop-filter:none;padding:0;font-size:12px;color:#8B85A3;white-space:normal}
+.home-page .home-dual .pathway-btn{position:static;background:#0891B2;background-image:none;box-shadow:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;margin-left:auto;height:auto}
+.home-page .home-dual .pathway-ai .pathway-btn{background:#7C3AED;background-image:none;box-shadow:none}
+.home-page .hero-home .searchbar .btn,.home-page .roadmap-band .btn.small{background:#7C3AED;background-image:none;box-shadow:none}
+.home-page .stage-cell.current{border:1.5px solid #7C3AED;box-shadow:none}
+.home-page .home-row-arrow{color:#7D7698}
+.home-page .trend-row:hover .home-row-arrow{color:#fff}
+.home-page .home-play-tile{margin:10px auto}
+@media(max-width:1023px){.home-page .hero-home .chips{flex-wrap:wrap}.home-page .hero-home .hero-img{width:42%}}
+@media(max-width:820px){.home-page .home-dual{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){
+ .home-page .hero-home{padding:26px 16px 22px}
+ .home-page .hero-home .hero-img{position:relative;width:100%;height:240px;margin-top:18px;order:3}
+}
+.home-page .learn-side .btn.ghost.small{background:#201A36;background-image:none;border:1px solid #43356E;color:#fff;box-shadow:none}

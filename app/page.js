@@ -48,25 +48,25 @@ export default async function Home() {
             <button className="btn" type="submit">Search</button>
           </form>
           <div className="chips">
-            {["AI", "Web Development", "Machine Learning", "DevOps", "Data Science"].map((c) => (
-              <Link key={c} className="chip" href={`/explore?q=${encodeURIComponent(c)}`}>{c}</Link>
+            {[["AI","AI"],["Web Dev","Web Development"],["ML","Machine Learning"],["DevOps","DevOps"],["Data Science","Data Science"]].map(([label,c]) => (
+              <Link key={c} className="chip" href={`/explore?q=${encodeURIComponent(c)}`}>{label}</Link>
             ))}
             <Link className="chip" href="/categories">More <ArrowRight size={13} aria-hidden="true" /></Link>
           </div>
         </div>
-        <div className="pathway-grid">
+      </section>
+      <div className="pathway-grid home-dual">
         <article className="pathway-card pathway-student">
           <div className="pathway-body">
             <div className="pathway-icon">
               <GraduationCap size={46} strokeWidth={1.7} aria-hidden="true" />
               <CodeXml size={20} strokeWidth={2.2} className="pathway-icon-sub" aria-hidden="true" />
             </div>
-            <h2>FOR STUDENTS &amp; LEARNERS</h2>
-          </div>
+            <div className="pathway-copy"><h2>FOR STUDENTS &amp; LEARNERS</h2>
           <p className="pathway-desc">
             Master CS foundations, follow career roadmaps, access GitHub
             Student Pack, and contribute to open source.
-          </p>
+          </p></div></div>
           <div className="pathway-foot">
             <span className="pathway-pill">
               Foundation to Pro &bull; Roadmaps &bull; Student Perks
@@ -83,12 +83,11 @@ export default async function Home() {
               <Brain size={40} strokeWidth={1.7} aria-hidden="true" />
               <Video size={20} strokeWidth={2.1} className="pathway-icon-sub" aria-hidden="true" />
             </div>
-            <h2>FOR AI SKILLS &amp; CREATORS</h2>
-          </div>
+            <div className="pathway-copy"><h2>FOR AI SKILLS &amp; CREATORS</h2>
           <p className="pathway-desc">
             Master AI video generation, AI UI/UX &amp; clean design,
             slop-free AI tools, prompt engineering, and top GenAI repos.
-          </p>
+          </p></div></div>
           <div className="pathway-foot">
             <span className="pathway-pill">
               Video Gen &bull; Clean AI UI/UX &bull; Model Repos
@@ -98,8 +97,7 @@ export default async function Home() {
             </Link>
           </div>
         </article>
-        </div>
-      </section>
+      </div>
 
       <div className="home-grid">
         <HomeTabs
