@@ -1598,3 +1598,17 @@ html{scroll-behavior:smooth}
 .forYouQuick{display:flex;align-items:center;gap:10px;background:#1B162E;border:1px solid #2C2446;border-radius:10px;padding:13px 14px;font-size:13.5px;color:#E9E4FA;margin-bottom:10px}
 .forYouQuick svg:last-child{margin-left:auto;color:#7D7698}
 .forYouQuick:hover{border-color:#43356E;color:#fff}
+
+/* Continue Learning card — reference match */
+.continue{background:#161227!important;background-image:none!important;border:1px solid #2C2446!important;border-radius:14px;box-shadow:none!important;padding:26px 28px}
+.continue-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.continue-head .level{background:#261C40;border:1px solid #4A3A75;color:#C4B5FD;border-radius:8px;padding:4px 12px;font-size:12px}
+.continue-meta{margin-left:auto;color:#8B85A3;font-size:13px;white-space:nowrap}
+.continue-in h2{color:#fff}
+.continue-desc{margin:10px 0 22px;max-width:520px;line-height:1.55}
+.continue-progress .bar{background:#272238}
+.continue-cta{justify-content:space-between;margin-top:20px}
+.continue .btn:hover{background:#6D28D9}
+.continue-art{background:#1C1633;border:1px solid #35295C;border-radius:12px;box-shadow:none;padding:18px;width:280px}
+.continue-art img{max-height:260px}
+@media(max-width:900px){.continue-art{width:100%}.continue-meta{display:none}}

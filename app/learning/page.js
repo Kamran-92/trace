@@ -35,15 +35,13 @@ export default function Learning() {
       <div className="learn-top">
         <section className="continue">
           <div className="continue-in">
-            <div className="eyebrow">CONTINUE LEARNING</div>
+            <div className="continue-head"><span className="eyebrow">CONTINUE LEARNING</span><span className="level">Intermediate</span><span className="continue-meta">12 lessons · ~3.5 hrs</span></div>
             <h2>Mastering GitHub Actions &amp; CI/CD Workflows</h2>
-            <span className="level">Intermediate</span>
-            <p className="continue-status">Not started yet</p>
+            <p className="muted continue-desc">Not started yet · Automate testing, build pipelines, and deploy directly to cloud environments.</p>
             <div className="continue-progress">
               <div className="bar"><i style={{ width: "0%" }} /></div>
               <span className="stars-today">0%</span>
             </div>
-            <p className="muted continue-desc">Automate testing, build pipelines, and deploy directly to cloud environments.</p>
             <div className="continue-cta">
               <span className="muted with-ic continue-ready"><Clock size={14} /> Start when you are ready</span>
               <Link className="btn" href="/roadmaps">Choose a roadmap <ArrowRight size={15} /></Link>
