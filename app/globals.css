@@ -1645,3 +1645,11 @@ html{scroll-behavior:smooth}
 .auth-left-copy{max-width:440px!important;z-index:2}
 .auth-left-copy h1{font-size:clamp(2rem,3.2vw,3rem)!important;white-space:nowrap}
 .auth-left-art{width:min(78%,520px)!important;height:auto!important;max-height:58%;z-index:1;pointer-events:none}
+
+/* Login hero permanent fix: normal flex flow, zero overlap */
+.auth-left{display:flex;flex-direction:column;justify-content:space-between;background:#0F0B1B;overflow:hidden;padding:48px 40px 0;gap:24px}
+.auth-left-copy{position:relative;z-index:2;max-width:480px!important;flex-shrink:0;padding:0!important;margin:0!important}
+.auth-left-copy h1{margin:0 0 14px;font-size:clamp(2.1rem,3.2vw,2.9rem)!important;font-weight:800;line-height:1.1;color:#fff;white-space:normal}
+.auth-left-copy p{margin:0;font-size:1rem;line-height:1.55;color:#A6A1B8}
+.auth-left-art{position:static!important;display:block;width:100%!important;max-width:460px;height:auto!important;max-height:55%;object-fit:contain;object-position:bottom center;margin:auto auto 0!important;pointer-events:none}
+.auth-left-copy{order:1}.auth-left-art{order:2}
