@@ -90,12 +90,12 @@ export default function Learning() {
         {courses.map((c) => (
           <article key={c.title} className="course">
             <div className="top">
-              <div>
-                <h3>{c.title}</h3>
-                <span className={`level${c.level === "Beginner" ? " beginner" : ""}`}>{c.level}</span>
-                <p className="meta with-ic"><Clock size={13} /> {c.meta}</p>
-              </div>
+              <h3>{c.title}</h3>
               <span className={`course-icon ${c.tone}`}><c.Icon size={26} strokeWidth={1.8} /></span>
+            </div>
+            <div className="course-meta-row">
+              <span className={`level${c.level === "Beginner" ? " beginner" : ""}`}>{c.level}</span>
+              <span className="meta with-ic"><Clock size={13} /> {c.meta}</span>
             </div>
             <div className="foot">
               <span className="with-ic" aria-disabled="true">Lessons coming soon</span><Link className="with-ic" href="/roadmaps">Related roadmap <ArrowRight size={14} /></Link>
