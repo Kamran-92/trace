@@ -108,14 +108,14 @@ export default async function Home() {
 
       <div className="home-bottom">
         <section className="card">
-          <div className="panel-head"><h2>Popular Starter Paths</h2><Link className="see-all" href="/roadmaps">View all 18 <ArrowRight size={13} /></Link></div>
+          <div className="panel-head"><h2>Popular Starter Paths</h2><Link className="see-all" href="/roadmaps">View all <ArrowRight size={13} /></Link></div>
           <div className="starter-grid">
             {[["ai-engineer","AI Engineer","20 steps · LLM & ML"],["frontend","Frontend Developer","Role roadmap"],["devops","DevOps & Cloud","Role roadmap"]].map(([id,title,sub]) => (
-              <div key={id} className="starter-card">
+              <Link key={id} href={`/roadmaps/${id}`} className="starter-card">
                 <h3>{title}</h3><p>{sub}</p>
                 <span className="starter-track"><span style={{ width: "0%" }} /></span>
-                <Link href={`/roadmaps/${id}`}>Start path <ArrowRight size={13} /></Link>
-              </div>
+                <span className="starter-go">Start path <ArrowRight size={13} /></span>
+              </Link>
             ))}
           </div>
         </section>

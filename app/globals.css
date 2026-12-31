@@ -1663,3 +1663,7 @@ html{scroll-behavior:smooth}
 .home-page .hero-in{display:flex;flex-direction:column;justify-content:center}
 .home-page .hero-ctas{margin-top:22px}
 .home-page .home-dual .pathway-card{padding:18px 22px}
+.home-page a.starter-card{cursor:pointer;transition:transform 160ms ease,border-color 160ms ease,background-color 160ms ease}
+.home-page a.starter-card:hover{transform:translateY(-2px);border-color:#43356E;background:#1F1938}
+.home-page .starter-go{color:#C4B5FD;font-size:13px;font-weight:500;display:inline-flex;gap:6px;align-items:center;margin-top:auto}
+.home-page a.starter-card:hover .starter-go{color:#fff}
