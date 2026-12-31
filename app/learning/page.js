@@ -84,7 +84,7 @@ export default function Learning() {
 
       <div className="course-grid">
         {courses.map((c) => (
-          <article key={c.title} className="course">
+          <Link key={c.title} href="/roadmaps" className="course">
             <div className="top">
               <h3>{c.title}</h3>
               <span className={`course-icon ${c.tone}`}><c.Icon size={26} strokeWidth={1.8} /></span>
@@ -94,9 +94,9 @@ export default function Learning() {
               <span className="meta with-ic"><Clock size={13} /> {c.meta}</span>
             </div>
             <div className="foot">
-              <Link className="with-ic" href="/roadmaps">Related roadmap <ArrowRight size={14} /></Link>
+              <span className="with-ic course-go">Related roadmap <ArrowRight size={14} /></span>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
       {courses.length === 0 && <p className="page-sub">No courses match this filter. <button type="button" className="chip" onClick={() => { setFilter("All Courses"); setQuery(""); }}>Reset filters</button></p>}
