@@ -1686,3 +1686,15 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .streak-zone+.streak-zone{border-left:1px solid #241E3A;padding-left:24px}
 .streak-xp{flex:1;max-width:260px}
 @media(max-width:1023px){.streak-bar{flex-direction:column;align-items:stretch}.streak-zone+.streak-zone{border-left:0;border-top:1px solid #241E3A;padding-left:0;padding-top:16px}.streak-xp{max-width:none}}
+.video-card{cursor:pointer;transition:transform 160ms ease,border-color 160ms ease}
+.video-card:hover{transform:translateY(-2px);border-color:#4A3A75}
+.video-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin-bottom:14px;background:#0F0B1B}
+.video-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;opacity:0;transition:opacity 160ms ease;background:rgba(8,6,16,.35)}
+.video-card:hover .video-play{opacity:1}
+.video-modal{position:fixed;inset:0;z-index:80;background:rgba(5,4,10,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+.video-modal-box{background:#161227;border:1px solid #2C2446;border-radius:14px;padding:18px;width:min(860px,100%)}
+.video-modal-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}
+.video-modal-head button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.video-frame{aspect-ratio:16/9;margin-bottom:14px}
+.video-frame iframe{width:100%;height:100%;border:0;border-radius:10px}
