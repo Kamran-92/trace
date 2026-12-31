@@ -1639,3 +1639,9 @@ html{scroll-behavior:smooth}
 .auth-left-art{position:absolute!important;right:0!important;bottom:0!important;width:auto!important;height:62%!important;max-width:92%;object-fit:contain!important;object-position:right bottom!important;margin:0!important;mask:none!important;filter:none!important}
 .auth-left-copy{position:relative;z-index:1;max-width:520px}
 .auth-left-copy h1,.auth-left-copy h1 .auth-accent{color:#fff!important}
+
+/* Login hero hotfix: zero text/mascot overlap */
+.auth-left{display:flex;flex-direction:column;justify-content:space-between}
+.auth-left-copy{max-width:440px!important;z-index:2}
+.auth-left-copy h1{font-size:clamp(2rem,3.2vw,3rem)!important;white-space:nowrap}
+.auth-left-art{width:min(78%,520px)!important;height:auto!important;max-height:58%;z-index:1;pointer-events:none}
