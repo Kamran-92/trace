@@ -1658,3 +1658,7 @@ html{scroll-behavior:smooth}
 .home-page .home-dual .pathway-card,.home-page .home-dual .pathway-ai{background:#161227;background-image:none;border:1px solid #2C2446!important;border-radius:14px;box-shadow:none;height:100%}
 .home-page .home-dual .pathway-pill{display:none}
 .home-page .home-dual .pathway-foot{border-top:1px solid #241E3A;padding-top:14px;justify-content:flex-end}
+
+/* Homepage hero text cleanup spacing */
+.home-page .hero-in{display:flex;flex-direction:column;justify-content:center}
+.home-page .hero-ctas{margin-top:22px}

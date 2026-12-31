@@ -40,13 +40,11 @@ export default async function Home() {
       <section className="hero hero-home">
         <img className="hero-img" src={IMG["hero-cutout"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
-          <h1>Build. <span className="hero-accent">Learn.</span> Grow.</h1>
-          <p>Discover trending GitHub repos, follow 18 structured roadmaps, and master practical AI skills in one calm workspace.</p>
+          <h1>Explore. <span className="hero-accent">Master.</span> Build.</h1>
           <div className="hero-ctas">
             <Link href="/roadmaps" className="hero-cta-primary">Start a Roadmap <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link href="/trending" className="hero-cta-ghost">Browse Trending</Link>
           </div>
-          <p className="hero-proof">18 Roadmaps &nbsp;·&nbsp; 9 Categories &nbsp;·&nbsp; Curated AI Skills</p>
         </div>
       </section>
       <div className="pathway-grid home-dual">
