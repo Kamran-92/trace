@@ -137,7 +137,6 @@ export default function ForYou() {
             <p className="muted" style={{ fontSize: 13, marginBottom: 12 }}>Explore essential developer hubs.</p>
             <Link href="/roadmaps" className="forYouQuick"><Map size={16} /> 18 Role &amp; Skill Roadmaps <ArrowRight size={15} /></Link>
             <Link href="/ai-skills" className="forYouQuick"><Sparkles size={16} /> 8 AI Skill Tracks <ArrowRight size={15} /></Link>
-            <Link href="/open-source" className="forYouQuick"><Heart size={16} /> Open Source Hub <ArrowRight size={15} /></Link>
           </aside>
         </div>
       </div>

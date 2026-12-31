@@ -30,7 +30,6 @@ const SIDE = [
   { label: "Categories", href: "/categories", Icon: LayoutGrid },
   { label: "Roadmaps", href: "/roadmaps", Icon: Map },
   { label: "Learning", href: "/learning", Icon: GraduationCap },
-  { label: "Open Source", href: "/open-source", Icon: Heart },
   { label: "For You", href: "/for-you", Icon: Star },
 ];
 

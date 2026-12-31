@@ -3,12 +3,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const TABS = ["Trending Repos", "Roadmaps", "AI Skills", "Open Source"];
-const SEE_ALL = { "Trending Repos": "/trending", Roadmaps: "/roadmaps", "AI Skills": "/ai-skills", "Open Source": "/open-source" };
+const TABS = ["Trending Repos", "Roadmaps", "AI Skills"];
+const SEE_ALL = { "Trending Repos": "/trending", Roadmaps: "/roadmaps", "AI Skills": "/ai-skills" };
 
-export default function HomeTabs({ trendingRows, roadmaps, aiSkills, openSource }) {
+export default function HomeTabs({ trendingRows, roadmaps, aiSkills }) {
   const [tab, setTab] = useState("Trending Repos");
-  const rows = { Roadmaps: roadmaps, "AI Skills": aiSkills, "Open Source": openSource }[tab];
+  const rows = { Roadmaps: roadmaps, "AI Skills": aiSkills }[tab];
   return (
     <section className="card home-panel">
       <div className="home-tabs-head">

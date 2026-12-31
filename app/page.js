@@ -56,7 +56,7 @@ export default async function Home() {
             </div>
             <div className="pathway-copy"><h2>FOR STUDENTS &amp; LEARNERS</h2>
           <p className="pathway-desc">
-            CS foundations, career roadmaps, student perks, and open source.
+            CS foundations, career roadmaps, and student perks.
           </p></div></div>
           <div className="pathway-foot">
             <span className="pathway-pill">
@@ -102,7 +102,6 @@ export default async function Home() {
           ))}</>}
           roadmaps={ROADMAPS.slice(0, 5).map((r) => ({ title: `${r.title} Roadmap`, desc: (r.description || "").replace(/\s*\[NOTE:[^\]]*\]/g, ""), meta: `${r.steps.length} steps`, href: `/roadmaps/${r.id}` }))}
           aiSkills={["UI/UX Design","AI Video Generation & Motion","AI Slop Removal & Design Cleanup","Prompt Engineering & Workflows","Generative Graphics & Branding"].map((t) => ({ title: t, desc: "Curated AI skill entries", meta: "8 entries", href: "/ai-skills" }))}
-          openSource={repositories.slice(0, 5).map((r) => ({ title: `${r.owner}/${r.name}`, desc: (r.description || "").replace(/\s*\[NOTE:[^\]]*\]/g, ""), meta: `${r.starsLabel} stars`, href: `/repo/${r.slug}` }))}
         />
       </div>
 
