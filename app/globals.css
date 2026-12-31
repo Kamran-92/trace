@@ -1443,3 +1443,18 @@ html{scroll-behavior:smooth}
  .home-page .hero-home .hero-img{position:relative;width:100%;height:240px;margin-top:18px;order:3}
 }
 .home-page .learn-side .btn.ghost.small{background:#201A36;background-image:none;border:1px solid #43356E;color:#fff;box-shadow:none}
+
+/* Hero mascot cutout: large, flush bottom-right, no sky haze */
+.home-page .hero-home .hero-img{position:absolute;right:0;bottom:0;top:auto;left:auto;width:min(46%,560px);height:100%;object-fit:contain;object-position:right bottom;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none;z-index:1;pointer-events:none}
+@media(max-width:1279px){.home-page .hero-home .hero-img{width:44%}}
+@media(max-width:900px){
+ .home-page .hero-home{display:flex;flex-direction:column}
+ .home-page .hero-home .hero-img{position:relative;right:auto;bottom:auto;width:min(420px,100%);height:auto;margin:12px auto 0;order:3}
+}
+.home-page .hero-home .hero-img{width:min(47%,580px);height:auto;max-height:100%}
+@media(max-width:900px){.home-page .hero-home .hero-img{width:min(420px,100%);height:auto}}
+.home-page .hero-home .hero-img{width:min(54%,660px);right:-24px}
+@media(max-width:1279px){.home-page .hero-home .hero-img{width:50%}}
+@media(max-width:900px){.home-page .hero-home .hero-img{width:min(420px,100%);right:auto}}
+.home-page .hero-home .hero-img{height:97%;width:auto;max-width:54%}
+@media(max-width:900px){.home-page .hero-home .hero-img{height:auto;width:min(420px,100%);max-width:100%}}

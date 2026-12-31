@@ -38,7 +38,7 @@ export default async function Home() {
     <Shell active="Home">
     <div className="home-page">
       <section className="hero hero-home">
-        <img className="hero-img" src={IMG["hero-cat"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
+        <img className="hero-img" src={IMG["hero-cutout"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
           <h1>Build. <span className="hero-accent">Learn.</span> Grow.</h1>
           <p>Discover trending repositories, follow learning paths, and explore your developer roadmap — all in one place.</p>
