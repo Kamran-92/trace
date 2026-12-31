@@ -1458,3 +1458,6 @@ html{scroll-behavior:smooth}
 @media(max-width:900px){.home-page .hero-home .hero-img{width:min(420px,100%);right:auto}}
 .home-page .hero-home .hero-img{height:97%;width:auto;max-width:54%}
 @media(max-width:900px){.home-page .hero-home .hero-img{height:auto;width:min(420px,100%);max-width:100%}}
+.home-page .hero-home .hero-img{right:0;bottom:0;height:96%;width:auto;max-width:48%;object-fit:contain;object-position:right bottom;-webkit-mask-image:none;mask-image:none;filter:none}
+@media(max-width:1279px){.home-page .hero-home .hero-img{max-width:44%}}
+@media(max-width:900px){.home-page .hero-home .hero-img{position:relative;display:block;margin:12px auto 0;max-width:100%;width:min(420px,100%);height:auto;right:auto;bottom:auto}}
