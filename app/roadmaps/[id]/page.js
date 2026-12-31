@@ -6,7 +6,7 @@ import { useAuth } from "@/components/Auth";
 import { roadmapById } from "@/lib/roadmaps";
 import { readProgress, roadmapProgress, setRoadmapStep } from "@/lib/progress";
 import { readOnboarding, saveOnboarding } from "@/lib/onboarding";
-import { Check, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Check, ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function RoadmapDetail({ params }) {
   const { id } = use(params);
@@ -97,12 +97,6 @@ export default function RoadmapDetail({ params }) {
               );
             })}
           </nav>
-          {roadmap.referenceUrl && (
-            <>
-              <div className="rd-divider" />
-              <a className="rd-ref" href={roadmap.referenceUrl} target="_blank" rel="noopener noreferrer">roadmap.sh (external) <ArrowUpRight size={14} /></a>
-            </>
-          )}
         </aside>
       </div>
     </Shell>
