@@ -4,6 +4,8 @@ import { AppShell, RepoCard } from "@/components/Shell";
 import { repositories } from "@/lib/data";
 import { Search, Compass, Star, GitFork } from "lucide-react";
 import Avatar from "@/components/Avatar";
+import Link from "next/link";
+import { CATEGORY_REPOS } from "@/lib/categoryRepos";
 
 const LANGS = ["JavaScript", "TypeScript", "C", "Go", "Python"];
 const DIFFS = ["Beginner friendly", "Intermediate", "Advanced"];
@@ -29,7 +31,7 @@ export default function Explore() {
     const t = setTimeout(async () => {
       try {
         const lang = langs.length === 1 ? `&language=${encodeURIComponent(langs[0])}` : "";
-        const res = await fetch(`/api/github/trending?q=${encodeURIComponent(term)}${lang}&per_page=12`);
+        const res = await fetch(`/api/github/trending?q=${encodeURIComponent(term)}${lang}&per_page=6`);
         const data = await res.json();
         if (data.source === "github") { setLive(data.repos); setLiveState("live"); }
         else { setLive(null); setLiveState("fallback"); }
@@ -67,6 +69,7 @@ export default function Explore() {
   return (
     <AppShell active="Explore">
       <h1 className="page-title with-ic"><Compass size={30} color="#a855f7" /> Explore repositories</h1>
+      {CATEGORY_REPOS[q.trim()] && <p className="page-sub">{CATEGORY_REPOS[q.trim()].summary}{CATEGORY_REPOS[q.trim()].roadmap && <> <Link href={`/roadmaps/${CATEGORY_REPOS[q.trim()].roadmap}`}>View {q.trim()} Roadmap →</Link></>}</p>}
       <div className="explore-search-wrap"><Search size={18} /><input className="explore-search" placeholder="Search by name or topic" value={q} onChange={(e) => setQ(e.target.value)} /></div>
       <div className="explore-grid">
         <aside className="filters">
@@ -104,7 +107,7 @@ export default function Explore() {
                       <span className="with-ic"><Star size={14} fill="currentColor" /> {r.starsLabel}</span>
                       <span className="with-ic"><GitFork size={14} /> {r.forksLabel}</span>
                     </div>
-                    <div className="repo-foot"><span>Open on GitHub</span><span className="lessons">{r.topics.join(" · ")}</span></div>
+                    <div className="repo-foot"><span>{r.role || "Open on GitHub"}</span><span className="lessons">{r.topics.join(" · ")}</span></div>
                   </a>
                 ))}
               </div>
