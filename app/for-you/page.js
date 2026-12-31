@@ -44,40 +44,49 @@ export default function ForYou() {
   return (
     <RequireAuth>
     <Shell active="For You">
-    <div className="fy-page">
-      <div className="fy-top">
+    <div className="foryou-top">
         <div>
           <WelcomeGreeting />
-          <p className="muted">Repositories and learning picked from your interests and progress.</p>
+          <p className="muted">Here’s what’s happening across your network and recommended for you today.</p>
         </div>
-        <section className="card fy-contrib">
-          <b>Contribution Activity</b>
-          <p className="muted">No contribution data yet. GitHub contribution syncing is not connected, so nothing is shown here rather than a fabricated graph.</p>
+        <section className="contrib-graph">
+          <b style={{ fontSize: 14.5 }}>Contribution Activity</b>
+          <span className="muted" style={{ fontSize: 13.5 }}> &nbsp;•&nbsp; No contribution data yet</span>
+          <div className="graph-months">
+            {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((m) => <span key={m}>{m}</span>)}
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "grid", gridTemplateRows: "repeat(7,11px)", gap: 3, color: "var(--dim)", fontSize: 10.5, marginTop: 12 }}>
+              <span>M</span><span /><span>W</span><span /><span>F</span><span /><span />
+            </div>
+            <div className="graph">{Array.from({ length: 52 * 7 }, (_, i) => <i key={i} />)}</div>
+          </div>
+          <div style={{ textAlign: "right", color: "var(--dim)", fontSize: 11.5, marginTop: 8 }}>Less &nbsp;<span className="legend-cells"><i /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /></span>&nbsp; More</div>
         </section>
       </div>
 
-      <div className="fy-grid">
-        <section className="card fy-card">
-          <h2 className="with-ic"><Sparkles size={18} color="#c084fc" /> Recommended Repositories for You</h2>
-          <div className="chips fy-chips">
+      <div className="two-col">
+        <section className="card">
+          <h2 className="with-ic" style={{ fontSize: 18, marginBottom: 16 }}><Sparkles size={18} color="#c084fc" /> Recommended Repositories for You</h2>
+          <div className="chips" style={{ marginBottom: 18 }}>
             {["All", "AI & Machine Learning", "Web Development", "DevOps", "Python", "TypeScript"].map((c) => (
-              <button key={c} type="button" onClick={() => setChip(c)} className={`chip${chip === c ? " on" : ""}`}>{c}</button>
+              <button key={c} type="button" onClick={() => setChip(c)} className={`chip${chip === c ? " on" : ""}`} style={{ padding: "5px 14px", fontSize: 13 }}>{c}</button>
             ))}
           </div>
-          {recs.map((r) => (
-            <article key={r.name} className="rec-card fy-rec">
-              <div className="fy-rec-head">
+          {recs.map((r, idx) => (
+            <article key={r.name} className={`rec-card repo-card-link${idx === 0 ? " hot" : ""}`}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 14 }}>
                 <div>
                   <div className="why">{why(r)}</div>
                   <h3><Avatar owner={r.name.split("/")[0]} size={26} />{r.name}</h3>
                   <p className="desc">{r.desc}</p>
-                  <div className="meta-row">
+                  <div className="meta-row" style={{ marginTop: 0 }}>
                     {r.tags.map((t) => <span key={t} className="tag">{t}</span>)}
                     <span className="with-ic"><Star size={13} fill="currentColor" /> {r.stars}</span>
                     <span className="with-ic"><GitFork size={13} /> {r.forks}</span>
                   </div>
                 </div>
-                <div className="fy-rec-actions">
+                <div style={{ display: "flex", gap: 9, alignItems: "flex-start" }}>
                   <StarButton repo={r.name} />
                   <button type="button" className="star-btn" onClick={() => toggleBm({ id: r.name, title: r.name })}>
                     {bookmarks.some((b) => b.id === r.name) ? "Bookmarked" : "Bookmark"}
@@ -88,12 +97,12 @@ export default function ForYou() {
             </article>
           ))}
           {recs.length === 0 && <p className="muted">No recommendations in this category yet.</p>}
-          <Link className="btn ghost fy-more" href="/trending">View More Recommendations <ArrowRight size={14} /></Link>
+          <Link className="btn ghost" style={{ width: "100%" }} href="/trending">View More Recommendations <ArrowRight size={14} /></Link>
         </section>
 
-        <div className="fy-side">
-          <aside className="card fy-card">
-            <h3 className="with-ic"><TrendingUp size={17} color="#a855f7" /> Your Learning Activity</h3>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <aside className="card">
+            <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><TrendingUp size={17} color="#a855f7" /> Your Learning Activity</h3>
             {learning.length === 0 ? (
               <p className="muted">No roadmap started yet. <Link href="/roadmaps" className="fy-link">Browse roadmaps</Link> or visit <Link href="/learning" className="fy-link">Learning</Link> to get a personalized recommendation.</p>
             ) : learning.map(({ rm, prog }) => (
@@ -101,14 +110,14 @@ export default function ForYou() {
                 <div className="grow">
                   <b>{rm.title} Roadmap</b>
                   <p>{prog.done} of {rm.steps.length} steps completed · {prog.pct}%</p>
-                  <div className="bar"><i style={{ width: `${prog.pct}%` }} /></div>
+                  <div className="bar" style={{ height: 6 }}><i style={{ width: `${prog.pct}%` }} /></div>
                 </div>
                 <Link className="star-btn" href={`/roadmaps/${rm.id}`}>{prog.done ? "Continue" : "Start"}</Link>
               </div>
             ))}
           </aside>
-          <aside className="card fy-card side-list">
-            <h3 className="with-ic"><Bookmark size={17} color="#a855f7" /> Saved Bookmarks</h3>
+          <aside className="card side-list">
+            <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><Bookmark size={17} color="#a855f7" /> Saved Bookmarks</h3>
             {bookmarks.length === 0
               ? <div className="item"><p>No bookmarks yet. Use Bookmark on a recommended repository.</p></div>
               : bookmarks.map((b) => (
@@ -120,7 +129,6 @@ export default function ForYou() {
           </aside>
         </div>
       </div>
-    </div>
     </Shell>
     </RequireAuth>
   );
