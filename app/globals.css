@@ -1176,3 +1176,21 @@ img,video{max-width:100%}
 .continue .btn{background:#7C3AED;background-image:none;box-shadow:none;color:#FFFFFF}
 .continue .btn:hover{background:#7C3AED;filter:brightness(1.08)}
 @media(max-width:760px){.continue .art{width:170px;opacity:.35}.continue-in{max-width:100%}}
+
+/* /learning CONTINUE LEARNING: true 2-column, seamless solid card, transparent mascot */
+.continue{display:flex;gap:24px;align-items:stretch;background:#1E1535;background-image:none;border:1px solid #3B2E5C;border-radius:16px;padding:28px 32px;box-shadow:none;overflow:hidden}
+.continue::before,.continue::after{content:none;background:none}
+.continue-in{flex:1;min-width:0;max-width:560px;background:transparent;border:none;box-shadow:none}
+.continue-art{width:260px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center;background:transparent;border:none;box-shadow:none}
+.continue-art img{width:100%;height:auto;object-fit:contain;display:block;background:transparent}
+.continue-status{margin:20px 0 10px;font-size:14px}
+.continue-progress{display:flex;align-items:center;gap:10px;width:100%}
+.continue-progress .bar{flex:1;background:#2C214A;background-image:none;box-shadow:none}
+.continue-progress .bar i{background:#7C3AED;background-image:none}
+.continue .stars-today{background:#7C3AED;background-image:none;box-shadow:none;color:#FFFFFF;padding:2px 10px;font-size:12px}
+.continue-desc{margin:18px 0 8px;font-size:14px;max-width:460px}
+.continue-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:16px}
+.continue-ready{font-size:13.5px;white-space:nowrap}
+.continue .btn{background:#7C3AED;background-image:none;box-shadow:none;color:#FFFFFF;border:none;border-radius:10px;padding:10px 20px;font-weight:600}
+@media(max-width:900px){.continue-art{width:200px}}
+@media(max-width:680px){.continue{flex-direction:column;padding:24px}.continue-art{width:200px;margin:0 auto}}

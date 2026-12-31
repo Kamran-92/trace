@@ -34,19 +34,23 @@ export default function Learning() {
       <p className="page-sub">Master essential developer skills with hands-on courses, interactive labs, and paths.</p>
       <div className="learn-top">
         <section className="continue">
-          <img className="art" src={IMG["astronaut"]} alt="Astronaut Octocat with a laptop" />
           <div className="continue-in">
             <div className="eyebrow">CONTINUE LEARNING</div>
             <h2>Mastering GitHub Actions &amp; CI/CD Workflows</h2>
             <span className="level">Intermediate</span>
-            <div style={{ display: "flex", justifyContent: "space-between", margin: "20px 0 10px", fontSize: 14 }}>
-              <span>Not started yet</span>
-              <span className="stars-today" style={{ padding: "2px 10px", fontSize: 12 }}>0%</span>
+            <p className="continue-status">Not started yet</p>
+            <div className="continue-progress">
+              <div className="bar"><i style={{ width: "0%" }} /></div>
+              <span className="stars-today">0%</span>
             </div>
-            <div className="bar" style={{ maxWidth: 460 }}><i style={{ width: "0%" }} /></div>
-            <p className="muted" style={{ margin: "18px 0 8px", fontSize: 14 }}>Automate testing, build pipelines, and deploy directly to cloud environments.</p>
-            <p className="muted with-ic" style={{ fontSize: 13.5, marginBottom: 20 }}><Clock size={14} /> Start when you are ready</p>
-            <Link className="btn" href="/roadmaps">Choose a roadmap <ArrowRight size={15} /></Link>
+            <p className="muted continue-desc">Automate testing, build pipelines, and deploy directly to cloud environments.</p>
+            <div className="continue-cta">
+              <span className="muted with-ic continue-ready"><Clock size={14} /> Start when you are ready</span>
+              <Link className="btn" href="/roadmaps">Choose a roadmap <ArrowRight size={15} /></Link>
+            </div>
+          </div>
+          <div className="continue-art">
+            <img src={IMG["astronaut"]} alt="Developer mascot" />
           </div>
         </section>
         <aside className="card">
