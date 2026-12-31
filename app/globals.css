@@ -1563,3 +1563,26 @@ html{scroll-behavior:smooth}
  .os-hero-img{position:relative;width:min(420px,100%);max-width:100%;height:auto;margin:12px auto 0;order:3}
  .os-page .os-issue{flex-wrap:wrap}
 }
+
+/* For You page — Home theme, dynamic data (scoped) */
+.fy-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:20px}
+.fy-page .card{background:#161227;background-image:none;border:1px solid #2C2446;border-radius:14px;box-shadow:none}
+.fy-contrib b{color:#fff;font-size:14.5px}
+.fy-contrib p{font-size:13px;line-height:1.55;margin:8px 0 0}
+.fy-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+.fy-side{display:flex;flex-direction:column;gap:20px}
+.fy-card h2{font-size:18px;margin-bottom:16px}
+.fy-card h3.with-ic{font-size:16.5px;margin-bottom:8px}
+.fy-chips{margin-bottom:18px}
+.fy-chips .chip{padding:5px 14px;font-size:13px}
+.fy-chips .chip.on{background:#7C3AED;border-color:#7C3AED;color:#fff}
+.fy-rec{background:#1B162E;border:1px solid #2C2446;border-radius:12px;box-shadow:none}
+.fy-rec-head{display:flex;justify-content:space-between;gap:14px}
+.fy-rec-actions{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
+.fy-more{width:100%}
+.fy-link{color:#C4B5FD}
+.fy-bm{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fy-bm button{background:none;border:0;color:#8B85A3;cursor:pointer;padding:6px}
+.fy-bm button:hover{color:#fff}
+@media(max-width:1023px){.fy-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){.fy-top{grid-template-columns:minmax(0,1fr)}.fy-rec-head{flex-direction:column}.fy-rec-actions{justify-content:flex-start}}
