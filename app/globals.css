@@ -1715,3 +1715,12 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 @keyframes skel-pulse{0%,100%{opacity:.5}50%{opacity:1}}
 @media(max-width:900px){.skel-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.skel{animation:none}}
+.learn-path{margin-bottom:34px}
+.learn-path-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+.learn-path-head h2{font-size:19px;color:#fff;display:flex;align-items:center;gap:10px}
+.learn-path-head h2 i{width:9px;height:9px;border-radius:50%;background:#7C3AED;box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+.learn-path-head a{color:#A78BFA;font-size:14px}
+.video-thumb{position:relative}
+.video-duration{position:absolute;right:10px;bottom:10px;background:rgba(15,11,27,.85);color:#fff;font-size:12px;padding:3px 7px;border-radius:6px}
+.video-card .course-meta-row{display:flex;align-items:center;gap:8px}
+.video-card .foot{border-top:1px solid #241E3A;padding-top:14px}
