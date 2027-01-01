@@ -1724,3 +1724,11 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .video-duration{position:absolute;right:10px;bottom:10px;background:rgba(15,11,27,.85);color:#fff;font-size:12px;padding:3px 7px;border-radius:6px}
 .video-card .course-meta-row{display:flex;align-items:center;gap:8px}
 .video-card .foot{border-top:1px solid #241E3A;padding-top:14px}
+.ob-progress{display:flex;gap:6px;margin-bottom:20px}
+.ob-progress i{flex:1;height:4px;border-radius:99px;background:#2C2446}
+.ob-progress i.on{background:#7C3AED}
+.ob-options{display:grid;gap:12px;margin:18px 0}
+.ob-option{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#161227;border:1px solid #2C2446;border-radius:14px;padding:16px 18px;color:#fff;cursor:pointer;transition:border-color 160ms ease,transform 160ms ease}
+.ob-option:hover{border-color:#4A3A75;transform:translateY(-2px)}
+.ob-option span{color:#9CA3B8;font-size:14px}
+.ob-option svg{color:#A78BFA}
