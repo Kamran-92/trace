@@ -30,7 +30,7 @@ const STAGES = [
 
 export default async function Home() {
   let live = null;
-  try { live = await fetchCuratedRepos(["ollama/ollama", "vercel/next.js", "langgenius/dify", "shadcn-ui/ui", "supabase/supabase"]); } catch { live = null; }
+  try { live = await fetchCuratedRepos(["ollama/ollama", "langgenius/dify", "n8n-io/n8n", "open-webui/open-webui", "langchain-ai/langchain"]); } catch { live = null; }
   const trending = live?.length
     ? live.map((r) => ({ name: r.fullName, owner: r.owner, avatar: r.avatar, desc: (r.description || "").replace(/\s*\[NOTE:[^\]]*\]/g, ""), stars: r.starsLabel, forks: r.forksLabel, href: r.url || `https://github.com/${r.fullName}` }))
     : TRENDING.map((r) => ({ ...r, owner: r.name.split("/")[0] }));
