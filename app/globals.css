@@ -1711,7 +1711,7 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .skel-grow{flex:1;min-width:0}
 .skel-list{display:grid;gap:14px;margin-top:22px}
 .skel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.skel-page{padding:8px 0}
+.skel-page{padding:28px 24px;max-width:1240px;margin:0 auto}
 @keyframes skel-pulse{0%,100%{opacity:.5}50%{opacity:1}}
 @media(max-width:900px){.skel-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.skel{animation:none}}
