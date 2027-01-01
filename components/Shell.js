@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { IMG } from "@/lib/images";
+import Onboarding from "@/components/Onboarding";
 import Avatar from "@/components/Avatar";
 import { SidebarAuth } from "@/components/Widgets";
 import TopNavActions from "@/components/TopNavActions";
@@ -149,6 +150,7 @@ export function Sidebar({ active }) {
 export function Shell({ active, children }) {
   return (
     <>
+      <Onboarding />
       <TopNav />
       <div className="shell">
         <Sidebar active={active} />

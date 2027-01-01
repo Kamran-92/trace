@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { RequireAuth } from "@/components/Auth";
 import { Shell } from "@/components/Shell";
-import Onboarding from "@/components/Onboarding";
 import { IMG } from "@/lib/images";
 import { LEARNING_VIDEOS } from "@/lib/learningVideos";
 import { Clock, Flame, Award, Zap, Trophy, Search, Star, ArrowRight, Sparkles, GitBranch, ShieldCheck, Rocket, HeartHandshake, Blocks } from "lucide-react";
@@ -24,7 +23,6 @@ export default function Learning() {
   return (
     <RequireAuth>
     <Shell active="Learning">
-      <Onboarding />
       <h1 className="page-title" style={{ fontSize: 29 }}>Learning Hub</h1>
       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 14, marginBottom: 20 }}>
         <div className="chips">

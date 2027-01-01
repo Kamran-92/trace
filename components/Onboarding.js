@@ -17,7 +17,7 @@ const AI_GOALS = [
   ["Explore AI Automation", "Prompt Engineering & Workflows"],
 ];
 
-// Rendered only on /learning: never triggered by sign-in or global shell.
+// Rendered once in Shell: shows immediately after first sign-in until completed or skipped.
 export default function Onboarding() {
   const { user, loading } = useAuth();
   const [state, setState] = useState({ uid: null, show: false });
@@ -88,7 +88,7 @@ export default function Onboarding() {
         </>)}
         <div className="ob-actions">
           {step > 0 && step < 3 && <button type="button" className="btn ghost" onClick={() => setStep(step - 1)}>Back</button>}
-          <Link href="/roadmaps" className="btn ghost">Skip for now</Link>
+          <button type="button" className="btn ghost" onClick={cancel}>Skip for now</button>
         </div>
       </div>
     </div>
