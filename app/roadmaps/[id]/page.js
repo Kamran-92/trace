@@ -15,6 +15,7 @@ export default function RoadmapDetail({ params }) {
   const { user } = useAuth();
   const [state, setState] = useState({ uid: null, doneIds: [], selected: false });
   const [sel, setSel] = useState(null);
+  const [stageIdx, setStageIdx] = useState(0);
   const refresh = () => setState({
     uid: user?.uid || null,
     doneIds: user && roadmap ? readProgress(user.uid).roadmapSteps[roadmap.id] || [] : [],
@@ -44,27 +45,38 @@ export default function RoadmapDetail({ params }) {
           {user && state.selected && <p className="rd-selected">This is your selected roadmap.</p>}
         </aside>
       </div>
-      <div className="nm-map" style={{ "--nm-cols": roadmap.phases.length }}>
+      <div className="st-rail">
         {phases.map((phase, i) => (
-          <section key={phase.title} className="nm-col">
-            <div className="nm-stage"><span>{String(i + 1).padStart(2, "0")}</span><h2>{phase.title}</h2><p>{phase.steps.length} steps</p></div>
-            <div className="nm-nodes">
-              {phase.steps.map((step) => {
-                const isDone = doneIds.includes(step.id);
-                const isSel = selected && selected.step.id === step.id;
-                const v = videoForTopic(step.title);
-                return (
-                  <button key={step.id} type="button" className={`nm-node${isSel ? " sel" : ""}`} onClick={() => setSel({ phase, phaseIdx: i, step })}>
-                    <span className={`nm-ic${isDone ? " done" : isSel ? " sel" : ""}`}>{isDone ? <Check size={13} strokeWidth={3} /> : <Play size={11} />}</span>
-                    <span className="nm-title">{step.title}</span>
-                    <span className="nm-dur">{v.duration}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+          <span key={phase.title} className="st-rail-item">
+            <button type="button" className={`st-pill${i === stageIdx ? " active" : ""}`} onClick={() => { setStageIdx(i); setSel({ phase, phaseIdx: i, step: phase.steps[0] }); }}>
+              <span>{String(i + 1).padStart(2, "0")}</span>{phase.title}
+            </button>
+            {i < phases.length - 1 && <span className="st-arrow">→</span>}
+          </span>
         ))}
       </div>
+      {phases[stageIdx] && (
+        <>
+          <h2 className="st-heading">Stage {String(stageIdx + 1).padStart(2, "0")} · {phases[stageIdx].title}</h2>
+          <p className="st-sub">{phases[stageIdx].steps.length} topics</p>
+          <div className="st-grid">
+            {phases[stageIdx].steps.map((step) => {
+              const isDone = doneIds.includes(step.id);
+              const isSel = selected && selected.step.id === step.id;
+              const v = videoForTopic(step.title);
+              return (
+                <button key={step.id} type="button" className={`st-card${isSel ? " sel" : ""}`} onClick={() => setSel({ phase: phases[stageIdx], phaseIdx: stageIdx, step })}>
+                  <span className="st-card-top">
+                    <span className={`nm-ic${isDone ? " done" : isSel ? " sel" : ""}`}>{isDone ? <Check size={13} strokeWidth={3} /> : <Play size={11} />}</span>
+                    <b>{step.title}</b><span className="nm-dur">{v.duration}</span>
+                  </span>
+                  <span className="st-desc">{step.desc}</span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
       {selected && video && (
         <div className="nm-bar">
           <p><span>{String(selected.phaseIdx + 1).padStart(2, "0")}</span> <b>{selected.phase.title}</b> · <b>{selected.step.title}</b> · {video.duration} · {video.videoChannel}</p>

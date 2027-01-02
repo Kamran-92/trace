@@ -1789,3 +1789,16 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .content:has(>.home-page){padding:20px 0 60px;max-width:none;margin:0}
 .home-page{width:100%;max-width:none;margin:0;padding:0 16px}
 .home-page .hero-img{object-fit:contain;object-position:bottom right}
+.st-rail{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#161227;border:1px solid #2C2446;border-radius:14px;padding:14px 18px;margin-bottom:28px}
+.st-rail-item{display:inline-flex;align-items:center;gap:14px}
+.st-pill{display:inline-flex;align-items:center;gap:10px;background:none;border:none;color:#C9C3DE;font-size:15px;font-weight:600;cursor:pointer;padding:8px 14px;border-radius:10px}
+.st-pill span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#241E3A;color:#A78BFA;font-size:13px}
+.st-pill.active{background:#7C3AED;color:#fff}.st-pill.active span{background:rgba(255,255,255,.22);color:#fff}
+.st-arrow{color:#6E6790}
+.st-heading{color:#fff;font-size:22px;margin:0 0 6px}.st-sub{color:#9CA3B8;margin:0 0 18px}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.st-card{text-align:left;background:#161227;border:1px solid #2C2446;border-radius:14px;padding:20px 22px;cursor:pointer;color:#fff}
+.st-card.sel{border-color:#7C3AED;background:#1B1530}
+.st-card-top{display:flex;align-items:center;gap:12px}.st-card-top b{flex:1;font-size:17px}
+.st-desc{display:block;color:#9CA3B8;font-size:14px;margin-top:10px;line-height:1.5}
+@media(max-width:767px){.st-grid{grid-template-columns:1fr}}
