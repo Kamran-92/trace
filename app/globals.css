@@ -1834,3 +1834,7 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .categories-hero{padding-top:28px}
 .categories-hero h1{margin-bottom:20px}
 .categories-hero-img{object-fit:contain;object-position:bottom right}
+.categories-hero{min-height:290px;padding:28px 32px;margin:0 0 20px;display:flex;align-items:center}
+.categories-hero-in{width:100%}
+.categories-search{margin-bottom:16px}
+@media(max-width:700px){.categories-hero{min-height:0;padding:24px 18px;display:block}}
