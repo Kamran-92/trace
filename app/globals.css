@@ -1779,3 +1779,5 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .nm-stage h2{font-size:14px;line-height:1.25}
 .nm-title{display:block;-webkit-line-clamp:none;overflow:visible}
 @media(min-width:1025px){.nm-map{grid-template-columns:repeat(var(--nm-cols,4),minmax(0,1fr))}}
+.home-page{padding:20px 24px}
+.home-page .hero-home,.home-page .home-console{margin-left:0;margin-right:0;width:100%}
