@@ -1782,3 +1782,7 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .home-page{padding:20px 24px}
 .home-page .hero-home,.home-page .home-console{margin-left:0;margin-right:0;width:100%}
 .home-page{padding:20px 16px}
+.nm-map{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(245px,260px);gap:24px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#3B2F63 transparent}
+.nm-map::-webkit-scrollbar{height:6px}.nm-map::-webkit-scrollbar-thumb{background:#3B2F63;border-radius:3px}
+.nm-stage{min-height:58px;height:58px;padding:10px 14px}
+@media(max-width:767px){.nm-map{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow-x:visible}}
