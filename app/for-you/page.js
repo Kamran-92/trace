@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth, RequireAuth } from "@/components/Auth";
 import { readSaved, toggleSaved } from "@/lib/saved";
 import { readOnboarding } from "@/lib/onboarding";
+import { interestChip } from "@/lib/personalize";
 import { roadmapById } from "@/lib/roadmaps";
 import { roadmapProgress } from "@/lib/progress";
 import { Shell } from "@/components/Shell";
@@ -27,9 +28,12 @@ export default function ForYou() {
   const [chip, setChip] = useState("All");
   const [showAll, setShowAll] = useState(false);
   const [data, setData] = useState({ uid: null, bookmarks: [], ob: null });
+  const [touched, setTouched] = useState(false);
   useEffect(() => {
-    setData({ uid: user?.uid || null, bookmarks: user ? readSaved(user.uid, "bookmarks") : [], ob: user ? readOnboarding(user.uid) : null });
-  }, [user]);
+    const ob = user ? readOnboarding(user.uid) : null;
+    setData({ uid: user?.uid || null, bookmarks: user ? readSaved(user.uid, "bookmarks") : [], ob });
+    if (!touched) setChip(interestChip(ob));
+  }, [user]); // eslint-disable-line react-hooks/exhaustive-deps
   const ready = user && data.uid === user.uid;
   const bookmarks = ready ? data.bookmarks : [];
   const ob = ready ? data.ob : null;
@@ -58,7 +62,7 @@ export default function ForYou() {
       <h2 className="with-ic fy-rec-title"><Sparkles size={18} color="#c084fc" /> Recommended Repositories for You</h2>
       <div className="chips" style={{ marginBottom: 18 }}>
         {["All", "AI & Machine Learning", "Web Development", "DevOps", "Python", "TypeScript"].map((c) => (
-          <button key={c} type="button" onClick={() => setChip(c)} className={`chip${chip === c ? " on" : ""}`} style={{ padding: "5px 14px", fontSize: 13 }}>{c}</button>
+          <button key={c} type="button" onClick={() => { setTouched(true); setChip(c); setShowAll(false); }} className={`chip${chip === c ? " on" : ""}`} style={{ padding: "5px 14px", fontSize: 13 }}>{c}</button>
         ))}
       </div>
       <div className="fy-grid">

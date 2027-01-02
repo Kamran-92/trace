@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { RequireAuth } from "@/components/Auth";
+import { RequireAuth, useAuth } from "@/components/Auth";
+import { readOnboarding } from "@/lib/onboarding";
+import { interestTopic } from "@/lib/personalize";
 import { Shell } from "@/components/Shell";
 import { IMG } from "@/lib/images";
 import { LEARNING_VIDEOS } from "@/lib/learningVideos";
@@ -9,14 +11,17 @@ import { Clock, Flame, Award, Zap, Trophy, Search, Star, ArrowRight, Sparkles, G
 
 
 export default function Learning() {
+  const { user } = useAuth();
   const [filter, setFilter] = useState("All");
+  const [touched, setTouched] = useState(false);
+  useEffect(() => { if (user && !touched) setFilter(interestTopic(readOnboarding(user.uid))); }, [user]); // eslint-disable-line react-hooks/exhaustive-deps
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("Popular");
   const [playing, setPlaying] = useState(null);
   const [watched, setWatched] = useState([]);
   useEffect(() => { const h = (e) => { if (e.key === "Escape") setPlaying(null); }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, []);
   const courses = useMemo(() => {
-    let list = LEARNING_VIDEOS.filter((v) => (filter === "All" || v.topic === filter) && `${v.title} ${v.channel}`.toLowerCase().includes(query.toLowerCase()));
+    let list = LEARNING_VIDEOS.filter((v) => (query.trim() || filter === "All" || v.topic === filter) && `${v.title} ${v.channel}`.toLowerCase().includes(query.toLowerCase()));
     if (sort === "Newest") list = [...list].reverse();
     return list;
   }, [filter, query, sort]);
@@ -27,7 +32,7 @@ export default function Learning() {
       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 14, marginBottom: 20 }}>
         <div className="chips">
           {["All", "AI & LLMs", "Agents & RAG", "Git & CI/CD", "Web Dev", "DevOps", "Data"].map((c) => (
-            <button key={c} type="button" onClick={() => setFilter(c)} className={`chip${filter === c ? " on" : ""}`}>{c}</button>
+            <button key={c} type="button" onClick={() => { setTouched(true); setFilter(c); }} className={`chip${filter === c ? " on" : ""}`}>{c}</button>
           ))}
         </div>
         <div style={{ display: "flex", gap: 12 }}>
