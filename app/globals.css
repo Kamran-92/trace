@@ -1759,3 +1759,9 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .nm-bar p{color:#9CA3B8}.nm-bar b{color:#fff}
 .nm-actions{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:1023px){.nm-map{grid-template-columns:1fr}}
+.home-page .hero-home{min-height:300px;max-height:330px;display:flex;align-items:center;border:1px solid #2C2446;border-bottom:none;border-radius:16px 16px 0 0;overflow:hidden}
+.home-page .home-dual .pathway-card{min-height:76px;padding:16px 24px;display:flex;align-items:center}
+.home-page .home-dual .pathway-body{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.home-page .home-dual .pathway-foot{display:flex;align-items:center;margin:0;padding:0;border:none}
+.home-page .home-dual .pathway-pill{display:none}
+.home-page .home-dual .pathway-copy h2{margin:0}
