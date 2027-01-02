@@ -1840,3 +1840,7 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 @media(max-width:700px){.categories-hero{min-height:0;padding:24px 18px;display:block}}
 .content:has(>.home-page),.content:has(>.categories-page){padding-top:14px}
 .home-page .hero-home,.categories-hero{padding-top:24px;padding-bottom:24px}
+@media(min-width:701px){.categories-hero{height:290px;min-height:290px}}
+.categories-hero h1{margin-top:0;margin-bottom:14px}
+.categories-search{margin-bottom:12px}
+.categories-hero-img{height:100%;object-fit:contain;object-position:bottom right}
