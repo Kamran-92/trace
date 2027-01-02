@@ -1802,3 +1802,6 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .st-card-top{display:flex;align-items:center;gap:12px}.st-card-top b{flex:1;font-size:17px}
 .st-desc{display:block;color:#9CA3B8;font-size:14px;margin-top:10px;line-height:1.5}
 @media(max-width:767px){.st-grid{grid-template-columns:1fr}}
+.skel-inline{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.skel-spread{justify-content:space-between;align-items:flex-start}
+.skel-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:290px;margin-bottom:20px}

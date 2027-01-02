@@ -1,5 +1,5 @@
-import PageSkeleton from "@/components/Skeleton";
+import { RouteSkeleton } from "@/components/Skeleton";
 
 export default function Loading() {
-  return <PageSkeleton cards={6} />;
+  return <RouteSkeleton kind="for-you" />;
 }
