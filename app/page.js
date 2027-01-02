@@ -45,50 +45,12 @@ export default async function Home() {
             <Link href="/roadmaps" className="hero-cta-primary">Start a Roadmap <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link href="/trending" className="hero-cta-ghost">Browse Trending</Link>
           </div>
+          <div className="hero-chips">
+            <Link href="/learning" className="hero-chip chip-cyan"><GraduationCap size={16} aria-hidden="true" /> CS Foundations &amp; Roadmaps <ArrowRight size={14} aria-hidden="true" /></Link>
+            <Link href="/ai-skills" className="hero-chip chip-purple"><Brain size={16} aria-hidden="true" /> AI Skills &amp; Creators <ArrowRight size={14} aria-hidden="true" /></Link>
+          </div>
         </div>
       </section>
-      <div className="pathway-grid home-dual">
-        <article className="pathway-card pathway-student">
-          <div className="pathway-body">
-            <div className="pathway-icon">
-              <GraduationCap size={46} strokeWidth={1.7} aria-hidden="true" />
-              <CodeXml size={20} strokeWidth={2.2} className="pathway-icon-sub" aria-hidden="true" />
-            </div>
-            <div className="pathway-copy"><h2>CS FOUNDATIONS &amp; ROADMAPS</h2>
-          <p className="pathway-desc">
-            CS foundations, career roadmaps, and student perks.
-          </p></div></div>
-          <div className="pathway-foot">
-            <span className="pathway-pill">
-              Foundation to Pro &bull; Roadmaps &bull; Student Perks
-            </span>
-            <Link href="/learning" className="pathway-btn">
-              Explore <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
-        </article>
-
-        <article className="pathway-card pathway-ai">
-          <div className="pathway-body">
-            <div className="pathway-icon">
-              <Brain size={40} strokeWidth={1.7} aria-hidden="true" />
-              <Video size={20} strokeWidth={2.1} className="pathway-icon-sub" aria-hidden="true" />
-            </div>
-            <div className="pathway-copy"><h2>AI SKILLS &amp; CREATORS</h2>
-          <p className="pathway-desc">
-            AI video, clean UI/UX, prompt craft, and curated GenAI repos.
-          </p></div></div>
-          <div className="pathway-foot">
-            <span className="pathway-pill">
-              Video Gen &bull; Clean AI UI/UX &bull; Model Repos
-            </span>
-            <Link href="/ai-skills" className="pathway-btn">
-              Explore <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
-        </article>
-      </div>
-
       <div className="home-console">
         <HomeTabs
           trendingRows={<>{trending.map((r, i) => (
