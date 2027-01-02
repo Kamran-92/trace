@@ -32,7 +32,6 @@ export default async function Trending({ searchParams }) {
     <Shell active="Trending">
       <h1 className="page-title with-ic"><Flame size={32} color="#f97316" fill="#f97316" /> <span className="grad">Trending Now</span></h1>
       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 14 }}>
-        <div className="tabs"><span className="on">Repositories</span><Link href="/for-you">Developers</Link></div>
         <form className="selects" method="get">
           <select name="language" defaultValue={language || ""} aria-label="Language">
             <option value="">Language: Any Language</option>
