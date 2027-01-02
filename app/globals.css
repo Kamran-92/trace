@@ -1827,3 +1827,7 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .st-pill:hover{background:#241E3A}
 .st-pill.active:hover{background:#7C3AED}
 @media(min-width:768px){.fy-card .desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.content:has(>.categories-page){padding:20px 0 60px;max-width:none;margin:0}
+.categories-page{width:100%;max-width:none;margin:0;padding:0 16px}
+.categories-hero{background:#161227;border:1px solid #2C2446;border-radius:16px;overflow:hidden;margin:0 0 20px;padding:30px 32px}
+@media(max-width:700px){.categories-hero{margin:0 0 20px;padding:24px 18px}}
