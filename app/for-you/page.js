@@ -15,7 +15,7 @@ const RECS = [
   { name: "vllm-project/vllm", desc: "High-throughput, memory-efficient inference and serving engine for LLMs.", tags: ["Python", "AI", "Inference"], stars: "100k", forks: "27.2k" },
   { name: "browser-use/browser-use", desc: "Stealth browser infrastructure for AI agents.", tags: ["Python", "AI", "Agents"], stars: "124.9k", forks: "14.1k" },
   { name: "crewAIInc/crewAI", desc: "Framework for orchestrating role-playing, autonomous AI agents.", tags: ["Python", "AI", "Agents"], stars: "62.5k", forks: "9.7k" },
-  { name: "modelcontextprotocol/servers", desc: "Model Context Protocol reference servers for connecting AI to tools and data.", tags: ["TypeScript", "AI", "MCP"], stars: "93.4k", forks: "12.1k" },
+  { name: "modelcontextprotocol/servers", desc: "MCP reference servers for connecting AI to tools and data.", tags: ["TypeScript", "AI", "MCP"], stars: "93.4k", forks: "12.1k" },
   { name: "pydantic/pydantic-ai", desc: "How Python does AI: agents, embeddings and every model, type-safe.", tags: ["Python", "AI", "Agents"], stars: "22k", forks: "3.7k" },
   { name: "vercel/ai", desc: "The AI Toolkit for TypeScript, from the creators of Next.js.", tags: ["TypeScript", "React", "AI SDK"], stars: "28.8k", forks: "6.2k" },
   { name: "supabase/supabase", desc: "The Postgres development platform with a dedicated database to build on.", tags: ["PostgreSQL", "TypeScript", "Web Development"], stars: "116.8k", forks: "14.9k" },
@@ -46,7 +46,6 @@ export default function ForYou() {
       <section className="fy-banner">
         <div>
           <WelcomeGreeting />
-          <p className="muted">Personalized repos, starter roadmaps, and bookmarks based on your interests.</p>
           <div className="fy-stats">
             <span>{active ? `${active.title} Roadmap · ${prog.done} / ${active.steps.length} steps` : "No roadmap selected yet"}</span>
             <span>{bookmarks.length} Bookmarks</span>
