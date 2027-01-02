@@ -67,12 +67,7 @@ export default function ForYou() {
         {active && <Link className="btn fy-continue" href={`/roadmaps/${active.id}`}>Continue {active.title} <ArrowRight size={15} /></Link>}
       </section>
 
-      <h2 className="with-ic fy-rec-title"><Sparkles size={18} color="#c084fc" /> Recommended Repositories for You</h2>
-      <div className="chips" style={{ marginBottom: 18 }}>
-        {["All", "AI & Machine Learning", "Web Development", "DevOps", "Python", "TypeScript"].map((c) => (
-          <button key={c} type="button" onClick={() => { setTouched(true); setChip(c); setShowAll(false); }} className={`chip${chip === c ? " on" : ""}`} style={{ padding: "5px 14px", fontSize: 13 }}>{c}</button>
-        ))}
-      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><h2 className="with-ic fy-rec-title"><Sparkles size={18} color="#c084fc" /> Recommended Repositories for You</h2><Link href="/categories" className="muted" style={{ fontSize: 13 }}>Explore all →</Link></div>
       <div className="fy-grid">
         {recs.map((r) => (
           <article key={r.name} className="fy-card">

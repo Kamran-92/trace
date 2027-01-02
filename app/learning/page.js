@@ -29,12 +29,7 @@ export default function Learning() {
     <RequireAuth>
     <Shell active="Learning">
       <h1 className="page-title" style={{ fontSize: 29 }}>Learning Hub</h1>
-      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 14, marginBottom: 20 }}>
-        <div className="chips">
-          {["All", "AI & LLMs", "Agents & RAG", "Git & CI/CD", "Web Dev", "DevOps", "Data"].map((c) => (
-            <button key={c} type="button" onClick={() => { setTouched(true); setFilter(c); }} className={`chip${filter === c ? " on" : ""}`}>{c}</button>
-          ))}
-        </div>
+      <div style={{ display: "flex", justifyContent: "flex-end", flexWrap: "wrap", gap: 14, marginBottom: 20 }}>
         <div style={{ display: "flex", gap: 12 }}>
           <label className="top-search" style={{ marginLeft: 0, width: 210 }}>
             <Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search videos, topics, or creators..." aria-label="Search videos" />
