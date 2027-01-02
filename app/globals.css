@@ -1739,3 +1739,23 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .home-page .home-dual .pathway-card:first-child{border-right:1px solid #2C2446}
 .home-page .home-dual .pathway-desc{display:none}
 @media(max-width:900px){.home-page .home-dual .pathway-card:first-child{border-right:none;border-bottom:1px solid #2C2446}}
+.nm-head{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-bottom:28px}
+.nm-progress{background:#161227;border:1px solid #2C2446;border-radius:14px;padding:18px 20px;min-width:300px;flex:0 1 420px}
+.nm-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.nm-stage{display:flex;gap:12px;align-items:center;background:#161227;border:1px solid #2C2446;border-radius:12px;padding:12px 14px;margin-bottom:18px;position:relative}
+.nm-stage>span{width:34px;height:34px;border-radius:50%;background:#2A2148;color:#C4B5FD;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.nm-stage h2{font-size:16px;color:#fff}
+.nm-stage p{color:#8B85A3;font-size:13px}
+.nm-nodes{display:grid;gap:14px;border-left:1px solid #2C2446;margin-left:17px;padding-left:18px}
+.nm-node{display:flex;align-items:center;gap:10px;text-align:left;background:#161227;border:1px solid #2C2446;border-radius:12px;padding:14px;color:#fff;cursor:pointer;transition:border-color 160ms ease}
+.nm-node:hover{border-color:#4A3A75}
+.nm-node.sel{border-color:#7C3AED;background:#1B1530}
+.nm-ic{width:22px;height:22px;border-radius:50%;border:1px solid #4A3A75;color:#9CA3B8;display:grid;place-items:center;flex:none}
+.nm-ic.done{background:#22C55E;border-color:#22C55E;color:#fff}
+.nm-ic.sel{background:#7C3AED;border-color:#7C3AED;color:#fff}
+.nm-title{flex:1;font-size:14px;line-height:1.35}
+.nm-dur{color:#8B85A3;border:1px solid #2C2446;border-radius:7px;padding:2px 7px;font-size:12px;flex:none}
+.nm-bar{position:sticky;bottom:16px;margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:#161227;border:1px solid #2C2446;border-radius:14px;padding:16px 20px}
+.nm-bar p{color:#9CA3B8}.nm-bar b{color:#fff}
+.nm-actions{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:1023px){.nm-map{grid-template-columns:1fr}}
