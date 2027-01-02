@@ -1826,3 +1826,4 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .rm-card:hover,.starter-card:hover,.st-card:hover{border-color:#4A3A75}
 .st-pill:hover{background:#241E3A}
 .st-pill.active:hover{background:#7C3AED}
+@media(min-width:768px){.fy-card .desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}

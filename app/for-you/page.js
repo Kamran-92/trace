@@ -12,10 +12,10 @@ import WelcomeGreeting from "@/components/WelcomeGreeting";
 import { Sparkles, Star, GitFork, Bookmark, ArrowRight, X, Compass } from "lucide-react";
 
 const RECS = [
-  { name: "vllm-project/vllm", desc: "High-throughput, memory-efficient inference and serving engine for LLMs.", tags: ["Python", "AI", "Inference"], stars: "100k", forks: "27.2k" },
+  { name: "vllm-project/vllm", desc: "Fast, memory-efficient inference engine for LLMs.", tags: ["Python", "AI", "Inference"], stars: "100k", forks: "27.2k" },
   { name: "browser-use/browser-use", desc: "Stealth browser infrastructure for AI agents.", tags: ["Python", "AI", "Agents"], stars: "124.9k", forks: "14.1k" },
-  { name: "crewAIInc/crewAI", desc: "Framework for orchestrating role-playing, autonomous AI agents.", tags: ["Python", "AI", "Agents"], stars: "62.5k", forks: "9.7k" },
-  { name: "modelcontextprotocol/servers", desc: "MCP reference servers for connecting AI to tools and data.", tags: ["TypeScript", "AI", "MCP"], stars: "93.4k", forks: "12.1k" },
+  { name: "crewAIInc/crewAI", desc: "Framework for orchestrating autonomous AI agents.", tags: ["Python", "AI", "Agents"], stars: "62.5k", forks: "9.7k" },
+  { name: "modelcontextprotocol/servers", desc: "MCP servers connecting AI to tools and data.", tags: ["TypeScript", "AI", "MCP"], stars: "93.4k", forks: "12.1k" },
   { name: "pydantic/pydantic-ai", desc: "How Python does AI: agents, embeddings and every model, type-safe.", tags: ["Python", "AI", "Agents"], stars: "22k", forks: "3.7k" },
   { name: "vercel/ai", desc: "The AI Toolkit for TypeScript, from the creators of Next.js.", tags: ["TypeScript", "React", "AI SDK"], stars: "28.8k", forks: "6.2k" },
   { name: "supabase/supabase", desc: "The Postgres development platform with a dedicated database to build on.", tags: ["PostgreSQL", "TypeScript", "Web Development"], stars: "116.8k", forks: "14.9k" },
@@ -67,17 +67,16 @@ export default function ForYou() {
             <div className="fy-card-head">
               <h3><Avatar owner={r.name.split("/")[0]} size={26} />{r.name}</h3>
               <span className="fy-card-actions">
-                <button type="button" className="star-btn" onClick={() => toggleBm({ id: r.name, title: r.name })}>
-                  <Bookmark size={13} /> {bookmarks.some((b) => b.id === r.name) ? "Bookmarked" : "Bookmark"}
+                <button type="button" className="star-btn" aria-label="Bookmark repository" title="Bookmark" onClick={() => toggleBm({ id: r.name, title: r.name })}>
+                  <Bookmark size={15} fill={bookmarks.some((b) => b.id === r.name) ? "currentColor" : "none"} />
                 </button>
                 <a className="star-btn forYouView" href={`https://github.com/${r.name}`} target="_blank" rel="noopener noreferrer">View</a>
               </span>
             </div>
             <p className="desc">{r.desc}</p>
             <div className="meta-row" style={{ marginTop: 0 }}>
-              {r.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-              <span className="with-ic"><Star size={13} fill="currentColor" /> {r.stars}</span>
-              <span className="with-ic"><GitFork size={13} /> {r.forks} forks</span>
+              {[r.tags[0], r.tags[r.tags.length - 1]].filter((t, i, a) => a.indexOf(t) === i).map((t) => <span key={t} className="tag">{t}</span>)}
+              <span className="with-ic" style={{ marginLeft: "auto" }}><Star size={13} fill="currentColor" /> {r.stars}</span>
             </div>
           </article>
         ))}
