@@ -1775,3 +1775,7 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .hero-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #2C2446;border-radius:10px;background:#1B162E;color:#E7E3F5;font-size:13px;font-weight:600;text-decoration:none}
 .hero-chip:hover{border-color:#7C3AED}
 .chip-cyan svg:first-child{color:#22D3EE}.chip-purple svg:first-child{color:#A78BFA}
+.nm-stage{height:60px;min-height:60px;padding:10px 12px;gap:8px}
+.nm-stage h2{font-size:14px;line-height:1.25}
+.nm-title{display:block;-webkit-line-clamp:none;overflow:visible}
+@media(min-width:1025px){.nm-map{grid-template-columns:repeat(var(--nm-cols,4),minmax(0,1fr))}}

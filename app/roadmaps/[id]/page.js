@@ -44,7 +44,7 @@ export default function RoadmapDetail({ params }) {
           {user && state.selected && <p className="rd-selected">This is your selected roadmap.</p>}
         </aside>
       </div>
-      <div className="nm-map">
+      <div className="nm-map" style={{ "--nm-cols": roadmap.phases.length }}>
         {phases.map((phase, i) => (
           <section key={phase.title} className="nm-col">
             <div className="nm-stage"><span>{String(i + 1).padStart(2, "0")}</span><h2>{phase.title}</h2><p>{phase.steps.length} steps</p></div>
