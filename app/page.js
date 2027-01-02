@@ -40,7 +40,7 @@ export default async function Home() {
       <section className="hero hero-home">
         <img className="hero-img" src={IMG["hero-cutout"]} alt="Chibi cat with a laptop on a rocky peak under a huge full moon" />
         <div className="hero-in">
-          <h1>Explore. <span className="hero-accent">Master.</span> Build.</h1>
+          <h1>Learn. Build. Ship.</h1>
           <div className="hero-ctas">
             <Link href="/roadmaps" className="hero-cta-primary">Start a Roadmap <ArrowRight size={15} aria-hidden="true" /></Link>
             <Link href="/trending" className="hero-cta-ghost">Browse Trending</Link>
@@ -54,7 +54,7 @@ export default async function Home() {
               <GraduationCap size={46} strokeWidth={1.7} aria-hidden="true" />
               <CodeXml size={20} strokeWidth={2.2} className="pathway-icon-sub" aria-hidden="true" />
             </div>
-            <div className="pathway-copy"><h2>FOR STUDENTS &amp; LEARNERS</h2>
+            <div className="pathway-copy"><h2>CS FOUNDATIONS &amp; ROADMAPS</h2>
           <p className="pathway-desc">
             CS foundations, career roadmaps, and student perks.
           </p></div></div>
@@ -63,7 +63,7 @@ export default async function Home() {
               Foundation to Pro &bull; Roadmaps &bull; Student Perks
             </span>
             <Link href="/learning" className="pathway-btn">
-              Explore Student Hub <ArrowRight size={14} aria-hidden="true" />
+              Explore <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
         </article>
@@ -74,7 +74,7 @@ export default async function Home() {
               <Brain size={40} strokeWidth={1.7} aria-hidden="true" />
               <Video size={20} strokeWidth={2.1} className="pathway-icon-sub" aria-hidden="true" />
             </div>
-            <div className="pathway-copy"><h2>FOR AI SKILLS &amp; CREATORS</h2>
+            <div className="pathway-copy"><h2>AI SKILLS &amp; CREATORS</h2>
           <p className="pathway-desc">
             AI video, clean UI/UX, prompt craft, and curated GenAI repos.
           </p></div></div>
@@ -83,7 +83,7 @@ export default async function Home() {
               Video Gen &bull; Clean AI UI/UX &bull; Model Repos
             </span>
             <Link href="/ai-skills" className="pathway-btn">
-              Explore AI Skills Hub <ArrowRight size={14} aria-hidden="true" />
+              Explore <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
         </article>

@@ -1732,3 +1732,10 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .ob-option:hover{border-color:#4A3A75;transform:translateY(-2px)}
 .ob-option span{color:#9CA3B8;font-size:14px}
 .ob-option svg{color:#A78BFA}
+.home-page{width:100%;max-width:none}
+.home-page .hero-home{margin-bottom:0;border-bottom:none;border-radius:16px 16px 0 0;min-height:380px}
+.home-page .home-dual{gap:0;margin-top:0;border:1px solid #2C2446;border-top:1px solid #2C2446;border-radius:0 0 16px 16px;overflow:hidden;margin-bottom:22px}
+.home-page .home-dual .pathway-card{border:none;border-radius:0;box-shadow:none}
+.home-page .home-dual .pathway-card:first-child{border-right:1px solid #2C2446}
+.home-page .home-dual .pathway-desc{display:none}
+@media(max-width:900px){.home-page .home-dual .pathway-card:first-child{border-right:none;border-bottom:1px solid #2C2446}}
