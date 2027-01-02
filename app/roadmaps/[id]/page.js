@@ -9,6 +9,23 @@ import { readOnboarding, saveOnboarding } from "@/lib/onboarding";
 import { videoForTopic } from "@/lib/topicVideos";
 import { Check, ArrowLeft, Play } from "lucide-react";
 
+const HEADLINES = {
+  "ai-engineer": "AI Engineer: Python, ML & LLMs", frontend: "Frontend: HTML, CSS, JS & React",
+  backend: "Backend: APIs, Databases & Auth", "full-stack": "Full Stack: Frontend to Deployment",
+  devops: "DevOps: CI/CD, Cloud & Kubernetes", "data-analyst": "Data Analyst: SQL, Python & Dashboards",
+  android: "Android: Kotlin & Jetpack Compose", ios: "iOS: Swift & SwiftUI",
+  cybersecurity: "Cybersecurity: Networks, Web & Defense", python: "Python: Core to Real Projects",
+  react: "React: Components, Hooks & Next.js", typescript: "TypeScript: Types for Real Apps",
+  "prompt-engineering": "Prompt Engineering: LLMs & Workflows", "system-design": "System Design: Scale & Architecture",
+  "docker-k8s": "Docker & Kubernetes: Containers in Production", sql: "SQL: Queries, Joins & Design",
+  "git-github": "Git & GitHub: Branches, PRs & CI", "llms-rag": "LLMs & RAG: Embeddings to Agents",
+};
+const TOPIC_TITLES = {
+  "Python programming": "Python: functions, classes & libraries",
+  "Git & version control": "Git: branches, commits & PRs",
+  "Linear algebra & calculus essentials": "Linear algebra & calculus for ML",
+  "Probability & statistics": "Probability, distributions & tests",
+};
 export default function RoadmapDetail({ params }) {
   const { id } = use(params);
   const roadmap = roadmapById(id);
@@ -35,7 +52,7 @@ export default function RoadmapDetail({ params }) {
     <Shell active="Roadmaps">
       <Link href="/roadmaps" className="rd-back"><ArrowLeft size={15} /> All roadmaps</Link>
       <div className="nm-head">
-        <div><h1 className="rd-title">{roadmap.title} Roadmap</h1><p className="rd-sub">{roadmap.description}</p>
+        <div><h1 className="rd-title">{HEADLINES[roadmap.id] || `${roadmap.title} Roadmap`}</h1>
         {!user && <p className="rd-sub">{prog.total} steps. Sign in to track your progress.</p>}</div>
         <aside className="nm-progress">
           <p className="rd-eyebrow">Roadmap progress</p>
@@ -68,9 +85,8 @@ export default function RoadmapDetail({ params }) {
                 <button key={step.id} type="button" className={`st-card${isSel ? " sel" : ""}`} onClick={() => setSel({ phase: phases[stageIdx], phaseIdx: stageIdx, step })}>
                   <span className="st-card-top">
                     <span className={`nm-ic${isDone ? " done" : isSel ? " sel" : ""}`}>{isDone ? <Check size={13} strokeWidth={3} /> : <Play size={11} />}</span>
-                    <b>{step.title}</b><span className="nm-dur">{v.duration}</span>
+                    <b>{TOPIC_TITLES[step.title] || step.title}</b><span className="nm-dur">{v.duration}</span>
                   </span>
-                  <span className="st-desc">{step.desc}</span>
                 </button>
               );
             })}
