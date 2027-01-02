@@ -1818,3 +1818,7 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .fy-more{display:flex;align-items:center;gap:8px;margin:22px auto;background:none;border:none;color:#C4B5FD;font-size:15px;cursor:pointer}
 .fy-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
 @media(max-width:767px){.fy-grid,.fy-bottom{grid-template-columns:1fr}}
+.fy-grid{align-items:stretch}
+.fy-card{display:flex;flex-direction:column;height:100%}
+.fy-card .desc{flex:1}
+.fy-card .meta-row{margin-top:auto;padding-top:12px}

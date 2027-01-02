@@ -102,8 +102,8 @@ export default function ForYou() {
         </aside>
         <aside className="card side-list">
           <h3 className="with-ic" style={{ fontSize: 16.5, marginBottom: 8 }}><Compass size={17} color="#a855f7" /> Quick Next Steps</h3>
-          <Link href="/roadmaps" className="forYouQuick">18 Role &amp; Skill Roadmaps <ArrowRight size={15} /></Link>
-          <Link href="/ai-skills" className="forYouQuick">8 AI Skill Tracks <ArrowRight size={15} /></Link>
+          <Link href="/roadmaps" className="forYouQuick">Role &amp; Skill Roadmaps <ArrowRight size={15} /></Link>
+          <Link href="/ai-skills" className="forYouQuick">AI Skill Tracks <ArrowRight size={15} /></Link>
         </aside>
       </div>
     </div>
