@@ -18,9 +18,17 @@ const RECS = [
   { name: "crewAIInc/crewAI", desc: "Framework for orchestrating autonomous AI agents.", tags: ["Python", "AI", "Agents"], stars: "62.5k", forks: "9.7k" },
   { name: "modelcontextprotocol/servers", desc: "MCP servers connecting AI to tools and data.", tags: ["TypeScript", "AI", "MCP"], stars: "93.4k", forks: "12.1k" },
   { name: "pydantic/pydantic-ai", desc: "How Python does AI: agents, embeddings and every model, type-safe.", tags: ["Python", "AI", "Agents"], stars: "22k", forks: "3.7k" },
-  { name: "vercel/ai", desc: "The AI Toolkit for TypeScript, from the creators of Next.js.", tags: ["TypeScript", "React", "AI SDK"], stars: "28.8k", forks: "6.2k" },
-  { name: "supabase/supabase", desc: "The Postgres development platform with a dedicated database to build on.", tags: ["PostgreSQL", "TypeScript", "Web Development"], stars: "116.8k", forks: "14.9k" },
+  { name: "vercel/ai", desc: "AI toolkit for TypeScript from the creators of Next.js.", tags: ["TypeScript", "Web Development", "AI SDK"], stars: "28.8k", forks: "6.2k" },
+  { name: "supabase/supabase", desc: "Open-source Postgres platform for production backends.", tags: ["PostgreSQL", "Web Development"], stars: "116.8k", forks: "14.9k" },
   { name: "microsoft/semantic-kernel", desc: "Integrate cutting-edge LLM technology quickly into your apps.", tags: ["Python", "AI", "Agents"], stars: "28.9k", forks: "5k" },
+  { name: "vercel/next.js", desc: "The React framework for full-stack web applications.", tags: ["TypeScript", "Web Development"], stars: "144.3k", forks: "32.2k" },
+  { name: "shadcn-ui/ui", desc: "Accessible, customizable React components built with Tailwind.", tags: ["TypeScript", "Web Development"], stars: "132.3k", forks: "11.3k" },
+  { name: "tailwindlabs/tailwindcss", desc: "Utility-first CSS framework for rapid modern interfaces.", tags: ["CSS", "Web Development"], stars: "99.5k", forks: "5.8k" },
+  { name: "vitejs/vite", desc: "Next-generation frontend tooling for fast web builds.", tags: ["TypeScript", "Web Development"], stars: "85.2k", forks: "9.4k" },
+  { name: "docker/compose", desc: "Define and run multi-container Docker applications.", tags: ["DevOps", "Docker"], stars: "39.8k", forks: "5.9k" },
+  { name: "kubernetes/kubernetes", desc: "Production-grade container orchestration platform.", tags: ["DevOps", "Kubernetes"], stars: "128.1k", forks: "44.7k" },
+  { name: "hashicorp/terraform", desc: "Infrastructure as code for any cloud provider.", tags: ["DevOps", "Terraform"], stars: "50.7k", forks: "10.6k" },
+  { name: "grafana/grafana", desc: "Observability dashboards for metrics, logs and traces.", tags: ["DevOps", "Grafana"], stars: "78.7k", forks: "15k" },
 ];
 
 export default function ForYou() {
