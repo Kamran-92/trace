@@ -1845,3 +1845,4 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .categories-search{margin-bottom:12px}
 .categories-hero-img{height:100%;object-fit:contain;object-position:bottom right}
 .content:has(>.categories-page){padding-top:6px}
+.content:has(>.home-page){padding-top:6px}
