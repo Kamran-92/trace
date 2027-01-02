@@ -47,7 +47,7 @@ export default function RoadmapDetail({ params }) {
       <div className="nm-map">
         {phases.map((phase, i) => (
           <section key={phase.title} className="nm-col">
-            <div className="nm-stage"><span>{String(i + 1).padStart(2, "0")}</span><div><h2>{phase.title}</h2><p>{phase.prereq ? `${phase.prereq} · ` : ""}{phase.steps.length} steps</p></div></div>
+            <div className="nm-stage"><span>{String(i + 1).padStart(2, "0")}</span><h2>{phase.title}</h2><p>{phase.steps.length} steps</p></div>
             <div className="nm-nodes">
               {phase.steps.map((step) => {
                 const isDone = doneIds.includes(step.id);

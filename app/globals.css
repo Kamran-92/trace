@@ -1765,3 +1765,8 @@ a.course:hover{transform:translateY(-2px);border-color:#43356E}
 .home-page .home-dual .pathway-foot{display:flex;align-items:center;margin:0;padding:0;border:none}
 .home-page .home-dual .pathway-pill{display:none}
 .home-page .home-dual .pathway-copy h2{margin:0}
+.nm-map{gap:24px}
+.nm-stage h2{flex:1}
+.nm-stage p{flex:none}
+.nm-node{padding:12px 14px;gap:10px}
+.nm-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
